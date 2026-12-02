@@ -1,0 +1,115 @@
+@model (string Nombre, string Clave, string Menu)
+@{
+    Layout = null;
+    ViewData["Title"] = $"Proyecciones · {Model.Nombre} · SOLARIS";
+    // Hoja de Proyecciones de una marca (03/11/2026): todavía «Próximamente». Se llega desde el apartado de cada menú
+    // (_Proyecciones). Misma cabecera que los menús; estilos en proyecciones.css.
+    string clase = Model.Clave == "ygmm" ? "menu-ygmm" : "menu-" + Model.Clave;
+    // Yoigo con datos (03/11/2026): AHT y TMO de Atención del Excel de las proyecciones (_ProyeccionAtencion).
+    var atencion = ViewData["ProyAtencion"] as ProyeccionAtencionVista;
+    var indicadores = new (string Nombre, string Pregunta)[]
+    {
+        ("Rellamadas", "Cuántos clientes volverán a llamar en las próximas semanas"),
+        ("Reincidencia", "Qué motivos seguirán repitiéndose y con qué fuerza"),
+        ("AHT", "Cómo evolucionará el tiempo medio de manejo"),
+        ("NS", "Hacia dónde va el porcentaje de no solución"),
+        ("Abandono", "Cuántas llamadas se perderán por franja"),
+        ("Demanda", "Cuánto volumen llegará y cuándo"),
+    };
+}
+
+<!DOCTYPE html>
+<html lang="es" data-coreografia>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/solaris/favicon.svg" />
+    <link rel="stylesheet" href="~/css/menus.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/movimiento.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/accesos.css" asp-append-version="true" />
+    <script src="~/js/solaris.js" asp-append-version="true"></script>
+    <script src="~/js/movimiento.js" asp-append-version="true" defer></script>
+    <script src="~/js/complementos.js" asp-append-version="true" defer></script>
+    <link rel="stylesheet" href="~/css/tema.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/viaje.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/complementos.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/jazztel.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/proyecciones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/proyecciones-atencion.css" asp-append-version="true" />
+    <script src="~/js/graficas.js" asp-append-version="true" defer></script>
+</head>
+
+<body class="menu-solaris @clase">
+
+    <header class="cabecera">
+        <a class="marca-app" asp-controller="Portal" asp-action="@Model.Menu">
+            <span class="marca-solaris-viaje" data-vt-ruta="/account/login"><partial name="_MarcaSolaris" /></span>
+            <span class="marca-app-texto"><span class="punto-sep" aria-hidden="true">·</span><small>Dashboard de Operaciones</small></span>
+        </a>
+
+        <div class="cabecera-derecha">
+            <button type="button" class="btn-tema" id="btnTema" title="Cambiar tema">◐ Tema: automático</button>
+            <partial name="_UsuarioMenu" />
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="btn-salir" title="Cerrar sesión">Salir</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="menu">
+
+        <a class="volver" asp-controller="Portal" asp-action="@Model.Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>@Model.Nombre</a>
+
+        <section class="menu-hero">
+            <div class="menu-hero-texto proy-hoja-hero">
+                <h1 class="solo-lector">Proyecciones de @Model.Nombre</h1>
+                <p class="menu-antetitulo">@Model.Nombre · Inteligencia operativa</p>
+                @if (atencion is null)
+                {
+                    <h2>Proyecciones <span class="proy-pronto">Próximamente</span></h2>
+                    <p>Anticipación de indicadores, comportamiento de clientes y evolución de la operación. Estamos preparándola: aquí verás
+                       cómo se moverá cada indicador antes de que pase.</p>
+                }
+                else
+                {
+                    <h2>Proyecciones <span class="proy-pronto pa-con-datos">AHT y TMO con datos</span></h2>
+                    <p>Anticipación de indicadores, comportamiento de clientes y evolución de la operación. El AHT y el TMO de Atención ya se
+                       proyectan con datos reales; los demás indicadores llegarán después.</p>
+                }
+            </div>
+        </section>
+
+        @if (atencion is not null)
+        {
+            @await Html.PartialAsync("_ProyeccionAtencion", atencion)
+        }
+
+        @if (atencion is not null)
+        {
+            <h2 class="pa-siguientes">Lo que viene después</h2>
+        }
+        <div class="proy-hoja">
+            @foreach (var i in indicadores.Where(i => atencion is null || i.Nombre != "AHT"))
+            {
+                <article class="proy-ind">
+                    <h3>@i.Nombre</h3>
+                    <p>@i.Pregunta</p>
+                    <svg viewBox="0 0 160 56" aria-hidden="true">
+                        <path class="proy-real" d="M2 36 C 16 30, 24 40, 38 32 S 62 24, 76 30" />
+                        <path class="proy-futuro" d="M76 30 C 100 26, 126 22, 158 16" />
+                        <circle class="proy-punto" cx="76" cy="30" r="3.2" />
+                    </svg>
+                    <span class="proy-ind-pie">Próximamente</span>
+                </article>
+            }
+        </div>
+
+        <p class="pie">Uso interno · MasOrange</p>
+
+    </main>
+
+    <partial name="_GestionarRoles" />
+    <script src="~/js/accesos.js" asp-append-version="true"></script>
+</body>
+</html>

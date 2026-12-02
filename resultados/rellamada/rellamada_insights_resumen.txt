@@ -1,0 +1,28 @@
+Cargando datos…
+  llamadas (muestra 1 de 4): 532,097 · diario por cola: 2,401 filas, 2026-01-01 a 2026-11-04
+
+[Con Insights-YGMM] 357,266 llamadas desde 2026-08-05; con dato de Insights: 94.8 %
+
+[Con Insights · RELL 24h] entrena 234,343 (2026-08-05 a 2026-10-06) · prueba 101,095 (2026-10-07 a 2026-11-03) · tasa 10.26 % / 10.47 %
+  Paso 0 · sin Insights (mismas llamadas)                            AUC 0.6716 · log-loss 0.3154
+  Paso 1 · + motivos 1, 2 y 3                                        AUC 0.6954 · log-loss 0.3106
+  Paso 2 · + si se resolvió (Soluciono, estado, confirmaciones)      AUC 0.7263 · log-loss 0.3029
+  Paso 3 · + sentimiento, venta, baja y corte brusco (todo)          AUC 0.7303 · log-loss 0.3018
+  Regresión logística (todo)                                         AUC 0.7221 · log-loss 0.3042
+  Gradient boosting (todo)                                           AUC 0.7303 · log-loss 0.3018
+  XGBoost (todo)                                                     AUC 0.7329 · log-loss 0.3010
+  Red neuronal (MLP) (todo)                                          AUC 0.7251 · log-loss 0.3036
+  significación: Insights completo frente al Paso 0: ΔAUC +0.059 [IC95 +0.054, +0.062], p 0.002
+  Tasa de rellamada según Soluciono: 0: 18.0 % (n=51,186), 1: 8.9 % (n=284,252)
+
+[Con Insights · RELL 72h] entrena 197,584 (2026-08-05 a 2026-10-04) · prueba 90,399 (2026-10-05 a 2026-11-01) · tasa 21.48 % / 21.44 %
+  Paso 0 · sin Insights (mismas llamadas)                            AUC 0.6605 · log-loss 0.4874
+  Paso 1 · + motivos 1, 2 y 3                                        AUC 0.6978 · log-loss 0.4751
+  Paso 2 · + si se resolvió (Soluciono, estado, confirmaciones)      AUC 0.7185 · log-loss 0.4663
+  Paso 3 · + sentimiento, venta, baja y corte brusco (todo)          AUC 0.7226 · log-loss 0.4643
+  Regresión logística (todo)                                         AUC 0.7117 · log-loss 0.4697
+  Gradient boosting (todo)                                           AUC 0.7226 · log-loss 0.4643
+  XGBoost (todo)                                                     AUC 0.7242 · log-loss 0.4632
+  Red neuronal (MLP) (todo)                                          AUC 0.7159 · log-loss 0.4673
+  significación: Insights completo frente al Paso 0: ΔAUC +0.062 [IC95 +0.058, +0.066], p 0.002
+  Tasa de rellamada según Soluciono: 0: 33.1 % (n=37,513), 1: 19.7 % (n=250,470)

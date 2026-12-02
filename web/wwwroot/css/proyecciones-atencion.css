@@ -1,0 +1,186 @@
+/* =====================================================================
+   Proyecciones de Atención (03/11/2026): AHT, TMO y tipologías por 15 minutos en la hoja de Proyecciones de Yoigo
+   (_ProyeccionAtencion.cshtml) y la cifra de mañana en la tarjeta del menú (_Proyecciones.cshtml).
+   Fichero nuevo (CLAUDE.md §0.11). Colores de tema.css (--s-*) y de la marca (--marca).
+   ===================================================================== */
+.pa { display: grid; gap: 18px; margin: 8px 0 34px; }
+
+.pa-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .pa-cab h2 { margin: 0 0 4px; font-family: var(--font-titulo, inherit); font-size: 20px; font-weight: 600; color: var(--s-texto); }
+    .pa-cab p { margin: 0; max-width: 900px; font-size: 13.5px; line-height: 1.5; color: var(--s-texto-2); }
+
+/* Conmutadores (AHT / TMO, hora / 15 min). */
+.pa .segmentado { display: inline-flex; padding: 3px; border: 1px solid var(--s-borde); border-radius: 999px; background: var(--s-superficie); }
+    .pa .segmentado a {
+        padding: 6px 14px;
+        border-radius: 999px;
+        color: var(--s-texto-2);
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+        .pa .segmentado a.activo { background: var(--marca); color: var(--marca-texto, #fff); }
+        .pa .segmentado a:not(.activo):hover { color: var(--s-texto); background: var(--s-superficie-2); }
+
+/* Tarjetas. */
+.pa-tarjetas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.pa-dato {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 14px 16px 13px;
+    border: 1px solid var(--s-borde);
+    border-radius: 16px;
+    background: var(--s-superficie);
+    box-shadow: var(--s-sombra-1);
+    overflow: hidden;
+}
+    .pa-dato::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: color-mix(in srgb, var(--marca) 45%, transparent); }
+    .pa-dato.destacado::before { background: var(--marca); }
+    .pa-dato span { font-size: 12px; color: var(--s-texto-3); }
+    .pa-dato strong {
+        font-family: var(--font-titulo, inherit);
+        font-size: 24px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--s-texto);
+        white-space: nowrap;
+    }
+        .pa-dato strong.pa-texto { font-size: 17px; white-space: normal; overflow-wrap: anywhere; }
+    .pa-dato small { font-size: 12px; line-height: 1.4; color: var(--s-texto-2); }
+.pa-peor { color: #cd3c14 !important; }
+.pa-mejor { color: #228722 !important; }
+[data-tema="oscuro"] .pa-peor { color: #ff6b4a !important; }
+[data-tema="oscuro"] .pa-mejor { color: #3fb55a !important; }
+
+/* Bloques. */
+.pa-bloque {
+    min-width: 0;
+    padding: 18px 20px 16px;
+    border: 1px solid var(--s-borde);
+    border-radius: 18px;
+    background: var(--s-superficie);
+    box-shadow: var(--s-sombra-1);
+}
+.pa-bloque-cab { margin-bottom: 10px; }
+    .pa-bloque-cab h3 { margin: 0 0 3px; font-family: var(--font-titulo, inherit); font-size: 16px; font-weight: 600; color: var(--s-texto); }
+    .pa-bloque-cab p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--s-texto-2); }
+.pa-cab-fila { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.pa-pareja { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; }
+
+/* Gráficas. */
+.pa-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pa-rejilla { stroke: var(--s-borde); stroke-width: 1; }
+.pa-eje { fill: var(--s-texto-3); font-size: 11px; font-family: var(--font-ui, inherit); font-variant-numeric: tabular-nums; }
+.pa-vol { fill: color-mix(in srgb, var(--s-texto-3) 22%, transparent); }
+    .pa-vol.futuro { fill: color-mix(in srgb, var(--marca) 22%, transparent); }
+.pa-banda { fill: color-mix(in srgb, var(--marca) 16%, transparent); }
+.pa-real { fill: none; stroke: var(--s-texto-2); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.pa-futuro { fill: none; stroke: var(--marca); stroke-width: 2.6; stroke-dasharray: 7 5; stroke-linejoin: round; stroke-linecap: round; }
+.pa-perfil { fill: none; stroke: var(--s-texto-3); stroke-width: 1.8; stroke-dasharray: 2 4; stroke-linecap: round; }
+.pa-hoy { stroke: var(--s-borde-fuerte); stroke-width: 1; stroke-dasharray: 3 4; }
+.pa-punto { fill: var(--s-texto-2); }
+    .pa-punto.futuro { fill: var(--s-superficie); stroke: var(--marca); stroke-width: 2; }
+    .pa-punto.elegido { fill: var(--marca); stroke: var(--s-superficie); stroke-width: 2; }
+
+.pa-leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 12px; color: var(--s-texto-2); }
+    .pa-leyenda span { display: inline-flex; align-items: center; gap: 7px; }
+    .pa-leyenda span::before { content: ""; width: 18px; height: 0; border-top: 2.6px dashed var(--marca); }
+    .pa-leyenda .banda::before { height: 10px; border: 0; border-radius: 3px; background: color-mix(in srgb, var(--marca) 16%, transparent); }
+    .pa-leyenda .perfil::before { border-top: 2px dotted var(--s-texto-3); }
+    .pa-leyenda .vol::before { width: 10px; height: 10px; border: 0; border-radius: 2px; background: color-mix(in srgb, var(--marca) 22%, transparent); }
+
+/* Los días proyectados. */
+.pa-dias { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px; margin: 4px 0 12px; }
+    .pa-dias a {
+        display: grid;
+        justify-items: center;
+        gap: 1px;
+        padding: 7px 2px 6px;
+        border: 1px solid var(--s-borde);
+        border-radius: 12px;
+        background: var(--s-superficie);
+        color: var(--s-texto-2);
+        text-decoration: none;
+        transition: border-color .16s, background .16s;
+    }
+        .pa-dias a span { font-size: 11px; text-transform: capitalize; }
+        .pa-dias a strong { font-size: 16px; font-weight: 600; color: var(--s-texto); }
+        .pa-dias a small { font-size: 10.5px; font-variant-numeric: tabular-nums; }
+        .pa-dias a.finde { background: var(--s-superficie-2); }
+        .pa-dias a:hover { border-color: color-mix(in srgb, var(--marca) 50%, var(--s-borde)); }
+        .pa-dias a.activo { border-color: var(--marca); background: color-mix(in srgb, var(--marca) 12%, var(--s-superficie)); }
+            .pa-dias a.activo strong { color: var(--marca); }
+
+/* Tablas. */
+.pa-tabla-caja { overflow-x: auto; }
+.pa-tipos, .pa-modelos { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .pa-tipos th, .pa-tipos td, .pa-modelos th, .pa-modelos td { padding: 6px 8px; border-bottom: 1px solid var(--s-borde); text-align: left; }
+    .pa-tipos thead th, .pa-modelos thead th {
+        position: sticky;
+        top: 0;
+        background: color-mix(in srgb, var(--marca) 10%, var(--s-superficie));
+        color: var(--s-texto);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .pa-tipos thead th.num { max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+    .pa-tipos tbody th { font-weight: 500; color: var(--s-texto); white-space: nowrap; }
+    .num { text-align: right !important; }
+.pa-calor { color: var(--s-texto); }
+    .pa-calor[data-paso="1"] { background: color-mix(in srgb, var(--marca) 7%, transparent); }
+    .pa-calor[data-paso="2"] { background: color-mix(in srgb, var(--marca) 15%, transparent); }
+    .pa-calor[data-paso="3"] { background: color-mix(in srgb, var(--marca) 26%, transparent); }
+    .pa-calor[data-paso="4"] { background: color-mix(in srgb, var(--marca) 40%, transparent); }
+    .pa-calor[data-paso="5"] { background: color-mix(in srgb, var(--marca) 56%, transparent); }
+    .pa-calor.mayor { font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--marca); }
+.pa-modelos tr.elegido td { font-weight: 500; color: var(--s-texto); }
+.pa-modelos td { color: var(--s-texto-2); }
+.pa-chip {
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--marca) 14%, var(--s-superficie));
+    color: var(--marca);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.pa-notas { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.55; color: var(--s-texto-2); }
+    .pa-notas li + li { margin-top: 5px; }
+    .pa-notas strong { color: var(--s-texto); font-weight: 600; }
+.pa-detalle summary { cursor: pointer; font-weight: 600; color: var(--s-texto); }
+    .pa-detalle[open] summary { margin-bottom: 10px; }
+
+.pa-siguientes { margin: 6px 0 12px; font-family: var(--font-titulo, inherit); font-size: 18px; font-weight: 600; color: var(--s-texto); }
+.pa-con-datos::before { animation: none !important; }
+
+/* La cifra de mañana en la tarjeta del menú. */
+.proy-dato-real {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--marca) 7%, var(--s-superficie));
+    font-size: 13px;
+    color: var(--s-texto-2);
+}
+    .proy-dato-real strong { font-size: 18px; font-weight: 600; color: var(--s-texto); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1280px) {
+    .pa-tarjetas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pa-dias { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+    .pa-pareja { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+    .pa-tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pa-bloque { padding: 14px 12px; }
+}

@@ -1,0 +1,58 @@
+Último día maduro: 2026-11-04
+
+[A] Serie temporal de la tasa por cola y día
+
+[Nivel 2 · NO SOLUCIÓN] último día maduro: 2026-11-04
+  8,176 filas origen-cola-día (39 orígenes semanales)
+  Media últimas 4 semanas (referencia)   WAPE semanal 4.34 % · cola-día 15.24 % · sesgo +2.44 %
+  Regresión logística                    WAPE semanal 4.03 % · cola-día 14.25 % · sesgo +0.76 %
+  Gradient boosting                      WAPE semanal 9.23 % · cola-día 17.20 % · sesgo +9.18 %
+  XGBoost                                WAPE semanal 12.49 % · cola-día 21.13 % · sesgo +12.24 %
+  Red neuronal (MLP)                     WAPE semanal 4.17 % · cola-día 14.14 % · sesgo +1.45 %
+  vida media del suavizado (elegida con orígenes anteriores a la prueba): 7 d: 14.94 %, 14 d: 14.95 %, 28 d: 15.37 %, 56 d: 15.91 % → 7 d
+
+  Serie temporal, error de las no soluciones (8 orígenes de prueba):
+    Total semanal  Media últimas 4 semanas (referencia)           4.34 % [3.32; 5.44]
+    Total semanal  Regresión logística                            4.03 % [3.40; 4.58] · Δ -0.31 pp [-1.40; +0.46] p Holm 1.00 (No)
+    Total semanal  Red neuronal (MLP)                             4.17 % [3.03; 5.14] · Δ -0.17 pp [-1.41; +1.24] p Holm 1.00 (No)
+    Total semanal  Suavizado exponencial (vida media 7 d)         5.30 % [4.03; 6.58] · Δ +0.97 pp [-0.28; +2.24] p Holm 0.52 (No)
+    Total semanal  Nivel local (Kalman semanal)                   5.49 % [4.54; 6.40] · Δ +1.15 pp [-0.44; +2.44] p Holm 0.52 (No)
+    Cola x día     Media últimas 4 semanas (referencia)           15.24 % [13.52; 17.06]
+    Cola x día     Regresión logística                            14.25 % [12.56; 15.97] · Δ -0.99 pp [-1.99; +0.02] p Holm 0.21 (No)
+    Cola x día     Red neuronal (MLP)                             14.14 % [12.70; 15.58] · Δ -1.10 pp [-2.37; +0.20] p Holm 0.21 (No)
+    Cola x día     Suavizado exponencial (vida media 7 d)         14.42 % [12.81; 16.13] · Δ -0.82 pp [-1.76; +0.07] p Holm 0.21 (No)
+    Cola x día     Nivel local (Kalman semanal)                   14.35 % [12.76; 16.03] · Δ -0.89 pp [-1.93; +0.04] p Holm 0.21 (No)
+
+[B] Tasa por agente
+  ventana 28 d: 247 agentes, mediana de 136 respuestas por agente; κ medio 93; las diferencias reales entre agentes tienen una desviación de 4.0 pp (el ruido de la tasa cruda es de 3.4 pp)
+  ventana 56 d: 282 agentes, mediana de 253 respuestas por agente; κ medio 90; las diferencias reales entre agentes tienen una desviación de 4.1 pp (el ruido de la tasa cruda es de 2.5 pp)
+  ventana 84 d: 310 agentes, mediana de 355 respuestas por agente; κ medio 90; las diferencias reales entre agentes tienen una desviación de 4.2 pp (el ruido de la tasa cruda es de 2.1 pp)
+
+  Log-verosimilitud negativa por respuesta (menos es mejor):
+    ventana 28 d · Agente crudo                         0.4869 · RMSE 7.74 pp · Spearman 0.44
+    ventana 28 d · Agente suavizado (beta-binomial)     0.4718 · RMSE 5.24 pp · Spearman 0.45
+    ventana 28 d · Cola (sin efecto del agente)         0.4738 · RMSE 5.79 pp · Spearman -0.02
+    ventana 56 d · Agente crudo                         0.4839 · RMSE 7.31 pp · Spearman 0.48
+    ventana 56 d · Agente suavizado (beta-binomial)     0.4715 · RMSE 5.17 pp · Spearman 0.48
+    ventana 56 d · Cola (sin efecto del agente)         0.4740 · RMSE 5.84 pp · Spearman -0.02
+    ventana 84 d · Agente crudo                         0.4832 · RMSE 7.19 pp · Spearman 0.49
+    ventana 84 d · Agente suavizado (beta-binomial)     0.4714 · RMSE 5.16 pp · Spearman 0.49
+    ventana 84 d · Cola (sin efecto del agente)         0.4742 · RMSE 5.89 pp · Spearman -0.05
+
+  Frente a la cola (sin efecto del agente):
+    ventana 28 d · Agente crudo                         Δ +0.0131 [+0.0064; +0.0221] p Holm 0.001 (Peor)
+    ventana 28 d · Agente suavizado (beta-binomial)     Δ -0.0020 [-0.0029; -0.0013] p Holm 0.001 (Sí)
+    ventana 56 d · Agente crudo                         Δ +0.0099 [+0.0031; +0.0187] p Holm 0.001 (Peor)
+    ventana 56 d · Agente suavizado (beta-binomial)     Δ -0.0025 [-0.0034; -0.0017] p Holm 0.001 (Sí)
+    ventana 84 d · Agente crudo                         Δ +0.0090 [+0.0024; +0.0173] p Holm 0.003 (Peor)
+    ventana 84 d · Agente suavizado (beta-binomial)     Δ -0.0028 [-0.0037; -0.0019] p Holm 0.001 (Sí)
+
+  Cobertura de los intervalos predictivos (% de agentes dentro; nominal 80 / 95):
+                 Beta-binomial suavizado  Binomial con la tasa cruda  Binomial con la tasa de la cola
+Ventana Nominal                                                                                      
+28      0.80                        80.0                        63.2                             66.1
+        0.95                        93.1                        80.2                             83.2
+56      0.80                        79.3                        67.7                             65.5
+        0.95                        92.6                        83.6                             82.8
+84      0.80                        78.0                        68.7                             64.9
+        0.95                        92.6                        84.3                             83.2

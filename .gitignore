@@ -1,0 +1,10 @@
+# Entorno y temporales
+.venv/
+__pycache__/
+*.pyc
+~$*
+.claude/
+
+# Cachés con datos (pesadas; se regeneran desde BigQuery con --recargar)
+*.pkl
+App_Data/proyecciones/*.csv

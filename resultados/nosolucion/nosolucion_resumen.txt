@@ -1,0 +1,43 @@
+Cargando datos…
+  días a medio cargar, fuera: 05/11
+  llamadas del universo 1,248,792 · con respuesta a la pregunta 2: 383,886 (30.7 %) · no solución 19.30 %
+  llamadas con respuesta y sus variables: 710,957 (desde 2025-07-01) · con Insights-YGMM: 107,416 (desde 2026-08-05)
+  último día maduro: 2026-11-04 · prueba desde 2026-10-08
+
+[Nivel 1 · por llamada] entrena 304,093 respuestas (2026-01-31 a 2026-10-07) · prueba 31,912 (2026-10-08 a 2026-11-04) · % no solución 19.84 / 17.04
+  Paso 0 · solo datos de la llamada                                        AUC 0.6176 · log-loss 0.4297
+  Paso 1 · + historial 24 h / 7 / 30 días del cliente                      AUC 0.6296 · log-loss 0.4285
+  Paso 2 · + historial 90 días, abandonos y salientes previos              AUC 0.6361 · log-loss 0.4275
+  Paso 3 · + agente, agencia y su tasa pasada de no solución (todo)        AUC 0.6456 · log-loss 0.4256
+  Regresión logística (todo)                                               AUC 0.6240 · log-loss 0.4332 (5 s)
+  Gradient boosting (todo)                                                 AUC 0.6456 · log-loss 0.4256 (5 s)
+  XGBoost (todo)                                                           AUC 0.6454 · log-loss 0.4260 (9 s)
+  Red neuronal (MLP) (todo)                                                AUC 0.6433 · log-loss 0.4284 (12 s)
+  estadística: AUC del gradient boosting 0.646 [IC95 0.637, 0.654]; Δ frente a la media +0.125 (p 0.002)
+  XGBoost frente a gradient boosting: Δ AUC -0.0002 [-0.0032, +0.0027] (p 0.836)
+  GB con datos desde 2025-07-01 (679,045 respuestas): AUC 0.6461 · log-loss 0.4259
+
+[Con Insights-YGMM] respuestas con dato de Insights: 95.7 %
+
+[Con Insights-YGMM] entrena 71,687 respuestas (2026-08-06 a 2026-10-07) · prueba 31,126 (2026-10-08 a 2026-11-04) · % no solución 17.37 / 16.32
+  Paso 0 · sin Insights (mismas llamadas)                                  AUC 0.6251 · log-loss 0.4246
+  Paso 1 · + motivos 1, 2 y 3                                              AUC 0.7474 · log-loss 0.3866
+  Paso 2 · + si se resolvió (Soluciono, estado, confirmaciones)            AUC 0.8758 · log-loss 0.2960
+  Paso 3 · + sentimiento, venta, baja y corte brusco (todo)                AUC 0.9069 · log-loss 0.2601
+  Regresión logística (todo)                                               AUC 0.9075 · log-loss 0.2607 (3 s)
+  Gradient boosting (todo)                                                 AUC 0.9069 · log-loss 0.2601 (2 s)
+  XGBoost (todo)                                                           AUC 0.9070 · log-loss 0.2614 (3 s)
+  Red neuronal (MLP) (todo)                                                AUC 0.9046 · log-loss 0.2708 (5 s)
+  estadística: AUC del gradient boosting 0.907 [IC95 0.902, 0.912]; Δ frente a la media +0.392 (p 0.002)
+  XGBoost frente a gradient boosting: Δ AUC +0.0001 [-0.0011, +0.0011] (p 0.884)
+  % de no solución (encuesta) según Insights `Soluciono`: 0: 65.9 % (n=8,829), 1: 12.5 % (n=93,984)
+
+[Nivel 2 · NO SOLUCIÓN] último día maduro: 2026-11-04
+  8,176 filas origen-cola-día (39 orígenes semanales)
+  Media últimas 4 semanas (referencia)   WAPE semanal 4.34 % · cola-día 15.24 % · sesgo +2.44 %
+  Regresión logística                    WAPE semanal 4.03 % · cola-día 14.25 % · sesgo +0.76 %
+  Gradient boosting                      WAPE semanal 9.23 % · cola-día 17.20 % · sesgo +9.18 %
+  XGBoost                                WAPE semanal 12.49 % · cola-día 21.13 % · sesgo +12.24 %
+  Red neuronal (MLP)                     WAPE semanal 4.17 % · cola-día 14.14 % · sesgo +1.45 %
+
+  Modelo elegido por menor error semanal: Regresión logística (frente a la media: Δ -0.31 pp, sin diferencia significativa)

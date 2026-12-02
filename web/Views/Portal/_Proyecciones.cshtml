@@ -1,0 +1,69 @@
+@model (string Nombre, string Clave)
+@*
+    Proyecciones (03/11/2026): el apartado nuevo de cada menú de marca, todavía sin informe. Va a todo el ancho bajo los módulos y
+    antes de «Datos de los informes», con la pastilla «Próximamente». Toda la tarjeta es un enlace a la hoja de Proyecciones de la marca
+    (PortalController.Proyecciones, 03/11/2026). El modelo es el nombre de la marca y su clave (ygmm, orange, jazztel). Estilos en
+    proyecciones.css (fichero nuevo: menus.css lo sirve el 5200 en caliente, CLAUDE.md §0.11).
+*@
+@inject WebApplication2.Services.ProyeccionesAtencion ProyeccionesAtencion
+@{
+    var indicadores = new[] { "Rellamadas", "Reincidencia", "AHT", "No solución", "Abandono", "Demanda" };
+    // Yoigo ya tiene el AHT y el TMO de Atención proyectados (03/11/2026): la cifra del primer día va en la tarjeta.
+    var manana = Model.Clave == "ygmm" ? ProyeccionesAtencion.Obtener()?.Proyectados.FirstOrDefault() : null;
+    var es = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+}
+<section class="proy" aria-labelledby="proyTitulo">
+    <div class="proy-cab">
+        <h2 id="proyTitulo">Proyecciones</h2>
+        <p>Lo que viene: anticipar cómo se moverán los indicadores de @Model.Nombre antes de que pase.</p>
+    </div>
+
+    <a class="proy-tarjeta" href="@Url.Action("Proyecciones", "Portal", new { marca = Model.Clave })" title="Abrir la hoja de Proyecciones">
+        <div class="proy-texto">
+            <div class="proy-arriba">
+                <span class="proy-icono" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7" /><polyline points="15 7 21 7 21 13" /></svg>
+                </span>
+                <span class="proy-linea">Inteligencia operativa</span>
+                <span class="proy-pronto @(manana is null ? "" : "pa-con-datos")">@(manana is null ? "Próximamente" : "AHT y TMO con datos")</span>
+            </div>
+            <h3>Proyecciones</h3>
+            <p class="proy-desc">Anticipación de indicadores, comportamiento de clientes y evolución de la operación.</p>
+            @if (manana is not null)
+            {
+                <p class="proy-dato-real">
+                    <span>Atención · @manana.Fecha.ToString("dddd d MMM", es).Replace(".", "")</span>
+                    <span>AHT <strong>@manana.Aht.ToString("N0", es) s</strong></span>
+                    <span>TMO <strong>@manana.Tmo.ToString("N0", es) s</strong></span>
+                    <span><strong>@manana.Llamadas.ToString("N0", es)</strong> llamadas</span>
+                </p>
+            }
+            <div class="proy-pie">
+                <span class="proy-pie-titulo">Indicadores previstos</span>
+                <ul class="proy-chips">
+                    @foreach (var i in indicadores)
+                    {
+                        <li>@i</li>
+                    }
+                </ul>
+                <span class="proy-frecuencia">Actualización diaria</span>
+            </div>
+        </div>
+
+        @* Una gráfica de ejemplo, sin datos: lo histórico en línea continua y lo proyectado discontinuo, con su banda. *@
+        <div class="proy-grafica" aria-hidden="true">
+            <svg viewBox="0 0 320 170" preserveAspectRatio="none">
+                <line class="proy-rejilla" x1="0" y1="42" x2="320" y2="42" />
+                <line class="proy-rejilla" x1="0" y1="86" x2="320" y2="86" />
+                <line class="proy-rejilla" x1="0" y1="130" x2="320" y2="130" />
+                <path class="proy-banda" d="M190 92 C 220 80, 250 60, 312 40 L 312 104 C 250 112, 220 112, 190 100 Z" />
+                <path class="proy-real" d="M8 120 C 30 112, 44 126, 64 110 S 104 96, 122 104 S 160 84, 190 96" />
+                <path class="proy-futuro" d="M190 96 C 220 92, 250 84, 312 72" />
+                <line class="proy-hoy" x1="190" y1="18" x2="190" y2="154" />
+                <circle class="proy-punto" cx="190" cy="96" r="4.5" />
+                <text class="proy-rotulo" x="196" y="28">Hoy</text>
+            </svg>
+        </div>
+        <span class="proy-abrir" aria-hidden="true">Abrir <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg></span>
+    </a>
+</section>

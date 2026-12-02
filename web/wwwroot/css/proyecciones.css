@@ -1,0 +1,205 @@
+/* =====================================================================
+   Proyecciones (03/11/2026): el apartado nuevo de los menús de marca, aún «Próximamente» (_Proyecciones.cshtml).
+   Fichero nuevo: menus.css lo sirve el 5200 en caliente (CLAUDE.md §0.11). Colores de tema.css (--s-*) y de la marca (--marca).
+   ===================================================================== */
+.proy { margin-top: 34px; }
+
+.proy-cab { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 14px; }
+    .proy-cab h2 {
+        margin: 0;
+        font-family: var(--font-titulo, inherit);
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--s-texto);
+    }
+    .proy-cab p { margin: 0; font-size: 13.5px; color: var(--s-texto-2); }
+
+.proy-tarjeta {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 28px;
+    padding: 24px 26px 22px;
+    border: 1px dashed color-mix(in srgb, var(--marca) 38%, var(--s-borde));
+    border-radius: 18px;
+    background: var(--s-superficie);
+    box-shadow: var(--s-sombra-1);
+    overflow: hidden;
+    cursor: default;
+}
+    /* Un velo de la marca, muy tenue, detrás de la gráfica. */
+    .proy-tarjeta::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(520px 260px at 100% 50%, color-mix(in srgb, var(--marca) 8%, transparent), transparent 70%);
+    }
+
+.proy-texto { display: flex; flex-direction: column; min-width: 0; }
+
+.proy-arriba { display: flex; align-items: center; gap: 12px; }
+.proy-icono {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--marca) 12%, var(--s-superficie));
+    color: var(--marca);
+}
+    .proy-icono svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.proy-linea { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--s-texto-3); }
+
+.proy-pronto {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+    padding: 5px 12px;
+    border: 1px solid color-mix(in srgb, var(--marca) 30%, var(--s-borde));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--marca) 8%, var(--s-superficie));
+    color: var(--s-texto);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+    .proy-pronto::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--marca);
+        animation: proy-latido 1.8s ease-in-out infinite;
+    }
+
+.proy-texto h3 {
+    margin: 18px 0 6px;
+    font-family: var(--font-titulo, inherit);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--s-texto);
+}
+.proy-desc { margin: 0; max-width: 560px; font-size: 14px; line-height: 1.55; color: var(--s-texto-2); }
+
+.proy-pie {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px 16px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--s-borde);
+}
+    .proy-texto .proy-desc + .proy-pie { margin-top: 22px; }
+.proy-pie-titulo { font-size: 12px; color: var(--s-texto-3); }
+.proy-frecuencia { justify-self: end; font-size: 12px; color: var(--s-texto-3); }
+.proy-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .proy-chips li {
+        padding: 4px 10px;
+        border: 1px solid var(--s-borde);
+        border-radius: 999px;
+        background: var(--s-superficie-2);
+        color: var(--s-texto);
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+/* La gráfica de ejemplo. */
+.proy-grafica { align-self: stretch; min-height: 170px; }
+    .proy-grafica svg { width: 100%; height: 100%; overflow: visible; }
+.proy-rejilla { stroke: var(--s-borde); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.proy-banda { fill: color-mix(in srgb, var(--marca) 12%, transparent); }
+.proy-real { fill: none; stroke: var(--s-texto-2); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.proy-futuro {
+    fill: none;
+    stroke: var(--marca);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 6 6;
+    vector-effect: non-scaling-stroke;
+    animation: proy-avanza 1.6s linear infinite;
+}
+.proy-hoy { stroke: var(--s-borde-fuerte); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.proy-punto { fill: var(--s-superficie); stroke: var(--marca); stroke-width: 2.4; }
+.proy-rotulo { fill: var(--s-texto-3); font-size: 11px; font-family: var(--font-ui, inherit); }
+
+@keyframes proy-latido { 50% { opacity: .35; transform: scale(.8); } }
+@keyframes proy-avanza { to { stroke-dashoffset: -12; } }
+
+@media (max-width: 900px) {
+    .proy-tarjeta { grid-template-columns: 1fr; }
+    .proy-grafica { min-height: 130px; }
+}
+
+@media (max-width: 720px) {
+    .proy-tarjeta { padding: 20px 18px; }
+    .proy-arriba { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .proy-pronto::before, .proy-futuro { animation: none; }
+}
+
+/* La tarjeta del menú es ahora un enlace a la hoja de Proyecciones. */
+a.proy-tarjeta {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 280ms var(--s-curva), box-shadow 280ms var(--s-curva), border-color 280ms var(--s-curva);
+}
+    a.proy-tarjeta:hover {
+        transform: translateY(-3px);
+        border-style: solid;
+        border-color: color-mix(in srgb, var(--marca) 45%, var(--s-borde));
+        box-shadow: var(--s-sombra-3);
+    }
+    a.proy-tarjeta:active { transform: translateY(-1px) scale(.997); transition-duration: 120ms; }
+    a.proy-tarjeta:focus-visible { outline: 2px solid var(--marca); outline-offset: 3px; }
+
+.proy-abrir {
+    position: absolute;
+    right: 22px;
+    bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--s-superficie-3);
+    color: var(--s-texto);
+    font-size: 12px;
+    font-weight: 600;
+    transition: background-color 260ms var(--s-curva), color 260ms var(--s-curva);
+}
+    .proy-abrir svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 260ms var(--s-curva-firme); }
+a.proy-tarjeta:hover .proy-abrir { background: var(--marca); color: var(--marca-texto); }
+a.proy-tarjeta:hover .proy-abrir svg { transform: translateX(3px); }
+
+/* La hoja de Proyecciones. */
+.proy-hoja-hero { border-left: 0; padding-left: 0; }
+    .proy-hoja-hero h2 { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.proy-hoja { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.proy-ind {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 20px 16px;
+    border: 1px dashed color-mix(in srgb, var(--marca) 34%, var(--s-borde));
+    border-radius: 18px;
+    background: var(--s-superficie);
+    box-shadow: var(--s-sombra-1);
+}
+    .proy-ind h3 { margin: 0; font-family: var(--font-titulo, inherit); font-size: 18px; font-weight: 600; color: var(--s-texto); }
+    .proy-ind p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--s-texto-2); }
+    .proy-ind svg { width: 100%; height: 56px; margin: 6px 0 2px; overflow: visible; }
+.proy-ind-pie { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--s-borde); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--s-texto-3); }
+
+@media (max-width: 1100px) { .proy-hoja { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .proy-hoja { grid-template-columns: 1fr; } .proy-abrir { position: static; align-self: flex-start; margin-top: 12px; } }
+
+.proy-hoja-hero .proy-pronto { margin-left: 0; }

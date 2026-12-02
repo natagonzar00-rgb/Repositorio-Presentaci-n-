@@ -1,0 +1,48 @@
+Cargando datos…
+  llamadas (muestra 1 de 4): 532,097 · diario por cola: 2,401 filas, 2026-01-01 a 2026-11-04
+
+[Nivel 1 · RELL 24h] último día maduro: 2026-11-03
+  entrena 250,204 llamadas (2026-01-31 a 2026-10-06) · prueba 26,530 (2026-10-07 a 2026-11-03) · tasa train 11.49 % / test 11.05 %
+  Regresión logística    AUC 0.6641 · log-loss 0.3277 · Brier 0.0932 (4 s)
+  Gradient boosting      AUC 0.6789 · log-loss 0.3244 · Brier 0.0926 (4 s)
+  XGBoost                AUC 0.6751 · log-loss 0.3255 · Brier 0.0928 (6 s)
+  Red neuronal (MLP)     AUC 0.6709 · log-loss 0.3274 · Brier 0.0932 (16 s)
+  Paso 0 · solo llamada (sin historial)                          AUC 0.6120 · log-loss 0.3365
+  Paso 1 · + historial 24 h / 7 / 30 días (versión 1)            AUC 0.6736 · log-loss 0.3254
+  Paso 2 · + historial 90 días y tasa de rellamada del cliente   AUC 0.6746 · log-loss 0.3245
+  Paso 3 · + abandonos y salientes previos                       AUC 0.6795 · log-loss 0.3242
+  Paso 4 · + agente y agencia (todo)                             AUC 0.6789 · log-loss 0.3244
+  GB todo con datos de 2025 (504595 llamadas)                    AUC 0.6793 · log-loss 0.3243
+  estadística pareada: AUC del gradient boosting 0.679 [IC95 0.669, 0.689]; Δ frente a la media +0.135 (p 0.002); XGBoost frente a gradient boosting Δ -0.0038 [-0.0069, -0.0008] (p 0.016)
+
+[Nivel 1 · RELL 72h] último día maduro: 2026-11-01
+  entrena 216,112 llamadas (2026-01-31 a 2026-10-04) · prueba 23,738 (2026-10-05 a 2026-11-01) · tasa train 23.10 % / test 22.01 %
+  Regresión logística    AUC 0.6490 · log-loss 0.4979 · Brier 0.1604 (3 s)
+  Gradient boosting      AUC 0.6678 · log-loss 0.4918 · Brier 0.1583 (4 s)
+  XGBoost                AUC 0.6671 · log-loss 0.4922 · Brier 0.1585 (6 s)
+  Red neuronal (MLP)     AUC 0.6599 · log-loss 0.4959 · Brier 0.1596 (12 s)
+  Paso 0 · solo llamada (sin historial)                          AUC 0.5867 · log-loss 0.5169
+  Paso 1 · + historial 24 h / 7 / 30 días (versión 1)            AUC 0.6623 · log-loss 0.4937
+  Paso 2 · + historial 90 días y tasa de rellamada del cliente   AUC 0.6636 · log-loss 0.4928
+  Paso 3 · + abandonos y salientes previos                       AUC 0.6675 · log-loss 0.4921
+  Paso 4 · + agente y agencia (todo)                             AUC 0.6678 · log-loss 0.4918
+  GB todo con datos de 2025 (448269 llamadas)                    AUC 0.6691 · log-loss 0.4917
+  estadística pareada: AUC del gradient boosting 0.668 [IC95 0.659, 0.676]; Δ frente a la media +0.129 (p 0.002); XGBoost frente a gradient boosting Δ -0.0007 [-0.0029, +0.0017] (p 0.652)
+
+[Nivel 2 · RELL 24h] último día maduro: 2026-11-03
+  8,176 filas origen-cola-día (39 orígenes semanales)
+  Media últimas 4 semanas (referencia)   WAPE semanal 2.95 % · cola-día 9.91 % · sesgo -1.99 %
+  Regresión logística                    WAPE semanal 4.62 % · cola-día 10.45 % · sesgo -4.61 %
+  Gradient boosting                      WAPE semanal 2.79 % · cola-día 12.20 % · sesgo +2.55 %
+  XGBoost                                WAPE semanal 5.02 % · cola-día 12.28 % · sesgo -0.91 %
+  Red neuronal (MLP)                     WAPE semanal 4.83 % · cola-día 10.46 % · sesgo -0.35 %
+
+[Nivel 2 · RELL 72h] último día maduro: 2026-11-01
+  8,176 filas origen-cola-día (39 orígenes semanales)
+  Media últimas 4 semanas (referencia)   WAPE semanal 2.62 % · cola-día 8.18 % · sesgo -0.23 %
+  Regresión logística                    WAPE semanal 3.24 % · cola-día 8.40 % · sesgo -2.30 %
+  Gradient boosting                      WAPE semanal 2.28 % · cola-día 10.14 % · sesgo +1.91 %
+  XGBoost                                WAPE semanal 5.42 % · cola-día 10.73 % · sesgo +2.77 %
+  Red neuronal (MLP)                     WAPE semanal 2.30 % · cola-día 8.46 % · sesgo -0.29 %
+
+Ganador nivel 2: 24h -> Gradient boosting, 72h -> Gradient boosting

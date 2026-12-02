@@ -1,0 +1,349 @@
+@model ProyeccionAtencionVista
+@using System.Globalization
+@using Microsoft.AspNetCore.Html
+@*
+    Proyecciones de Atención (03/11/2026): AHT, TMO, llamadas y tipologías por intervalo de 15 minutos, del Excel que deja
+    Herramientas/proyecciones/proyectar_atencion.py (CLAUDE.md §3.25). Lo pinta la hoja de Proyecciones de Yoigo. Gráficas en SVG del
+    servidor con <title> en cada punto (graficas.js pone la ficha). Estilos en proyecciones-atencion.css.
+*@
+@{
+    var es = CultureInfo.GetCultureInfo("es-ES");
+    var inv = CultureInfo.InvariantCulture;
+    var datos = Model.Datos;
+    string ind = (Context.Request.Query["ind"].ToString() ?? "").ToLowerInvariant() == "tmo" ? "tmo" : "aht";
+    string Nombre(string i) => i == "tmo" ? "TMO" : "AHT";
+    double Valor(DiaProyeccion d) => ind == "tmo" ? d.Tmo : d.Aht;
+    double? Bajo(DiaProyeccion d) => ind == "tmo" ? d.TmoBajo : d.AhtBajo;
+    double? Alto(DiaProyeccion d) => ind == "tmo" ? d.TmoAlto : d.AhtAlto;
+    double ValorI(IntervaloProyeccion i) => ind == "tmo" ? i.Tmo : i.Aht;
+    double BajoI(IntervaloProyeccion i) => ind == "tmo" ? i.TmoBajo : i.AhtBajo;
+    double AltoI(IntervaloProyeccion i) => ind == "tmo" ? i.TmoAlto : i.AhtAlto;
+    double ValorP(PerfilProyeccion p) => ind == "tmo" ? p.Tmo : p.Aht;
+
+    string Seg(double s) => $"{s.ToString("N0", es)} s";
+    string Min(double s) => $"{(int)(s / 60)}:{(int)Math.Round(s % 60):00}";
+    string N0(double v) => v.ToString("N0", es);
+    string P(double v) => (v * 100).ToString("N1", es) + " %";
+    string X(double v) => v.ToString("0.#", inv);
+    string Fecha(DateTime d) => d.ToString("ddd d MMM", es).Replace(".", "");
+    string Ruta(DateTime? dia = null, string? gran = null, string? indicador = null)
+        => Url.Action("Proyecciones", "Portal", new { marca = "ygmm", dia = (dia ?? Model.Dia).ToString("yyyy-MM-dd"), gran = gran ?? Model.Granularidad, ind = indicador ?? ind })!;
+
+    var proyectados = datos.Proyectados.ToList();
+    var reales = datos.Reales.ToList();
+    var ultimos14 = reales.TakeLast(14).ToList();
+    double MediaPond(IEnumerable<DiaProyeccion> ds) { var l = ds.ToList(); double n = l.Sum(d => d.Llamadas); return n > 0 ? l.Sum(d => Valor(d) * d.Llamadas) / n : 0; }
+    double mediaReal14 = MediaPond(ultimos14);
+    double mediaProy = MediaPond(proyectados);
+    var dia = Model.DiaElegido;
+    var pico = Model.IntervalosDia.Where(i => i.Llamadas >= 10).OrderByDescending(ValorI).FirstOrDefault();
+    var masLlamadas = Model.IntervalosDia.OrderByDescending(i => i.Llamadas).FirstOrDefault();
+    string principalDia = Model.FilasTipologia.Count == 0 ? "" : Model.Columnas.Where(c => c != "Otras")
+        .OrderByDescending(c => Model.FilasTipologia.Sum(f => f.Llamadas * (f.Proporcion.TryGetValue(c, out var p) ? p : 0))).FirstOrDefault() ?? "";
+    double sumaDia = Model.FilasTipologia.Sum(f => f.Llamadas);
+    double pesoPrincipal = sumaDia > 0 ? Model.FilasTipologia.Sum(f => f.Llamadas * (f.Proporcion.TryGetValue(principalDia, out var p) ? p : 0)) / sumaDia : 0;
+    string resumen(string k) => datos.Resumen.TryGetValue(k, out var v) ? v : "";
+
+    // ---------------- gráfica diaria: últimos 60 días reales + la proyección
+    var serie = reales.TakeLast(60).Concat(proyectados).ToList();
+    const double AnD = 1200, AlD = 300, MiD = 54, MdD = 16, MsD = 20, MbD = 34;
+    double maxD = serie.Max(d => Math.Max(Valor(d), Alto(d) ?? 0)) * 1.06, minD = serie.Min(d => Math.Min(Valor(d), Bajo(d) ?? double.MaxValue)) * 0.94;
+    double maxVolD = serie.Max(d => d.Llamadas);
+    double XD(int i) => MiD + (AnD - MiD - MdD) * (serie.Count == 1 ? 0.5 : i / (double)(serie.Count - 1));
+    double YD(double v) => MsD + (AlD - MsD - MbD) * (1 - (v - minD) / Math.Max(1, maxD - minD));
+    int primeroProy = serie.FindIndex(d => !d.Real);
+    double anchoBarra = (AnD - MiD - MdD) / Math.Max(1, serie.Count) * 0.6;
+    string LineaD(IEnumerable<(int I, double V)> pts) => string.Join(" ", pts.Select((p, k) => (k == 0 ? "M" : "L") + X(XD(p.I)) + " " + X(YD(p.V))));
+
+    // ---------------- gráfica del día: 15 minutos
+    var tramos = Model.IntervalosDia;
+    var perfilPorIntervalo = Model.PerfilDia.ToDictionary(p => p.Intervalo);
+    const double AnI = 1200, AlI = 300, MiI = 54, MdI = 16, MsI = 20, MbI = 40;
+    double maxI = tramos.Count == 0 ? 1 : Math.Max(tramos.Max(AltoI), Model.PerfilDia.Select(ValorP).DefaultIfEmpty(0).Max()) * 1.04;
+    double minI = tramos.Count == 0 ? 0 : Math.Min(tramos.Min(BajoI), Model.PerfilDia.Where(p => p.LlamadasMedia >= 3).Select(ValorP).DefaultIfEmpty(double.MaxValue).Min()) * 0.94;
+    double maxVolI = tramos.Select(t => t.Llamadas).DefaultIfEmpty(1).Max();
+    double XI(int i) => MiI + (AnI - MiI - MdI) * (tramos.Count <= 1 ? 0.5 : i / (double)(tramos.Count - 1));
+    double YI(double v) => MsI + (AlI - MsI - MbI) * (1 - (v - minI) / Math.Max(1, maxI - minI));
+    double anchoI = (AnI - MiI - MdI) / Math.Max(1, tramos.Count) * 0.62;
+
+    IHtmlContent Texto(double x, double y, string t, string clase = "pa-eje", string ancla = "middle")
+        => new HtmlString($"<text class=\"{clase}\" x=\"{X(x)}\" y=\"{X(y)}\" text-anchor=\"{ancla}\">{System.Net.WebUtility.HtmlEncode(t)}</text>");
+
+    string Celda(double p) => p switch { >= .30 => "5", >= .20 => "4", >= .12 => "3", >= .07 => "2", >= .03 => "1", _ => "0" };
+}
+
+<section class="pa" aria-labelledby="paTitulo">
+
+    <div class="pa-cab">
+        <div>
+            <h2 id="paTitulo">Atención · AHT y TMO proyectados</h2>
+            <p>Con los datos reales de llamadas atendidas de las 8 colas de Atención (la fuente de la Transferencia piloto), de @resumen("Datos reales desde")
+               a @resumen("Datos reales hasta"). Proyección de @resumen("Proyección desde") a @resumen("Proyección hasta"), por intervalos de 15 minutos
+               (hora de España). Generada el @resumen("Generado").</p>
+        </div>
+        <div class="segmentado pa-ind" role="group" aria-label="Indicador">
+            <a class="@(ind == "aht" ? "activo" : "")" href="@Ruta(indicador: "aht")">AHT</a>
+            <a class="@(ind == "tmo" ? "activo" : "")" href="@Ruta(indicador: "tmo")">TMO</a>
+        </div>
+    </div>
+
+    @if (dia is not null)
+    {
+        <div class="pa-tarjetas">
+            <article class="pa-dato destacado" data-def="Proyección del día elegido: el @Nombre(ind) de cada intervalo de 15 minutos ponderado por las llamadas proyectadas de ese intervalo. La banda es el error del backtest (percentiles 10 y 90).">
+                <span>@Nombre(ind) · @Fecha(Model.Dia)</span>
+                <strong>@Seg(Valor(dia))</strong>
+                <small>@Min(Valor(dia)) min · entre @Seg(Bajo(dia) ?? 0) y @Seg(Alto(dia) ?? 0)</small>
+            </article>
+            <article class="pa-dato" data-def="Llamadas atendidas que se esperan ese día, sumando los 15 minutos. La banda es el error del backtest.">
+                <span>Llamadas · @Fecha(Model.Dia)</span>
+                <strong>@N0(dia.Llamadas)</strong>
+                <small>entre @N0(dia.LlamadasBajo ?? 0) y @N0(dia.LlamadasAlto ?? 0)</small>
+            </article>
+            <article class="pa-dato" data-def="Media de los @proyectados.Count días proyectados frente a los 14 últimos días reales, las dos ponderadas por llamadas.">
+                <span>@Nombre(ind) medio · próximos @proyectados.Count días</span>
+                <strong>@Seg(mediaProy)</strong>
+                @{ double dif = mediaProy - mediaReal14; }
+                <small class="@(dif > 0 ? "pa-peor" : "pa-mejor")">@(dif >= 0 ? "▲" : "▼") @Seg(Math.Abs(dif)) frente a los 14 últimos reales (@Seg(mediaReal14))</small>
+            </article>
+            <article class="pa-dato" data-def="El intervalo de 15 minutos con más @Nombre(ind) proyectado del día, entre los que esperan 10 llamadas o más.">
+                <span>Franja con más @Nombre(ind)</span>
+                <strong>@(pico?.Intervalo ?? "—")</strong>
+                <small>@(pico is null ? "" : Seg(ValorI(pico)) + " · " + N0(pico.Llamadas) + " llamadas")</small>
+            </article>
+            <article class="pa-dato" data-def="El intervalo de 15 minutos con más llamadas proyectadas del día.">
+                <span>Franja con más llamadas</span>
+                <strong>@(masLlamadas?.Intervalo ?? "—")</strong>
+                <small>@(masLlamadas is null ? "" : N0(masLlamadas.Llamadas) + " llamadas · " + Seg(ValorI(masLlamadas)))</small>
+            </article>
+            <article class="pa-dato" data-def="La tipología (Motivo 2) que más pesa en las llamadas proyectadas del día, según la regresión logística.">
+                <span>Tipología que más pesa</span>
+                <strong class="pa-texto">@(principalDia.Length > 0 ? principalDia : "—")</strong>
+                <small>@(principalDia.Length > 0 ? P(pesoPrincipal) + " de las llamadas del día" : "")</small>
+            </article>
+        </div>
+    }
+
+    <article class="pa-bloque">
+        <header class="pa-bloque-cab">
+            <h3>@Nombre(ind) diario: los 60 últimos días y lo que viene</h3>
+            <p>Línea continua: real. Discontinua con banda: proyección. Barras: llamadas atendidas.</p>
+        </header>
+        <svg class="pa-svg" viewBox="0 0 @AnD @AlD" role="img" aria-label="@Nombre(ind) diario real y proyectado">
+            @for (int k = 0; k <= 4; k++)
+            {
+                double v = minD + (maxD - minD) * k / 4.0;
+                <line class="pa-rejilla" x1="@X(MiD)" x2="@X(AnD - MdD)" y1="@X(YD(v))" y2="@X(YD(v))" />
+                @Texto(MiD - 8, YD(v) + 4, N0(v), "pa-eje", "end")
+            }
+            @for (int i = 0; i < serie.Count; i++)
+            {
+                var d = serie[i];
+                double h = (AlD - MsD - MbD) * 0.35 * d.Llamadas / Math.Max(1, maxVolD);
+                <rect class="pa-vol @(d.Real ? "" : "futuro")" x="@X(XD(i) - anchoBarra / 2)" y="@X(AlD - MbD - h)" width="@X(anchoBarra)" height="@X(h)"><title>@Fecha(d.Fecha) · @(d.Real ? "Llamadas" : "Llamadas proyectadas") @N0(d.Llamadas)</title></rect>
+                @if (i % 7 == 0 || i == serie.Count - 1)
+                {
+                    @Texto(XD(i), AlD - MbD + 16, d.Fecha.ToString("d MMM", es).Replace(".", ""))
+                }
+            }
+            @if (primeroProy > 0)
+            {
+                var banda = Enumerable.Range(primeroProy, serie.Count - primeroProy).ToList();
+                string arriba = string.Join(" ", banda.Select((i, k) => (k == 0 ? "M" : "L") + X(XD(i)) + " " + X(YD(Alto(serie[i]) ?? Valor(serie[i])))));
+                string abajo = string.Join(" ", banda.AsEnumerable().Reverse().Select(i => "L" + X(XD(i)) + " " + X(YD(Bajo(serie[i]) ?? Valor(serie[i])))));
+                <path class="pa-banda" d="@arriba @abajo Z" />
+                <line class="pa-hoy" x1="@X(XD(primeroProy) - (XD(1) - XD(0)) / 2)" x2="@X(XD(primeroProy) - (XD(1) - XD(0)) / 2)" y1="@X(MsD)" y2="@X(AlD - MbD)" />
+                @Texto(XD(primeroProy) - (XD(1) - XD(0)) / 2 + 6, MsD + 12, "Hoy", "pa-eje", "start")
+                <path class="pa-futuro" d="@LineaD(Enumerable.Range(primeroProy - 1, serie.Count - primeroProy + 1).Select(i => (i, Valor(serie[i]))))" />
+            }
+            <path class="pa-real" d="@LineaD(Enumerable.Range(0, primeroProy > 0 ? primeroProy : serie.Count).Select(i => (i, Valor(serie[i]))))" />
+            @for (int i = 0; i < serie.Count; i++)
+            {
+                var d = serie[i];
+                string t = d.Real
+                    ? $"{Fecha(d.Fecha)} · {Nombre(ind)} real {Seg(Valor(d))} · Llamadas {N0(d.Llamadas)}"
+                    : $"{Fecha(d.Fecha)} · {Nombre(ind)} proyectado {Seg(Valor(d))} · Banda {Seg(Bajo(d) ?? 0)} a {Seg(Alto(d) ?? 0)} · Llamadas {N0(d.Llamadas)}";
+                <circle class="pa-punto @(d.Real ? "" : "futuro") @(d.Fecha == Model.Dia ? "elegido" : "")" cx="@X(XD(i))" cy="@X(YD(Valor(d)))" r="@X(d.Fecha == Model.Dia ? 5 : d.Real ? 2.4 : 3.4)"><title>@t</title></circle>
+            }
+        </svg>
+    </article>
+
+    <article class="pa-bloque">
+        <header class="pa-bloque-cab">
+            <h3>Cómo se comporta el día · @Model.Dia.ToString("dddd d 'de' MMMM", es)</h3>
+            <p>@Nombre(ind) proyectado cada 15 minutos con su banda; en gris, el mismo día de la semana real (media de las 8 últimas semanas). Barras: llamadas proyectadas.</p>
+        </header>
+        <nav class="pa-dias" aria-label="Día proyectado">
+            @foreach (var d in proyectados)
+            {
+                <a class="@(d.Fecha == Model.Dia ? "activo" : "") @(d.Fecha.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday ? "finde" : "")" href="@Ruta(dia: d.Fecha)">
+                    <span>@d.Fecha.ToString("ddd", es).Replace(".", "")</span><strong>@d.Fecha.Day</strong><small>@N0(Valor(d)) s</small>
+                </a>
+            }
+        </nav>
+        @if (tramos.Count == 0)
+        {
+            <div class="vacio">Ese día no tiene intervalos proyectados.</div>
+        }
+        else
+        {
+            <svg class="pa-svg" viewBox="0 0 @AnI @AlI" role="img" aria-label="@Nombre(ind) por intervalo de 15 minutos">
+                @for (int k = 0; k <= 4; k++)
+                {
+                    double v = minI + (maxI - minI) * k / 4.0;
+                    <line class="pa-rejilla" x1="@X(MiI)" x2="@X(AnI - MdI)" y1="@X(YI(v))" y2="@X(YI(v))" />
+                    @Texto(MiI - 8, YI(v) + 4, N0(v), "pa-eje", "end")
+                }
+                @for (int i = 0; i < tramos.Count; i++)
+                {
+                    var t = tramos[i];
+                    double h = (AlI - MsI - MbI) * 0.35 * t.Llamadas / Math.Max(1, maxVolI);
+                    <rect class="pa-vol futuro" x="@X(XI(i) - anchoI / 2)" y="@X(AlI - MbI - h)" width="@X(anchoI)" height="@X(h)"><title>@t.Intervalo · Llamadas proyectadas @N0(t.Llamadas)</title></rect>
+                    @if (t.Intervalo.EndsWith(":00"))
+                    {
+                        @Texto(XI(i), AlI - MbI + 16, t.Intervalo[..2] + " h")
+                    }
+                }
+                @{
+                    string arribaI = string.Join(" ", tramos.Select((t, i) => (i == 0 ? "M" : "L") + X(XI(i)) + " " + X(YI(AltoI(t)))));
+                    string abajoI = string.Join(" ", tramos.Select((t, i) => (t, i)).Reverse().Select(p => "L" + X(XI(p.i)) + " " + X(YI(BajoI(p.t)))));
+                    var perfilPts = tramos.Select((t, i) => (t, i)).Where(p => perfilPorIntervalo.TryGetValue(p.t.Intervalo, out var pf) && pf.LlamadasMedia >= 3).ToList();
+                }
+                <path class="pa-banda" d="@arribaI @abajoI Z" />
+                @if (perfilPts.Count > 1)
+                {
+                    <path class="pa-perfil" d="@string.Join(" ", perfilPts.Select((p, k) => (k == 0 ? "M" : "L") + X(XI(p.i)) + " " + X(YI(ValorP(perfilPorIntervalo[p.t.Intervalo])))))" />
+                }
+                <path class="pa-futuro" d="@string.Join(" ", tramos.Select((t, i) => (i == 0 ? "M" : "L") + X(XI(i)) + " " + X(YI(ValorI(t)))))" />
+                @for (int i = 0; i < tramos.Count; i++)
+                {
+                    var t = tramos[i];
+                    string real = perfilPorIntervalo.TryGetValue(t.Intervalo, out var pf) ? $" · Real del mismo día {Seg(ValorP(pf))}" : "";
+                    <circle class="pa-punto futuro" cx="@X(XI(i))" cy="@X(YI(ValorI(t)))" r="2.6"><title>@t.Intervalo · @Nombre(ind) proyectado @Seg(ValorI(t)) · Banda @Seg(BajoI(t)) a @Seg(AltoI(t))@real · Llamadas @N0(t.Llamadas) · Sobre todo @t.TipologiaPrincipal</title></circle>
+                }
+            </svg>
+            <div class="pa-leyenda">
+                <span class="futuro">@Nombre(ind) proyectado</span>
+                <span class="banda">Banda (p10–p90)</span>
+                <span class="perfil">Real, mismo día de la semana</span>
+                <span class="vol">Llamadas proyectadas</span>
+            </div>
+        }
+    </article>
+
+    @if (Model.FilasTipologia.Count > 0)
+    {
+        <article class="pa-bloque">
+            <header class="pa-bloque-cab pa-cab-fila">
+                <div>
+                    <h3>Tipologías proyectadas por franja · @Fecha(Model.Dia)</h3>
+                    <p>Qué parte de las llamadas de cada franja será de cada Motivo 2 (regresión logística multinomial). Más intenso, más peso.</p>
+                </div>
+                <div class="segmentado" role="group" aria-label="Franja">
+                    <a class="@(Model.Granularidad == "hora" ? "activo" : "")" href="@Ruta(gran: "hora")">Por hora</a>
+                    <a class="@(Model.Granularidad == "15" ? "activo" : "")" href="@Ruta(gran: "15")">Cada 15 min</a>
+                </div>
+            </header>
+            <div class="pa-tabla-caja">
+                <table class="pa-tipos">
+                    <thead>
+                        <tr>
+                            <th>Franja</th>
+                            <th class="num">Llamadas</th>
+                            @foreach (var c in Model.Columnas)
+                            {
+                                <th class="num" title="@c">@c</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var f in Model.FilasTipologia)
+                        {
+                            string mayor = f.Proporcion.Where(p => p.Key != "Otras").OrderByDescending(p => p.Value).Select(p => p.Key).FirstOrDefault() ?? "";
+                            <tr>
+                                <th>@f.Franja</th>
+                                <td class="num">@N0(f.Llamadas)</td>
+                                @foreach (var c in Model.Columnas)
+                                {
+                                    double p = f.Proporcion.TryGetValue(c, out var v) ? v : 0;
+                                    <td class="num pa-calor @(c == mayor ? "mayor" : "")" data-paso="@Celda(p)" title="@f.Franja · @c · @P(p) · @N0(p * f.Llamadas) llamadas">@P(p)</td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    }
+
+    <div class="pa-pareja">
+        <article class="pa-bloque">
+            <header class="pa-bloque-cab">
+                <h3>Cómo se eligió cada modelo</h3>
+                <p>@resumen("Backtest"): se entrena hasta ese corte y se compara con lo que pasó. Error = desviación media ponderada por llamadas; gana el de menos error por intervalo. El TMO va con el modelo del AHT: es el AHT más el timbre (un segundo de media).</p>
+            </header>
+            <table class="pa-modelos">
+                <thead><tr><th>Indicador</th><th>Modelo</th><th class="num">Error intervalo</th><th class="num">Error diario</th></tr></thead>
+                <tbody>
+                    @foreach (var m in datos.Modelos.Where(m => m.ErrorIntervalo is not null))
+                    {
+                        <tr class="@(m.Elegido ? "elegido" : "")">
+                            <td>@m.Indicador</td>
+                            <td>@m.Modelo @if (m.Elegido) { <span class="pa-chip">elegido</span> }</td>
+                            <td class="num">@m.ErrorIntervalo!.Value.ToString("N2", es)&#8239;%</td>
+                            <td class="num">@(m.ErrorDiario?.ToString("N2", es))&#8239;%</td>
+                        </tr>
+                    }
+                    @foreach (var m in datos.Modelos.Where(m => m.ErrorIntervalo is null))
+                    {
+                        <tr class="@(m.Elegido ? "elegido" : "")">
+                            <td>@m.Indicador</td>
+                            <td>@m.Modelo @if (m.Elegido) { <span class="pa-chip">elegido</span> }</td>
+                            <td class="num" colspan="2">log-loss @(m.LogLoss?.ToString("N4", es))@(m.Acierto is { } a ? " · acierta la principal en el " + a.ToString("N1", es) + " %" : "")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </article>
+
+        <article class="pa-bloque">
+            <header class="pa-bloque-cab">
+                <h3>Cómo se calcula</h3>
+            </header>
+            <ul class="pa-notas">
+                <li><strong>AHT</strong>: @resumen("AHT"). <strong>TMO</strong>: @resumen("TMO").</li>
+                <li><strong>Regresión lineal</strong> sobre el día de la semana, el intervalo, el día de la semana por hora, los festivos de España y la tendencia; pesa más lo reciente (media vida de 8 semanas).</li>
+                <li><strong>Gradient boosting</strong> y la <strong>media estacional</strong> de las 4 últimas semanas compiten en el backtest; las llamadas, con pérdida de Poisson.</li>
+                <li><strong>Tipologías</strong>: regresión logística multinomial con las 12 que más pesan y «Otras», sobre las 16 últimas semanas.</li>
+                <li>El diario es la suma de los 15 minutos: el @Nombre(ind) de cada intervalo ponderado por sus llamadas proyectadas.</li>
+                <li>Fuente: @resumen("Fuente"). Se rehace con <code>Herramientas/proyecciones/proyectar_atencion.py</code>.</li>
+            </ul>
+        </article>
+    </div>
+
+    @if (tramos.Count > 0)
+    {
+        <details class="pa-bloque pa-detalle">
+            <summary>Detalle de los 15 minutos · @Fecha(Model.Dia)</summary>
+            <div class="pa-tabla-caja">
+                <table class="pa-modelos">
+                    <thead><tr><th>Intervalo</th><th class="num">Llamadas</th><th class="num">AHT</th><th class="num">Banda AHT</th><th class="num">TMO</th><th class="num">Banda TMO</th><th>Tipología principal</th></tr></thead>
+                    <tbody>
+                        @foreach (var t in tramos)
+                        {
+                            <tr>
+                                <td>@t.Intervalo</td>
+                                <td class="num">@t.Llamadas.ToString("N1", es)</td>
+                                <td class="num">@Seg(t.Aht)</td>
+                                <td class="num">@N0(t.AhtBajo)–@N0(t.AhtAlto)</td>
+                                <td class="num">@Seg(t.Tmo)</td>
+                                <td class="num">@N0(t.TmoBajo)–@N0(t.TmoAlto)</td>
+                                <td>@t.TipologiaPrincipal · @P(t.ProporcionPrincipal)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </details>
+    }
+</section>

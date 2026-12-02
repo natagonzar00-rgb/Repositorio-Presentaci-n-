@@ -1,0 +1,25 @@
+# Librerías de Python del proyecto. Versiones con las que se probó todo (Python 3.15, Windows 11).
+# Instalar:   python -m pip install -r requirements.txt
+
+# Datos y cálculo
+numpy==2.5.4
+pandas==3.1.0
+scipy==1.18.1
+openpyxl==3.1.5          # leer y escribir los Excel de resultados
+
+# Modelos y estadística
+scikit-learn==1.9.1      # Ridge, Poisson, regresión logística, gradient boosting y red neuronal (MLP)
+xgboost==3.4.1
+statsmodels==0.15.0      # descomposición STL de la tendencia (tendencia.py)
+holidays==0.108          # festivos de España
+
+# Gráficas e informe
+matplotlib==3.11.2
+python-docx==1.2.0       # informe en Word (informe_word.py)
+
+# Conexión a BigQuery por ODBC (DSN BQCOL). En Python 3.15 pyodbc no se instala; pypyodbc, puro Python, hace el mismo papel.
+# Con otra versión de Python se puede usar pyodbc en su lugar.
+pypyodbc==1.3.6
+
+# Opcional: solo para revisar visualmente el Word convertido a PDF (no lo necesita ningún script)
+# pymupdf==1.28.2
