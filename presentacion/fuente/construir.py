@@ -53,7 +53,8 @@ css = "\n".join([fuente_css("Lora-Regular.ttf", 400, texto, "Lora"), fuente_css(
                  fuente_css("WorkSans-Regular.ttf", 400, texto, "Work Sans"), fuente_css("WorkSans-Bold.ttf", 700, texto, "Work Sans"),
                  fuente_css("DejaVuSans.ttf", 400, texto), fuente_css("DejaVuSans-Bold.ttf", 700, texto),
                  fuente_css("DejaVuSerif.ttf", 400, texto, "DejaVu Serif")])
-html = plantilla.replace("/*FUENTES*/", css).replace("/*DATOS*/null", datos)
+logo = "data:image/png;base64," + base64.b64encode((AQUI / "logo_usta.png").read_bytes()).decode("ascii")
+html = plantilla.replace("/*FUENTES*/", css).replace("/*DATOS*/null", datos).replace("/*LOGO*/", logo)
 salida = AQUI.parent / "presentacion_prediccion_atencion.html"
 salida.write_text(html, encoding="utf-8")
 print(f"Presentación: {salida} ({salida.stat().st_size / 1024:.0f} KB)")

@@ -225,6 +225,19 @@ h2::after{content:"";display:block;width:64px;height:4px;border-radius:2px;backg
 .obj-n{background:var(--acento2)!important;color:#14171f!important}
 .card.kpi:first-child{border-top:4px solid var(--acento2)}
 .hip .hn{color:var(--acento)}
+/* ---------- portada con el título ---------- */
+.slide.titulo{display:flex;align-items:center;justify-content:center}
+.tp{text-align:center;max-width:980px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0}
+.tp-logo{width:340px;max-width:70%;height:auto;margin-bottom:18px}
+.tp-etq{margin:0;font-family:"Work Sans","DejaVu Sans",sans-serif;font-size:15px;font-weight:700;color:var(--acento);letter-spacing:.04em}
+h1.tp-tit{max-width:none;font-size:46px;line-height:1.15;margin:0;text-wrap:balance}
+.tp-raya{width:120px;height:5px;border-radius:3px;background:var(--acento2)}
+.tp-sub{margin:0;font-size:19px;color:var(--tinta2);max-width:60ch;text-wrap:balance}
+.tp-fecha{margin:18px 0 0;font-family:"Work Sans","DejaVu Sans",sans-serif;font-size:14px;color:var(--suave)}
+.slide.on .tp > *{animation:subir .7s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .tp > *:nth-child(2){animation-delay:.08s}.slide.on .tp > *:nth-child(3){animation-delay:.16s}.slide.on .tp > *:nth-child(4){animation-delay:.26s}.slide.on .tp > *:nth-child(n+5){animation-delay:.34s}
+body.imprimir .slide.titulo{min-height:170mm}
+body.imprimir h1.tp-tit{background:none!important;color:var(--acento)!important}
 /* ---------- escala a pantallas grandes: el diseño base es 1180 px de ancho y JS fija --z ---------- */
 body:not(.imprimir) .slide{zoom:var(--z,1);padding-left:var(--padx,max(24px,calc((100vw - 1180px)/2)));padding-right:var(--padx,max(24px,calc((100vw - 1180px)/2)))}
 /* ---------- modo impresión (PDF): ?imprimir ---------- */
@@ -248,7 +261,19 @@ body.imprimir .grid > .card,body.imprimir .hip,body.imprimir table tr{break-insi
 <main id="main">
 
 <!-- 1 -->
-<section class="slide" data-t="Portada"><div class="portada">
+<section class="slide titulo" data-t="Título">
+<div class="tp">
+<img class="tp-logo" src="/*LOGO*/" alt="Universidad Santo Tomás">
+<p class="tp-etq">Proyecto de analítica predictiva</p>
+<h1 class="tp-tit">Predicción de llamadas, tiempos de atención, rellamada y no solución en el servicio de Atención</h1>
+<div class="tp-raya"></div>
+<p class="tp-sub">Proyección cada 15 minutos de llamadas, AHT y TMO para Yoigo y MásMóvil, validada con noviembre y proyectada a diciembre de 2026</p>
+<p class="tp-fecha">Diciembre de 2026</p>
+</div>
+</section>
+
+<!-- 1b -->
+<section class="slide" data-t="Introducción"><div class="portada">
 
 <h1>Cuántas llamadas habrá y cuánto durarán</h1>
 <p class="lead">Análisis de la base <b>genesys_cloud_agent_kpi</b>, tratamiento de los datos, modelos probados y cómo se eligió el mejor, con la comparación de lo real de <b>noviembre de 2026</b> frente a lo proyectado y la predicción de <b>diciembre de 2026</b>.</p>

@@ -4,39 +4,44 @@
 
 ## Reparto del tiempo
 
-Veinte minutos en 11 diapositivas: 5:00 de contexto y datos, 9:00 de modelos y validación y 6:00 de resultados. El texto en cursiva es lo que se dice en voz alta; lo que va entre corchetes es lo que haces en pantalla.
+Veinte minutos en 12 diapositivas: 5:00 de contexto y datos, 9:00 de modelos y validación y 6:00 de resultados. El texto en cursiva es lo que se dice en voz alta; lo que va entre corchetes es lo que haces en pantalla.
 
 | # | Diapositiva | Tiempo | Acumulado |
 | --- | --- | --- | --- |
-| 1 | Portada | 0:40 | 0:40 |
-| 2 | Objetivos | 1:00 | 1:40 |
-| 3 | Análisis exploratorio | 1:50 | 3:30 |
-| 4 | Tratamiento de datos | 1:30 | 5:00 |
-| 5 | Supuestos probados | 1:30 | 6:30 |
-| 6 | Modelos y variables | 2:00 | 8:30 |
-| 7 | Validación y significancia | 3:45 | 12:15 |
-| 8 | Hipótesis | 1:45 | 14:00 |
-| 9 | Noviembre: real frente a proyectado | 2:30 | 16:30 |
-| 10 | Diciembre: predicción | 2:00 | 18:30 |
-| 11 | Conclusiones | 1:30 | 20:00 |
+| 1 | Título | 0:20 | 0:20 |
+| 2 | Introducción | 0:30 | 0:50 |
+| 3 | Objetivos | 0:50 | 1:40 |
+| 4 | Análisis exploratorio | 1:50 | 3:30 |
+| 5 | Tratamiento de datos | 1:30 | 5:00 |
+| 6 | Supuestos probados | 1:30 | 6:30 |
+| 7 | Modelos y variables | 2:00 | 8:30 |
+| 8 | Validación y significancia | 3:45 | 12:15 |
+| 9 | Hipótesis | 1:45 | 14:00 |
+| 10 | Noviembre: real frente a proyectado | 2:30 | 16:30 |
+| 11 | Diciembre: predicción | 2:00 | 18:30 |
+| 12 | Conclusiones | 1:30 | 20:00 |
 
-Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, bootstrap y Wilcoxon) y deja los otros para las preguntas.
+Si vas justo de tiempo, en la diapositiva 8 enseña solo tres pasos (backtest, bootstrap y Wilcoxon) y deja los otros para las preguntas.
 
 ## Bloque 1. Contexto y datos (0:00 a 5:00)
 
-### 1. Portada (0:40)
+### 1. Título (0:20)
 
-*«Buenos días. La pregunta de hoy es sencilla: cuántas llamadas va a recibir Atención y cuánto van a durar, cada 15 minutos. Esta curva es el lunes 30 de noviembre: la línea continua es lo que pasó y la discontinua lo que el modelo proyectó un mes antes. Se parecen bastante, y en estos 20 minutos os cuento cómo llegamos ahí.»*
+*«Buenos días. Este es el proyecto de analítica predictiva sobre el servicio de Atención: cuántas llamadas va a recibir y cuánto van a durar, cada 15 minutos.»*
 
-[Señala la curva y luego las cuatro cifras de abajo: 1.348.326 llamadas analizadas, 5 modelos, 5,4 % de error diario y 109.462 llamadas previstas para diciembre.]
+### 2. Introducción (0:30)
 
-### 2. Objetivos (1:00)
+*«Esta curva es el lunes 30 de noviembre: la línea continua es lo que pasó y la discontinua lo que el modelo proyectó un mes antes. Se parecen bastante, y en estos 20 minutos os cuento cómo llegamos ahí.»*
+
+[Señala las cuatro cifras de abajo: 1.348.326 llamadas analizadas, 5 modelos, 5,4 % de error diario y 109.462 llamadas previstas para diciembre.]
+
+### 3. Objetivos (0:50)
 
 *«El objetivo general es proyectar, por intervalo de 15 minutos y por día, las llamadas, el AHT y el TMO de Atención, y elegir el modelo con evidencia estadística, no por intuición. El AHT es espera más conversación más postllamada; el TMO le suma el timbre.»*
 
 [Señala las tres tarjetas en orden:] *«Para llegar ahí hay tres objetivos específicos: conocer y depurar la base, comparar cinco modelos con validación temporal y pruebas de significancia, y validar con el noviembre real antes de proyectar diciembre. La presentación sigue ese orden.»*
 
-### 3. Análisis exploratorio (1:50)
+### 4. Análisis exploratorio (1:50)
 
 *«Primero, qué es la base. La tabla genesys_cloud_agent_kpi guarda un tramo de agente por fila. Analizamos solo las llamadas entrantes, INBOUND, de este año, del 1 de enero al 30 de noviembre: 14,4 millones de tramos en 334 días, sin ninguno vacío. El 82 % se atiende y el 99 % es voz.»*
 
@@ -44,7 +49,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 [Señala la columna de la derecha:] *«Y así se comporta la demanda, que es lo que el modelo tiene que capturar. De lunes a viernes entra entre 1,2 y 1,3 veces el día medio; el sábado la mitad y el domingo un tercio. El pico va de 10 a 13 h. Y un festivo entre semana baja las llamadas entre un 61 y un 81 %, por eso lo tratamos como un domingo.»*
 
-### 4. Tratamiento de datos (1:30)
+### 5. Tratamiento de datos (1:30)
 
 [Deja que se anime el embudo.] *«De los tramos INBOUND a la serie del modelo: de 14,4 millones nos quedamos con 11,8 millones atendidos, y de ellos con 1,35 millones de las 8 colas de Atención. Quitamos 379 duplicados exactos y agregamos por día, intervalo y motivo. Quedan 74.760 filas con 1.348.326 llamadas, la misma cifra de la portada.»*
 
@@ -56,7 +61,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 ## Bloque 2. Modelos y validación (5:00 a 14:00)
 
-### 5. Supuestos probados (1:30)
+### 6. Supuestos probados (1:30)
 
 *«Antes de elegir modelos comprobamos cinco supuestos, cada uno con su prueba formal, sobre 327 días sin festivos.»*
 
@@ -68,7 +73,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 - *«Estacionariedad: Dickey-Fuller no encuentra raíz unitaria, pero KPSS detecta el cambio de nivel de marzo en llamadas. Por eso hay tendencia y pesa más lo reciente.»*
 - *«Estacionalidad: Kruskal-Wallis la confirma por día de la semana y por hora, con p menor que 0,001. Es lo que más explica las llamadas.»*
 
-### 6. Modelos y variables (2:00)
+### 7. Modelos y variables (2:00)
 
 *«Comparamos cinco modelos con los mismos datos, pesos y validación. Para cada uno veis qué variables usa y qué hace, paso a paso.»*
 
@@ -80,7 +85,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 [Señala la tabla de la derecha:] *«Y aquí, de dónde sale cada variable en la tabla: las llamadas son tramos entrantes atendidos; Suma_AHT es hold_time más talk_time más after_call_time; el TMO suma también ringing_time.»*
 
-### 7. Validación y significancia (3:45)
+### 8. Validación y significancia (3:45)
 
 *«Esta es la diapositiva clave: cómo sabemos que el modelo elegido es mejor de verdad. Son seis pasos.»*
 
@@ -98,7 +103,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 [Señala el recuadro de abajo:] *«Conclusión: la regresión lineal es el modelo elegido, con el menor error en los tres indicadores, 15,1 % en llamadas y 9,4 % en AHT y TMO. Y la regla es esta: solo decimos que un modelo es mejor si el intervalo no contiene el cero y el p de Holm es menor que 0,05.»*
 
-### 8. Hipótesis (1:45)
+### 9. Hipótesis (1:45)
 
 *«El trabajo se resume en cinco hipótesis: tres se aceptan y dos se rechazan.»*
 
@@ -108,7 +113,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 ## Bloque 3. Resultados (14:00 a 20:00)
 
-### 9. Noviembre: real frente a proyectado (2:30)
+### 10. Noviembre: real frente a proyectado (2:30)
 
 *«Entrenamos el modelo solo con datos hasta el 31 de octubre y le pedimos el mes entero, como si estuviéramos a 1 de noviembre. En volumen casi clavó el mes: 114.695 llamadas proyectadas frente a 114.516 reales, un 0,2 % de diferencia. El error medio por día fue del 5,4 %.»*
 
@@ -118,7 +123,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 [Despliega un intervalo y vuelve arriba; no te quedes más de 20 segundos en la tabla.]
 
-### 10. Diciembre: predicción (2:00)
+### 11. Diciembre: predicción (2:00)
 
 *«Para diciembre reentrenamos con todo hasta el 30 de noviembre. Se esperan 109.462 llamadas, un 4,4 % menos que en noviembre, con un AHT de 690 segundos.»*
 
@@ -126,7 +131,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 [Pulsa Nochebuena en la tabla de días especiales para mostrar su detalle por intervalo.]
 
-### 11. Conclusiones (1:30)
+### 12. Conclusiones (1:30)
 
 [Recorre las tres cifras de arriba:] *«Tres ideas para quedarse. Una: la regresión lineal es el modelo elegido; gana 17 de 28 semanas y no por azar. Dos: en noviembre acertó el volumen, con un 0,2 % de diferencia, pero sobrestimó el AHT un 3 %, algo a vigilar. Tres: diciembre trae 109.462 llamadas con caídas fuertes en los festivos.»*
 
