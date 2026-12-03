@@ -444,6 +444,7 @@ td{border-bottom-color:#f0ebfb}
 
 <script>
 const D = /*DATOS*/null;
+if(!D){document.addEventListener('DOMContentLoaded',()=>{document.body.innerHTML='<div style="max-width:640px;margin:15vh auto;font:18px/1.5 sans-serif;padding:24px;border-radius:20px;background:#f3edff"><b>Esto es una plantilla, no la presentación.</b><br>No lleva datos, por eso las gráficas salen vacías. Abre <b>presentacion/presentacion_prediccion_atencion.html</b>.</div>';}); throw new Error('Plantilla sin datos');}
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF0 = new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'}), NF1 = new Intl.NumberFormat('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1,useGrouping:'always'}), NF2 = new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmt = (v,d=0) => v==null||isNaN(v) ? '—' : (d===0?NF0:d===1?NF1:NF2).format(v);
