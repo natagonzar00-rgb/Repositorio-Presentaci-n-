@@ -31,7 +31,7 @@ h3{font-size:15px;margin:0 0 8px;font-weight:700}
 .eti{text-transform:uppercase;font-size:12px;letter-spacing:.08em;color:var(--acento);font-weight:600;margin-bottom:6px}
 .lead{color:var(--tinta2);font-size:16px;max-width:72ch;margin:0 0 22px}
 .grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}}
+@media screen and (max-width:900px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}}
 .card{background:var(--tarjeta);border:1px solid var(--borde);border-radius:10px;padding:16px 18px}
 .card.txt{background:none;border:0;border-top:1px solid var(--borde);border-radius:0;padding:12px 2px 0}
 .card.kpi{background:none;border:0;border-left:1px solid var(--borde);border-radius:0;padding:2px 0 2px 16px}
@@ -142,7 +142,7 @@ td{border-bottom-color:#f0ebfb}
 
 /* ---------- tablas desplegables, hipótesis, rejilla 2:1 ---------- */
 .g21{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);margin-top:14px}
-@media(max-width:900px){.g21{grid-template-columns:minmax(0,1fr)}}
+@media screen and (max-width:900px){.g21{grid-template-columns:minmax(0,1fr)}}
 .cab-tabla{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .tabs.mini button{padding:5px 13px;font-size:12.5px}
 table.desp th{white-space:nowrap}
@@ -172,6 +172,55 @@ table.desp tr.flash td{animation:destello 1.8s ease}
 .res.ok{background:#e2f3ea}.res.ko{background:#fbe5ee}.res.med{background:#fbf0d6}
 ul.compacta{margin:8px 0 0;padding-left:18px;font-size:13.5px}ul.compacta li{margin:5px 0}
 .porque td{font-size:13px;line-height:1.45}.porque td .pill{margin-top:5px}
+
+/* ---------- objetivos, embudo, imputación, validación, conclusiones ---------- */
+.obj-general{position:relative;border-radius:24px;padding:24px 28px;background:linear-gradient(120deg,#f3edff,#fbeef6);margin-top:6px}
+.obj-general p{margin:6px 0 0;font-size:21px;line-height:1.45;max-width:62ch;color:var(--tinta)}
+.obj-etq{font-size:13px;font-weight:700;color:var(--acento)}
+.obj-esp{margin-top:16px}.obj-esp .card{position:relative;padding-top:22px}
+.obj-n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;margin-bottom:8px}
+.obj-esp .pill{margin-top:8px}
+.indic{margin-top:16px}.ind{border:1px solid var(--borde);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.ind b{color:var(--acento)}.ind span{font-size:13px;color:var(--tinta2)}
+.patron{display:flex;flex-direction:column;gap:8px}.patron .pt{background:var(--tarjeta2);border-radius:14px;padding:9px 14px;display:flex;flex-direction:column;gap:1px}.eda3 table td,.eda3 table th{padding:6px 6px}
+.patron .pt b{font-size:20px;color:var(--acento);letter-spacing:-.01em}.patron .pt span{font-size:13px;color:var(--tinta2)}
+.embudo{display:flex;flex-direction:column;gap:12px}
+.emb{display:grid;grid-template-columns:1fr auto;grid-template-areas:'et num' 'bar bar';gap:4px 12px;align-items:end}.emb .et{grid-area:et}.emb .num{grid-area:num}.emb>div:nth-child(2){grid-area:bar}
+.emb .et b{display:block;font-size:14px}.emb .et span{font-size:12.5px;color:var(--tinta2)}
+.emb .bar{height:16px;border-radius:999px;background:var(--grad);transform-origin:left;animation:ancho 1.1s cubic-bezier(.2,.8,.2,1) both}
+.emb .num{text-align:right;font-variant-numeric:tabular-nums}.emb .num b{font-size:20px;display:block}.emb .num span{font-size:12.5px;color:var(--tinta2)}
+.imput .im{background:var(--tarjeta2);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;transition:transform .25s}
+.imput .im:hover{transform:translateY(-3px)}
+.imput .im .var{font-weight:700;color:var(--acento);font-size:14px}.imput .im p{margin:0;font-size:13px;color:var(--tinta)}
+.imput .im .ef{margin-top:auto;align-self:flex-start;font-size:12px;font-weight:700;background:#fff;border-radius:999px;padding:3px 10px;color:var(--tinta2)}
+.imput .im.lim{background:#fbf3f8}.imput .im.lim .var{color:#a8326a}
+table.campos td{font-size:12.5px;padding:6px 6px}table.campos td:first-child{white-space:nowrap;color:var(--acento)}
+.val-txt{display:flex;flex-direction:column}.val-txt p{font-size:14.5px;line-height:1.55}
+.paso-n{font-size:12px;font-weight:700;color:var(--acento)}
+.resultado{margin-top:auto;border-radius:16px;padding:14px 16px;background:linear-gradient(120deg,#f3edff,#fbeef6)}
+.resultado span{font-size:12px;font-weight:700;color:var(--acento)}.resultado p{margin:4px 0 0;font-size:15px}
+.btn-sec{border:1px solid var(--borde);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;color:var(--acento)}
+.btn-sec:hover{background:var(--tarjeta2)}
+.hips.grande{gap:12px}.hips.grande .hip{padding:16px 20px}.hips.grande .hip p{font-size:15px}.hips.grande .hip p.peq{font-size:13px}
+.concl .card{display:flex;flex-direction:column;gap:6px}
+.concl .big{font-size:38px;font-weight:700;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.concl h3{margin:0}
+.pasos{display:flex;flex-direction:column;gap:10px}
+.pa{display:flex;align-items:center;gap:12px;font-size:14px}
+.pa span{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--tarjeta2);color:var(--acento);font-weight:700}
+@media screen and (max-width:900px){.emb{grid-template-columns:1fr}}
+body.imprimir .concl .big{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:var(--acento)!important}
+/* ---------- modo impresión (PDF): ?imprimir ---------- */
+@page{size:356mm 200mm;margin:6mm}
+body.imprimir{-webkit-print-color-adjust:exact;print-color-adjust:exact;zoom:.82}
+body.imprimir .barra,body.imprimir .progreso,body.imprimir .nav,body.imprimir .indice,body.imprimir .tip{display:none!important}
+body.imprimir main{position:static;overflow:visible}
+body.imprimir .slide{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;overflow:visible;break-after:page;padding:18px 36px 20px}
+body.imprimir .slide:last-of-type{break-after:auto}
+body.imprimir *,body.imprimir *::before,body.imprimir *::after{animation:none!important;transition:none!important}
+body.imprimir .card{box-shadow:none}
+body.imprimir h1,body.imprimir .grid > .card.kpi:first-child .v{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:var(--acento)!important}
+body.imprimir .grid > .card,body.imprimir .hip,body.imprimir table tr{break-inside:avoid}
 </style>
 </head>
 <body>
@@ -192,121 +241,78 @@ ul.compacta{margin:8px 0 0;padding-left:18px;font-size:13.5px}ul.compacta li{mar
 </div></section>
 
 <!-- 2 -->
-<section class="slide" data-t="Objetivo y alcance">
-<h2>Qué se quiere predecir</h2>
-<p class="lead">Proyección por intervalo de 15 minutos y por día de tres indicadores de la operación de Atención, para planificar personal.</p>
-<div class="grid g3">
-<div class="card txt"><h3>Llamadas</h3><p class="muted">Entrantes atendidas por intervalo de 15 min. Es un <b>conteo</b>: nunca negativo y su varianza crece con el volumen.</p></div>
-<div class="card txt"><h3>AHT</h3><p class="muted">Tiempo medio de gestión = espera + conversación + postllamada (sin timbre), en segundos.</p></div>
-<div class="card txt"><h3>TMO</h3><p class="muted">Tiempo medio de operación = timbre + espera + conversación + postllamada. Sale ~1 s por encima del AHT.</p></div>
+<section class="slide" data-t="Objetivos">
+<h2>Objetivos</h2>
+<div class="obj-general"><span class="obj-etq">Objetivo general</span>
+<p>Proyectar por intervalo de 15 minutos y por día las <b>llamadas</b>, el <b>AHT</b> y el <b>TMO</b> de Atención, eligiendo con evidencia estadística el modelo de menor error, para planificar el personal.</p></div>
+<div class="grid g3 obj-esp">
+<div class="card"><span class="obj-n">1</span><h3>Conocer y depurar la base</h3><p class="muted">Describir qué es <code>genesys_cloud_agent_kpi</code> y cómo se comporta, y tratar nulos, duplicados y atípicos.</p><span class="pill">Exploratorio y tratamiento</span></div>
+<div class="card"><span class="obj-n">2</span><h3>Comparar cinco modelos</h3><p class="muted">Media de 4 semanas, regresión lineal, gradient boosting, XGBoost y red neuronal, con validación temporal y pruebas de significancia.</p><span class="pill">Modelos y validación</span></div>
+<div class="card"><span class="obj-n">3</span><h3>Validar y proyectar</h3><p class="muted">Contrastar la proyección de noviembre con lo real y predecir diciembre, incluidos los días especiales.</p><span class="pill">Noviembre y diciembre</span></div>
 </div>
-<h3 style="margin-top:22px">Universo que alimenta los modelos</h3>
-<div class="flujo">
-<div class="paso"><b>Tabla</b>16.967.608 filas y 140 columnas</div>
-<div class="paso"><b>Dirección</b>INBOUND (entrantes)</div>
-<div class="paso"><b>Estado</b>attended_call_kpi = 1</div>
-<div class="paso"><b>Marca</b>Yoigo y MásMóvil</div>
-<div class="paso"><b>Colas</b>8 colas de Atención (ATENFIDE)</div>
-<div class="paso"><b>Resultado</b>1,25 M de filas (7 % de la tabla)</div>
+<div class="grid g3 indic">
+<div class="ind"><b>Llamadas</b><span>Entrantes atendidas por intervalo de 15 min</span></div>
+<div class="ind"><b>AHT</b><span>Espera + conversación + postllamada, en segundos</span></div>
+<div class="ind"><b>TMO</b><span>AHT + timbre, en segundos</span></div>
 </div>
-<p class="peq" style="margin-top:14px">Grano final: día × intervalo de 15 min (hora de España) × Motivo 2. Periodo: desde el 01/01/2026. Además se modelan la rellamada (24 h y 72 h) y la no solución (resumen en «Hipótesis y rellamada»).</p>
 </section>
 
 <!-- 3 -->
-<section class="slide" data-t="Descripción de la base">
-<h2>La tabla genesys_cloud_agent_kpi</h2>
-<p class="lead">Un tramo de agente por fila. Conteos exactos en BigQuery sobre todas las filas (01/01 a 04/11/2026); distribuciones sobre una muestra de 1 de cada 28 conversaciones.</p>
+<section class="slide" data-t="Análisis exploratorio">
+<h2>Qué es la base y cómo se comporta</h2>
+<p class="lead">La tabla <b>genesys_cloud_agent_kpi</b> guarda un tramo de agente por fila. Conteos exactos en BigQuery del 01/01 al 04/11/2026.</p>
 <div class="grid g4">
 <div class="card kpi"><div class="v">16,97 M</div><div class="l">filas</div><div class="n">308 días, ninguno vacío</div></div>
-<div class="card kpi"><div class="v">140</div><div class="l">columnas</div><div class="n">67 de texto, 43 enteras, 23 de fecha y hora, 6 lógicas y 1 de fecha</div></div>
+<div class="card kpi"><div class="v">140</div><div class="l">columnas</div><div class="n">67 de texto, 43 enteras, 23 de fecha y hora</div></div>
 <div class="card kpi"><div class="v">78,7 %</div><div class="l">entrantes</div><div class="n">21,3 % salientes</div></div>
 <div class="card kpi"><div class="v">99,1 %</div><div class="l">voz</div><div class="n">0,8 % correo y 0,08 % callback</div></div>
 </div>
-<div class="grid g2" style="margin-top:16px">
-<div class="card"><h3>Indicadores sobre todos los tramos</h3><div id="tablaIndicadores"></div></div>
-<div class="card"><h3>Tiempos del universo (segundos)</h3>
-<table><thead><tr><th>Métrica</th><th class="n">Media</th><th class="n">Mediana</th><th class="n">p99</th><th class="n">Máx.</th></tr></thead><tbody>
-<tr><td>Timbre</td><td class="n">1,1</td><td class="n">1</td><td class="n">4</td><td class="n">11</td></tr>
-<tr><td>Espera</td><td class="n">0,7</td><td class="n">0</td><td class="n">0</td><td class="n">3.738</td></tr>
-<tr><td>Conversación</td><td class="n">689,7</td><td class="n">556</td><td class="n">2.679</td><td class="n">8.824</td></tr>
-<tr><td>Postllamada</td><td class="n">9,4</td><td class="n">10</td><td class="n">10</td><td class="n">2.197</td></tr>
-<tr><td><b>AHT</b></td><td class="n"><b>701,0</b></td><td class="n"><b>567</b></td><td class="n"><b>2.690</b></td><td class="n"><b>8.835</b></td></tr>
+<div class="grid g3 eda3" style="margin-top:16px">
+<div class="card"><h3>Qué pasa con los tramos</h3><div id="tablaIndicadores"></div></div>
+<div class="card"><h3>Cuánto duran (segundos, universo de Atención)</h3>
+<table><thead><tr><th>Componente</th><th class="n">Media</th><th class="n">Mediana</th><th class="n">p99</th></tr></thead><tbody>
+<tr><td>Timbre</td><td class="n">1,1</td><td class="n">1</td><td class="n">4</td></tr>
+<tr><td>Espera</td><td class="n">0,7</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Conversación</td><td class="n">689,7</td><td class="n">556</td><td class="n">2.679</td></tr>
+<tr><td>Postllamada</td><td class="n">9,4</td><td class="n">10</td><td class="n">10</td></tr>
+<tr class="mejor"><td>AHT</td><td class="n">701,0</td><td class="n">567</td><td class="n">2.690</td></tr>
 </tbody></table>
-<p class="peq">La conversación explica casi todo el AHT. Distribución con cola larga a la derecha (media &gt; mediana).</p></div>
+<p class="peq">La conversación es casi todo el AHT. Cola larga a la derecha: la media supera a la mediana.</p></div>
+<div class="card"><h3>Cómo se reparte la demanda</h3>
+<div class="patron">
+<div class="pt"><b>1,2–1,3×</b><span>el día medio, de lunes a viernes</span></div>
+<div class="pt"><b>0,5× y 0,3×</b><span>el sábado y el domingo</span></div>
+<div class="pt"><b>10 a 13 h</b><span>el pico de llamadas del día</span></div>
+<div class="pt"><b>−61 % a −81 %</b><span>en un festivo entre semana</span></div>
+</div></div>
 </div>
 </section>
 
 <!-- 4 -->
-<section class="slide" data-t="Volumen diario">
-<h2>Volumen diario y AHT, enero a noviembre de 2026</h2>
-<p class="lead" id="leadDiario"></p>
-<div class="tabs" id="tabsDiario"><button class="on" data-k="ll">Llamadas atendidas</button><button data-k="aht">AHT (s)</button></div>
-<div class="card"><div class="graf" id="gDiario"></div><p class="peq">Línea fina: dato diario. Línea gruesa: media móvil de 7 días. Círculos: festivos nacionales. Pasa el ratón para ver cada día.</p></div>
-<div class="grid g3" style="margin-top:14px">
-<div class="card txt"><h3>Tendencia (STL robusto)</h3><p class="muted">Las llamadas bajan de ~4.368/día en enero a ~3.353 en julio (−23 %) y se recuperan en otoño. Cambio de nivel más probable el <b>12/03/2026</b> (−14,8 %).</p></div>
-<div class="card txt"><h3>AHT</h3><p class="muted">Estable en ~685 s hasta septiembre; sube desde entonces (~718 s en octubre, +2,8 % cada 30 días en los últimos 90).</p></div>
-<div class="card txt"><h3>Días atípicos</h3><p class="muted">34 de 308 días a más de ±15 % de lo habitual: casi todos festivos, cargas a medias o los 2 días duplicados (28/06 y 04/07).</p></div>
-</div>
-</section>
 
 <!-- 5 -->
-<section class="slide" data-t="Semana y hora">
-<h2>Patrón semanal y horario</h2>
-<p class="lead">Promedios de septiembre a noviembre de 2026 en el universo de la proyección. Es la estacionalidad que los modelos deben capturar.</p>
-<div class="tabs" id="tabsPatron"><button class="on" data-k="ll">Llamadas</button><button data-k="aht">AHT (s)</button></div>
-<div class="grid g2">
-<div class="card"><h3 id="titSemana">Llamadas medias por día de la semana</h3><div class="graf" id="gSemana"></div></div>
-<div class="card"><h3 id="titHora">Llamadas medias por hora, de lunes a viernes</h3><div class="graf" id="gHora"></div></div>
-</div>
-<div class="grid g3" style="margin-top:14px">
-<div class="card txt"><p class="muted">De lunes a viernes, entre <b>1,18 y 1,29</b> veces el día medio; sábado <b>0,50</b> y domingo <b>0,30</b>.</p></div>
-<div class="card txt"><p class="muted">Pico de las <b>10 a las 13 h</b>. El abandono supera el 24 % entre las 18 y las 20 h.</p></div>
-<div class="card txt"><p class="muted">Los festivos nacionales entre semana reducen las llamadas entre un <b>61 y un 81 %</b>: se tratan como domingos en los modelos.</p></div>
-</div>
-</section>
 
 <!-- 6 -->
-<section class="slide" data-t="Datos nulos">
-<h2>Nulos: cuántos hay y qué significan</h2>
-<div class="grid g4">
-<div class="card kpi"><div class="v">47,3 %</div><div class="l">de las celdas vacías</div></div>
-<div class="card kpi"><div class="v">69</div><div class="l">columnas con &gt; 50 % nulos</div><div class="n">59 son de rellamada, encuesta o desborde</div></div>
-<div class="card kpi"><div class="v">2</div><div class="l">columnas 100 % vacías</div><div class="n">estimated_waiting_time_origin / _destiny</div></div>
-<div class="card kpi"><div class="v">36</div><div class="l">columnas sin ningún nulo</div></div>
-</div>
-<div class="grid g2" style="margin-top:16px">
-<div class="card"><h3>Columnas con más nulos (% de filas)</h3><div id="gNulos"></div></div>
-<div class="card"><h3>Lectura</h3>
-<ul>
-<li>La mayoría de los nulos son <b>estructurales</b>: el campo solo existe si ocurre el evento (hubo rellamada, se respondió la encuesta, hubo desborde). No es un fallo de carga.</li>
-<li>En el universo de la proyección <b>no hay ningún tramo sin componentes de tiempo</b>: AHT y TMO no tienen nulos que imputar hoy.</li>
-<li>De las 21 columnas de rellamada, solo <code>redial_customer_operations_72h_kpi_eval</code> tiene nulos: <b>152.444 (12 %)</b>, repartidos en todos los meses y colas.</li>
-<li><b>Motivo 2</b> (tipología) no viene en la tabla: se cruza con Insights-YGMM, que guarda ~3 meses; antes de agosto sale «(sin tipología)».</li>
-</ul>
-<p class="peq" id="notaMotivo"></p></div>
-</div>
-</section>
 
 <!-- 7 -->
-<section class="slide" data-t="Tratamiento de nulos, duplicados y atípicos">
-<h2>Tratamiento de nulos, duplicados y atípicos</h2>
-<p class="lead">Reglas de <code>limpieza.py</code>, aplicadas en este orden: duplicados → tiempos → rellamada (si se rellenara antes, las dos copias de un par serían iguales y no se podría elegir la evaluada).</p>
-<div class="card scrollx"><table><thead><tr><th>Variable</th><th>Regla de tratamiento</th><th>Efecto hoy</th></tr></thead><tbody>
-<tr><td><b>AHT y TMO</b></td><td>Si falta, se suman sus componentes con <code>COALESCE(…, 0)</code>. Si tampoco hay componentes, se imputa con el <b>promedio de los 28 días anteriores de la misma cola</b> (o de todas si la cola no tiene datos).</td><td>No se dispara: 0 tramos sin tiempos.</td></tr>
-<tr><td><b>Rellamada 24 h</b> (<code>redial_attended_*_kpi</code>)</td><td>Si hubo llamada atendida y el KPI es nulo → <b>0</b>. Las columnas <code>*_next_*</code> no se tocan.</td><td>Sin nulos en el universo.</td></tr>
-<tr><td><b>Rellamada 72 h evaluada</b></td><td>Desde el 30/11/2026, el nulo significa <b>«no evaluada»</b>: se deja nulo y la llamada queda fuera de la tasa (antes se ponía a 0 y bajaba la tasa).</td><td>152.444 llamadas excluidas de la tasa de 72 h (22 % entre las evaluadas).</td></tr>
-<tr><td><b>Huecos de volumen</b> (intervalo sin llamadas)</td><td>Se imputa con el <b>promedio de 4 semanas</b> del mismo día e intervalo solo si hay evidencia de llamadas en otros campos (p. ej. abandonadas); si no, vale 0.</td><td id="tdHuecos">—</td></tr>
-<tr><td><b>Días a medio cargar</b></td><td>Se quitan del final los días por debajo del 85 % de la mediana de su día de la semana (4 semanas previas, salvo festivos).</td><td>El último día llega incompleto (01/12 en esta ejecución).</td></tr>
-</tbody></table></div>
-<div class="grid g2" style="margin-top:16px">
-<div class="card txt"><h3>Duplicados</h3>
-<ul><li>Tabla completa: <b>235.347</b> filas sobrantes por tramo (1,39 %).</li>
-<li>Universo: <b>3.584</b> (0,29 %), concentrados en 2 días cargados dos veces: <b>28/06 y 04/07</b> (aparecían con 2,2 y 2,4 veces el volumen habitual).</li>
-<li>379 pares idénticos en las 140 columnas; 3.205 difieren solo en la rellamada a 72 h. Decisión (06/11): se conservan los que difieren; se quitan los idénticos.</li></ul></div>
-<div class="card txt"><h3>Atípicos</h3>
-<ul><li>AHT: mediana 567 s, p99 2.690 s, máximo 8.835 s (2,5 h). Solo <b>10 tramos</b> pasan de 2 h.</li>
-<li>Excluir los &gt; 2 h cambia el AHT medio un <b>−0,01 %</b>; recortar al p99, −0,86 %. <b>No se recortan</b>: son llamadas reales.</li>
-<li>Los tiempos de cientos de horas de la tabla completa (postllamada de 254 h) quedan fuera del universo.</li></ul></div>
+<section class="slide" data-t="Tratamiento de datos">
+<h2>Tratamiento de los datos</h2>
+<p class="lead">De la tabla completa a la serie que usan los modelos, y cómo se rellena lo que falta.</p>
+<div class="grid g2 trat">
+<div class="card embudo" id="embudo"></div>
+<div><h3 style="margin:0 0 10px">Cómo se imputa cada variable</h3>
+<div class="grid g2 imput">
+<div class="im"><span class="var">AHT y TMO</span><p>Si falta, se suman sus componentes. Sin componentes: promedio de 28 días de la misma cola.</p><span class="ef">0 tramos sin tiempos</span></div>
+<div class="im"><span class="var">Rellamada 24 h</span><p>Nulo con la llamada atendida: se pone a 0.</p><span class="ef">Sin nulos en el universo</span></div>
+<div class="im"><span class="var">Rellamada 72 h</span><p>Nulo significa «no evaluada»: se deja fuera de la tasa.</p><span class="ef">152.444 llamadas excluidas</span></div>
+<div class="im"><span class="var">Intervalo sin llamadas</span><p>Promedio de 4 semanas del mismo día e intervalo si hay evidencia; si no, 0.</p><span class="ef" id="efHuecos">—</span></div>
+</div></div>
+</div>
+<h3 style="margin-top:16px">Limpieza</h3>
+<div class="grid g3 imput">
+<div class="im lim"><span class="var">Duplicados</span><p>Se quitan las filas idénticas en las 140 columnas.</p><span class="ef">379 filas fuera</span></div>
+<div class="im lim"><span class="var">Atípicos</span><p>No se recortan: son llamadas reales. Quitar las de más de 2 h mueve el AHT un 0,01 %.</p><span class="ef">0 filas fuera</span></div>
+<div class="im lim"><span class="var">Días a medio cargar</span><p>Se quita el último día si no llega al 85 % de su mediana habitual.</p><span class="ef">1 día por ejecución</span></div>
 </div>
 </section>
 
@@ -328,71 +334,37 @@ ul.compacta{margin:8px 0 0;padding-left:18px;font-size:13.5px}ul.compacta li{mar
 
 <!-- 9 -->
 <section class="slide" data-t="Modelos y fórmulas">
-<h2>Los cinco modelos candidatos y su fórmula</h2>
-<p class="lead">Todos con las mismas variables, los mismos datos, los mismos pesos y la misma validación, para que la comparación sea justa.</p>
+<h2>Los modelos, con las variables que se usaron</h2>
+<p class="lead">d = día, i = intervalo de 15 minutos. Todos con los mismos datos, pesos y validación.</p>
 <div class="tabs" id="tabsModelo"></div>
+<div class="grid g21" style="margin-top:0">
 <div class="card" id="fichaModelo"></div>
-<div class="card" style="margin-top:14px"><h3>Comunes a todos</h3>
-<div class="formula">w<sub>t</sub> = 0,5<sup>(T − t) / 56</sup> × (llamadas<sub>t</sub> en AHT y TMO)</div>
-<p class="muted">Peso por recencia con media vida de 56 días (8 semanas): lo reciente manda. En AHT y TMO se multiplica además por las llamadas del intervalo (uno de 300 llamadas pesa más que uno de 3). Los festivos se tratan como domingo.</p>
-<p class="muted">Variables de la regresión y la red: <b>x</b> = [día de la semana (7), intervalo de 15 min (~65), día × hora (7 × 17), festivo, tendencia t/30] ≈ 190 columnas dummy. Variables de los árboles: día de la semana, intervalo, festivo, días desde el origen y día del mes.</p></div>
+<div class="card"><h3>De la tabla a las variables</h3>
+<table class="campos"><tbody>
+<tr><td><b>Llamadas<sub>d,i</sub></b></td><td>Tramos con <code>direction = 'INBOUND'</code>, <code>attended_call_kpi = 1</code>, marca Yoigo o MásMóvil y las 8 colas de Atención</td></tr>
+<tr><td><b>Suma_AHT</b></td><td><code>hold_time + talk_time + after_call_time</code></td></tr>
+<tr><td><b>Suma_TMO</b></td><td><code>ringing_time</code> + los tres anteriores</td></tr>
+<tr><td><b>d, dow(d)</b></td><td>Fecha de <code>start_time</code> en hora de Madrid; un festivo cuenta como domingo</td></tr>
+<tr><td><b>i, hora(i)</b></td><td><code>start_time</code> redondeado a 15 min (65 intervalos, 17 horas)</td></tr>
+<tr><td><b>festivo<sub>d</sub></b></td><td>Festivo nacional de España (1 o 0)</td></tr>
+<tr><td><b>t<sub>d</sub></b></td><td>Días desde el inicio de los datos ÷ 30</td></tr>
+<tr><td><b>Peso</b></td><td>La mitad cada 56 días hacia atrás; en AHT y TMO, × las llamadas del intervalo</td></tr>
+</tbody></table></div>
+</div>
 </section>
 
 <!-- 10 -->
-<section class="slide" data-t="Por qué estos modelos">
-<h2>Por qué se escogieron estos modelos</h2>
-<p class="lead">Los candidatos van de lo más simple a lo más flexible, con los mismos datos y variables, para saber si la complejidad paga. Primero se miró qué exigían los datos.</p>
-<div class="grid g4">
-<div class="card txt"><h3>Conteos con sobredispersión</h3><p class="muted">Las llamadas son enteros ≥ 0 y su varianza crece con el volumen (varianza / media = 2,21). Hace falta un modelo que no prediga negativos: enlace logarítmico o pérdida de Poisson.</p></div>
-<div class="card txt"><h3>Estacionalidad día × intervalo</h3><p class="muted">Un lunes a las 10 h no se parece a un sábado a las 10 h. El modelo debe recoger día de la semana, intervalo de 15 min y su cruce, y tratar los festivos aparte.</p></div>
-<div class="card txt"><h3>Poca historia y un salto de nivel</h3><p class="muted">Unos 11 meses de datos y una caída del 14,8 % el 12/03. No da para estimar la estacionalidad anual: el modelo debe aprender de lo reciente (media vida de 56 días).</p></div>
-<div class="card txt"><h3>Uso diario en planificación</h3><p class="muted">Se reentrena cada día para 3 indicadores × 65 intervalos. Debe entrenar en minutos y poder explicarse: cuánto suma un lunes, una hora punta o un festivo.</p></div>
-</div>
-<div class="card scrollx porque" style="margin-top:16px"><table><thead><tr><th style="width:15%">Modelo</th><th>Por qué entra</th><th>Qué aporta</th><th>Qué riesgo tiene</th><th style="width:19%">Qué pasó en 28 semanas</th></tr></thead><tbody>
-<tr><td><b>Media estacional de 4 semanas</b><br><span class="pill">referencia</span></td><td>Es lo que haría un planificador a mano. Si un modelo no la supera, no compensa su complejidad.</td><td>Sin parámetros; repite el patrón semanal y horario tal cual.</td><td>No sigue tendencias ni cambios de nivel; un festivo en las 4 semanas la distorsiona (por eso se sustituye por domingos).</td><td>Peor que la regresión en llamadas, AHT y TMO (+1,24 / +0,77 / +0,77 pp).</td></tr>
-<tr class="mejor"><td><b>Regresión lineal: Poisson y Ridge</b><br><span class="pill">elegido</span></td><td>Ya la usaba la proyección y se pidió expresamente. <b>Poisson</b> encaja con conteos; <b>Ridge</b> estabiliza las ~190 variables dummy.</td><td>Cada coeficiente se lee como el efecto de un día, una hora o un festivo; predice ≥ 0; la tendencia t/30 extrapola; entrena en segundos.</td><td>Solo capta las interacciones que se le dan (día × hora); supone efectos multiplicativos.</td><td><b>La mejor en los tres indicadores</b>: 15,1 % / 9,4 % / 9,5 % de error y 17 de 28 semanas ganadas.</td></tr>
-<tr><td><b>Gradient boosting</b></td><td>Prueba si hay relaciones no lineales o cruces que la lineal no tiene especificados.</td><td>Aprende interacciones sin definirlas; no supone ninguna distribución; admite variables categóricas.</td><td>Los árboles no extrapolan: no siguen una tendencia fuera de lo visto. Más hiperparámetros que ajustar.</td><td>Peor en llamadas, AHT y TMO (+1,42 / +0,73 / +0,76 pp). Es el mejor en rellamada (AUC 0,679).</td></tr>
-<tr><td><b>XGBoost</b></td><td>Comprueba si la regularización de las hojas y el ajuste de segundo orden mejoran al gradient boosting.</td><td>Objetivo de Poisson nativo y control explícito del sobreajuste.</td><td>El mismo límite de extrapolación; con pocos datos, más varianza.</td><td>Peor en las tres, sobre todo en AHT y TMO (+1,31 / +1,34 pp).</td></tr>
-<tr><td><b>Red neuronal (MLP)</b></td><td>La prueba más barata de si queda un patrón que ni la lineal ni los árboles captan. Es el MLP de scikit-learn porque torch no se instala en Python 3.15.</td><td>Puede aproximar cualquier función de las variables.</td><td>Pide muchos datos; cambia con la semilla (se promedian 3); difícil de explicar.</td><td>Peor en las tres (+1,14 / +0,41 / +0,41 pp).</td></tr>
-<tr><td><b>Regresión logística</b><br><span class="pill">clasificación</span></td><td>La versión de la regresión para sucesos sí / no (rellamada, no solución) y para repartir el Motivo 2.</td><td>Probabilidades interpretables y bien calibradas.</td><td>Lineal en las variables.</td><td>Rellamada: AUC 0,664 (el gradient boosting llega a 0,679). Tipologías: empata con la proporción histórica.</td></tr>
-</tbody></table></div>
-<div class="grid g2" style="margin-top:16px">
-<div class="card txt"><h3>Otras familias y por qué no se usaron</h3><ul>
-<li><b>SARIMA y Holt-Winters por serie</b>: harían falta ~195 series (65 intervalos × 3 indicadores); con 11 meses no hay estacionalidad anual que estimar, y gestionan mal los festivos y el salto de nivel.</li>
-<li><b>Suavizado exponencial y Kalman</b>: sí se probaron, en la tasa semanal de no solución, y perdieron frente a la media (hipótesis H6).</li>
-<li><b>Redes recurrentes (LSTM)</b>: necesitan años de historia, y torch no se instala en el entorno. El MLP ya muestra que una red no aporta.</li></ul></div>
-<div class="card txt"><h3>Cómo se decidió</h3><ul>
-<li>Todos con las mismas variables, pesos y validación: 28 semanas en orden temporal, IC por bootstrap de bloques y corrección de Holm.</li>
-<li>La estacionalidad es tan regular (día × intervalo) que una regresión bien especificada la recoge entera; los modelos complejos no encuentran señal adicional y añaden varianza.</li>
-<li><b>La información limita más que el algoritmo</b>: para mejorar hacen falta datos nuevos (campañas, incidencias, facturas), no un modelo más complejo.</li></ul></div>
-</div>
-</section>
 
 <!-- 11 -->
-<section class="slide" data-t="Métricas y método de selección">
-<h2>Cómo se mide el error y se elige el modelo</h2>
-<div class="grid g2">
-<div class="card"><h3>Error por intervalo (métrica principal)</h3>
-<div class="formula">E<sub>int</sub> = Σ<sub>i</sub> w<sub>i</sub> |ŷ<sub>i</sub> − y<sub>i</sub>| ⁄ Σ<sub>i</sub> w<sub>i</sub> y<sub>i</sub></div>
-<p class="muted">Error absoluto ponderado (WAPE). w = 1 en llamadas; w = llamadas reales en AHT y TMO. Se eligió porque lo pedido es la <b>curva de 15 minutos</b>.</p></div>
-<div class="card"><h3>Error diario (desempate)</h3>
-<div class="formula">E<sub>día</sub> = (1/D) Σ<sub>d</sub> |Ŷ<sub>d</sub> − Y<sub>d</sub>| ⁄ Y<sub>d</sub></div>
-<p class="muted">MAPE sobre el total (o la media ponderada) de cada día.</p></div>
-<div class="card"><h3>Sesgo</h3>
-<div class="formula">S = Σ w (ŷ − y) ⁄ Σ w y</div>
-<p class="muted">Positivo = se proyectó de más.</p></div>
-<div class="card txt"><h3>Rellamada y no solución (clasificación)</h3>
-<p class="muted"><b>AUC</b> (capacidad de ordenar el riesgo), <b>log-loss</b> y calibración por deciles.</p></div>
+<section class="slide" data-t="Validación y significancia">
+<h2>Cómo se validó y se eligió el modelo</h2>
+<p class="lead">Seis pasos, del error de cada semana a la decisión. Elige un paso y un indicador para ver de qué trata y qué salió.</p>
+<div class="selector"><div class="tabs" id="tabsVal" style="margin:0"></div><div class="tabs mini" id="tabsValInd" style="margin:0"></div></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card val-txt"><span class="paso-n" id="valN"></span><h3 id="valTit"></h3><p id="valQue"></p><div class="resultado"><span>Resultado</span><p id="valRes"></p></div></div>
+<div class="card"><div class="cab-tabla"><h3 id="valGTit" style="margin:0"></h3><div class="tabs mini" id="tabsValMod" style="margin:0"></div></div><div class="graf" id="gVal"></div><p class="peq" id="valNota"></p></div>
 </div>
-<h3 style="margin-top:18px">Validación y significación estadística</h3>
-<div class="flujo">
-<div class="paso"><b>Backtest temporal</b>Entrena con el pasado y predice semanas que no ha visto. 28 orígenes semanales.</div>
-<div class="paso"><b>Bootstrap por bloques</b>Remuestrea días u orígenes enteros (2.000 réplicas) → IC 95 %.</div>
-<div class="paso"><b>Comparación pareada</b>Diferencia de cada modelo con la regresión sobre las mismas filas.</div>
-<div class="paso"><b>Wilcoxon y Holm</b>p por bloque y corrección por comparaciones múltiples.</div>
-<div class="paso"><b>Decisión</b>«Mejor» solo si el IC de la diferencia no contiene el 0 y p<sub>Holm</sub> &lt; 0,05.</div>
-</div>
-<p class="peq" style="margin-top:10px">Banda de confianza de la proyección: percentiles 10 y 90 del cociente real / proyectado en el backtest, por hora y por día.</p>
+<div class="aviso"><b>Regla de decisión:</b> un modelo es mejor o peor que la regresión solo si el IC 95 % de la diferencia no contiene el 0 y el p de Holm es menor que 0,05.</div>
 </section>
 
 <!-- 12 -->
@@ -408,24 +380,15 @@ ul.compacta{margin:8px 0 0;padding-left:18px;font-size:13.5px}ul.compacta li{mar
 </section>
 
 <!-- 13 -->
-<section class="slide" data-t="Hipótesis y rellamada">
-<h2>Hipótesis contrastadas y rellamada</h2>
-<p class="lead">Una diferencia cuenta como real solo si el IC 95 % de la diferencia no contiene el 0 y el p de Holm es menor que 0,05.</p>
-<div class="grid g2">
-<div class="card"><h3>Seis hipótesis</h3><div class="hips">
+<section class="slide" data-t="Hipótesis">
+<h2>Hipótesis contrastadas</h2>
+<p class="lead">Tres se aceptan y dos se rechazan. Cuenta como real solo la diferencia cuyo IC 95 % no contiene el 0, con p de Holm menor que 0,05.</p>
+<div class="hips grande">
 <div class="hip"><span class="hn">H1</span><div><p>El historial del cliente y del agente predice la rellamada y la no solución mejor que la media.</p><p class="peq">AUC 0,66–0,68 frente a 0,54 en rellamada; 0,62–0,65 frente a 0,52 en no solución.</p></div><span class="res ok">Se acepta</span></div>
-<div class="hip"><span class="hn">H2</span><div><p>Los modelos no lineales mejoran a la lineal en llamadas, AHT y TMO.</p><p class="peq">La lineal es la mejor o empata; XGBoost y la red son significativamente peores en AHT y TMO.</p></div><span class="res ko">Se rechaza</span></div>
-<div class="hip"><span class="hn">H3</span><div><p>Gradient boosting estima el total semanal de rellamadas mejor que la media.</p><p class="peq">2,79 % frente a 2,95 %; diferencia no significativa.</p></div><span class="res med">No concluyente</span></div>
-<div class="hip"><span class="hn">H4</span><div><p>La información posterior a la llamada (Insights) mejora la predicción.</p><p class="peq">+0,06 de AUC en rellamada (0,730); es información de después de la llamada.</p></div><span class="res ok">Se acepta</span></div>
-<div class="hip"><span class="hn">H5</span><div><p>La tasa de no solución por agente suavizada (beta-binomial) predice mejor que la cruda.</p><p class="peq">Mejor log-verosimilitud; cobertura del 78 % y 93 % para el 80 % y 95 %.</p></div><span class="res ok">Se acepta</span></div>
-<div class="hip"><span class="hn">H6</span><div><p>Suavizado exponencial y Kalman mejoran a la media en la no solución semanal.</p><p class="peq">5,3 % y 5,5 % de error frente a 4,3 %.</p></div><span class="res ko">Se rechaza</span></div>
-</div></div>
-<div class="card"><h3>Rellamada por llamada: AUC por modelo</h3><p class="peq" style="margin-top:0">Los mismos cinco modelos en versión clasificación (logística en lugar de Ridge), en las 4 últimas semanas.</p><div class="graf" id="gAuc"></div>
-<ul class="compacta">
-<li>Todos superan a la referencia de forma significativa. <b>Gradient boosting</b> es el mejor: 0,679 [0,669; 0,689] a 24 h y 0,668 a 72 h.</li>
-<li>Con Insights (motivo, resolución, sentimiento) sube a <b>0,730</b>: útil para puntuar el riesgo al terminar la llamada, no para proyectar.</li>
-<li>No solución (<code>answer_2 = 2</code>, 19,3 % de 384.000 respuestas): AUC <b>0,646</b>.</li>
-<li>En el total semanal (2–3 % de error) ningún modelo supera de forma significativa a la media de 4 semanas.</li></ul></div>
+<div class="hip"><span class="hn">H2</span><div><p>Los modelos no lineales mejoran a la regresión lineal en llamadas, AHT y TMO.</p><p class="peq">La regresión es la mejor en los tres; los otros cuatro son peores en 20 a 28 de las 28 semanas (p de Holm &lt; 0,001).</p></div><span class="res ko">Se rechaza</span></div>
+<div class="hip"><span class="hn">H3</span><div><p>La información posterior a la llamada (Insights) mejora la predicción de la rellamada.</p><p class="peq">El AUC sube 0,06, hasta 0,730. Sirve para puntuar el riesgo al cerrar la llamada, no para proyectar.</p></div><span class="res ok">Se acepta</span></div>
+<div class="hip"><span class="hn">H4</span><div><p>La tasa de no solución por agente suavizada (beta-binomial) predice mejor que la cruda.</p><p class="peq">Mejor log-verosimilitud; los intervalos del 80 % y 95 % cubren el 78 % y el 93 %.</p></div><span class="res ok">Se acepta</span></div>
+<div class="hip"><span class="hn">H5</span><div><p>El suavizado exponencial y Kalman mejoran a la media en la no solución semanal.</p><p class="peq">5,3 % y 5,5 % de error frente a 4,3 % de la media.</p></div><span class="res ko">Se rechaza</span></div>
 </div>
 </section>
 
@@ -468,17 +431,26 @@ ul.compacta{margin:8px 0 0;padding-left:18px;font-size:13.5px}ul.compacta li{mar
 
 <!-- 19 -->
 <section class="slide" data-t="Conclusiones">
-<h2>Conclusiones y límites</h2>
-<div class="grid g2">
-<div class="card"><h3>Conclusiones</h3><ul id="conclusiones"></ul></div>
-<div class="card txt"><h3>Límites y próximos pasos</h3><ul>
-<li>Solo ~11 meses de historia; los efectos de Navidad salen de 2 a 5 temporadas (ver la confianza de cada día).</li>
-<li>Insights-YGMM guarda ~3 meses: la tipología solo es fiable desde agosto.</li>
-<li>Falta información que explicaría la rellamada: incidencias, averías, facturas.</li>
-<li>Pendiente: subir la proyección a una tabla de BigQuery y programar la ejecución diaria.</li>
-<li>Reevaluar el modelo cada mes con datos nuevos antes de cambiarlo.</li></ul></div>
+<h2>Conclusiones y próximos pasos</h2>
+<div class="grid g3 concl">
+<div class="card"><span class="big cuenta">17 de 28</span><h3>La regresión lineal es el modelo elegido</h3><p class="muted">Menor error en llamadas, AHT y TMO, y diferencias que no son azar (p de Holm &lt; 0,001).</p></div>
+<div class="card"><span class="big" id="conclNov"></span><h3>Noviembre: volumen casi exacto</h3><p class="muted" id="conclNovTxt"></p></div>
+<div class="card"><span class="big" id="conclDic"></span><h3>Llamadas previstas en diciembre</h3><p class="muted">Con caídas fuertes en Inmaculada, Nochebuena, Navidad y Nochevieja.</p></div>
 </div>
-<p class="peq" style="margin-top:18px">Fuentes: informes de EDA, del proyecto y académico (carpeta informe/), resultados/comparacion/modelos_resultado.xlsx y una ejecución de los modelos del proyecto con los reales hasta el 30/11/2026.</p>
+<div class="aviso"><b>La información limita más que el algoritmo.</b> Un 15 % de error por intervalo es casi el ruido del propio conteo; para bajarlo hacen falta datos nuevos, no un modelo más complejo.</div>
+<div class="grid g2" style="margin-top:6px">
+<div class="card"><h3>Límites</h3><ul class="compacta">
+<li>Solo ~11 meses de historia: Navidad se estima con 2 a 5 temporadas.</li>
+<li>La tipología solo es fiable desde agosto (Insights guarda ~3 meses).</li>
+<li>Faltan las causas de la rellamada: incidencias, averías, facturas.</li></ul></div>
+<div class="card"><h3>Próximos pasos</h3><div class="pasos">
+<div class="pa"><span>1</span>Subir la proyección a una tabla de BigQuery</div>
+<div class="pa"><span>2</span>Programar la ejecución diaria</div>
+<div class="pa"><span>3</span>Reevaluar el modelo cada mes y vigilar el sesgo del AHT</div>
+<div class="pa"><span>4</span>Incorporar incidencias, averías y facturas</div>
+</div></div>
+</div>
+<p class="peq" style="margin-top:14px">Fuentes: informes de EDA, del proyecto y académico (carpeta informe/), resultados/comparacion/ y una ejecución de los modelos con los reales hasta el 30/11/2026.</p>
 </section>
 
 </main>
@@ -517,7 +489,7 @@ function tabs(cont, items, on, cb){ const el=$(cont); el.innerHTML=items.map(([k
 function dibujarLineas(svg){ svg.querySelectorAll('path.serie').forEach((p,k)=>{ const L=p.getTotalLength(); if(!L) return; p.style.strokeDasharray=L; p.style.strokeDashoffset=L; p.getBoundingClientRect();
     p.style.transition=`stroke-dashoffset 1.1s cubic-bezier(.3,.7,.2,1) ${k*120}ms`; p.style.strokeDashoffset=0; setTimeout(()=>{p.style.strokeDasharray='';p.style.transition='';},1400+k*120); });
   svg.querySelectorAll('path.serie-d, path.banda, circle').forEach(p=>{ p.style.opacity=0; p.getBoundingClientRect(); p.style.transition='opacity .8s ease .5s'; p.style.opacity=''; }); }
-function contar(slide){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; slide.querySelectorAll('.kpi .v').forEach(el=>{ const fin=el.dataset.fin||el.textContent; el.dataset.fin=fin;
+function contar(slide){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; slide.querySelectorAll('.kpi .v, .cuenta-n').forEach(el=>{ const fin=el.dataset.fin||el.textContent; el.dataset.fin=fin;
     const m=fin.match(/^([\d.]+(?:,\d+)?)(.*)$/); if(!m) return; const dec=(m[1].split(',')[1]||'').length; const objetivo=parseFloat(m[1].replace(/\./g,'').replace(',','.')); const t0=performance.now(), dur=1000;
     const paso=now=>{ const x=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-x,3); el.textContent=fmt(objetivo*e,dec)+m[2]; if(x<1) requestAnimationFrame(paso); else el.textContent=fin; }; requestAnimationFrame(paso); }); }
 /* ---------------- tooltip ---------------- */
@@ -600,36 +572,21 @@ marea(); dibujos[0]=marea;
 $('#tablaIndicadores').innerHTML='<table><tbody>'+[['Atendidos',84.34],['Abandonados',15.66],['Nivel de servicio 20 s',42.16],['Nivel de servicio 180 s',57.15],['Encuesta pedida',39.36],['Rellamada 24 h (departamento)',11.0],['Transferidos',8.93],['Desbordados',5.5],['Encuesta respondida',1.10]]
  .map(([n,v])=>`<tr><td style="width:46%">${n}</td><td style="width:40%"><div class="barh" style="width:${v}%"></div></td><td class="n">${fmt(v,1)} %</td></tr>`).join('')+'</tbody></table>';
 
-/* ---------------- EDA diario ---------------- */
-$('#leadDiario').textContent=`${fmt(EDA.llamadas_total)} llamadas atendidas en ${EDA.dias} días (01/01 a 30/11/2026), entre ${fmt(Math.min(...EDA.diario.map(d=>d.ll)))} y ${fmt(Math.max(...EDA.diario.map(d=>d.ll)))} al día. Caída clara en fin de semana y festivos.`;
-let kDiario='ll';
-function mm7(v){ return v.map((_,i)=>{ if(i<6) return null; let s=0; for(let k=i-6;k<=i;k++) s+=v[k]; return s/7; }); }
-dibujos[S('Volumen diario')]=()=>{ const x=EDA.diario.map(d=>d.f), v=EDA.diario.map(d=>d[kDiario]);
-  lineas('#gDiario',{x, series:[{n:'Dato diario',c:'--suave',v,w:1,op:.8},{n:'Media 7 días',c:'--s1',v:mm7(v),w:2.5}], d:kDiario==='ll'?0:1, u:kDiario==='ll'?'':' s', alto:320,
-   marcas:EDA.diario.map((d,i)=>d.fest?i:-1).filter(i=>i>=0), etiqX:s=>['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][fecha(s).getMonth()], idxX:x.map((s,i)=>s.endsWith('-01')?i:-1).filter(i=>i>=0),
-   titTip:s=>`${DIAS[dow(s)]} ${fecha(s).toLocaleDateString('es-ES')}${EDA.diario.find(d=>d.f===s).fest?', festivo':''}`}); };
-tabs('#tabsDiario',[['ll','Llamadas atendidas'],['aht','AHT (s)']],'ll',k=>{kDiario=k;dibujos[S('Volumen diario')]();});
-
-/* ---------------- EDA semana / hora ---------------- */
-let kPat='ll';
-dibujos[S('Semana y hora')]=()=>{ const HH=EDA.hora.filter(h=>h.ll>=0.02*Math.max(...EDA.hora.map(z=>z.ll))); const minA=a=>Math.floor(Math.min(...a)*0.85/100)*100; barras('#gSemana',{x:EDA.semana.map(s=>DC[s.dow]), tt:EDA.semana.map(s=>DIAS[s.dow]), v:EDA.semana.map(s=>s[kPat]), d:kPat==='ll'?0:1, u:kPat==='ll'?' llamadas':' s', etq:true, min:kPat==='ll'?0:minA(EDA.semana.map(s=>s.aht))});
-  barras('#gHora',{x:HH.map(h=>h.h), tt:HH.map(h=>h.h+':00 a '+h.h+':59'), v:HH.map(h=>h[kPat]), d:kPat==='ll'?0:1, u:kPat==='ll'?' llamadas':' s', c:'--s1', min:kPat==='ll'?0:minA(HH.map(s=>s.aht))}); };
-tabs('#tabsPatron',[['ll','Llamadas'],['aht','AHT (s)']],'ll',k=>{kPat=k; $('#titSemana').textContent=(k==='ll'?'Llamadas medias':'AHT medio (s)')+' por día de la semana'; $('#titHora').textContent=(k==='ll'?'Llamadas medias':'AHT medio (s)')+' por hora, de lunes a viernes'; dibujos[S('Semana y hora')]();});
-
-/* ---------------- nulos ---------------- */
-$('#gNulos').innerHTML='<table><tbody>'+[['estimated_waiting_time_origin',100],['estimated_waiting_time_destiny',100],['answer_3',99.75],['question_3',99.63],['answer_1',98.90],['detractor / promoter',98.90],['question_1',98.58],['scheduled_origin_conversation_id',97.91],['redial_…_agency_1h_next_conversation_id',95.55],['redial_…_service_agency_1h_next_start_time',95.39],['redial_customer_operations_72h_kpi_eval (universo)',12.2]]
- .map(([n,v])=>`<tr><td style="font-size:12.5px;width:52%;word-break:break-all">${n}</td><td style="width:36%"><div class="barh" style="width:${v}%;background:var(${v>50?'--s1':'--s2'})"></div></td><td class="n">${fmt(v,1)} %</td></tr>`).join('')+'</tbody></table>';
-$('#notaMotivo').textContent=`En el CSV de la proyección (${fmt(EDA.filas_csv)} filas día × intervalo × motivo), ${fmt(EDA.motivo_nulo)} filas llegan sin Motivo 2 y se etiquetan «(sin tipología)».`;
-const hu=NOV.huecos||{}; $('#tdHuecos').textContent = hu.con_evidencia!=null ? `Hasta el 31/10: ${fmt(hu.con_evidencia)} huecos imputados con evidencia; ${fmt(hu.a_cero)} a 0.` : 'Se aplica antes de cada entrenamiento.';
+/* ---------------- tratamiento: embudo e imputación ---------------- */
+(function(){ const pasos=[['Tabla completa','genesys_cloud_agent_kpi, 01/01 a 04/11/2026',16967608,'filas'],['Universo de Atención','Entrantes atendidas, Yoigo y MásMóvil, 8 colas',1247142,'filas (7,4 %)'],
+   ['Sin duplicados','Fuera las filas idénticas en las 140 columnas',1246763,'filas (−379)'],['Serie de los modelos','Día × 15 min × Motivo 2, 01/01 a 30/11/2026',74760,`filas con ${fmt(EDA.llamadas_total)} llamadas`]];
+  const L=v=>Math.log10(v), mx=L(16967608), mn=4;
+  $('#embudo').innerHTML=pasos.map(([n,d,v,u],k)=>`<div class="emb"><div class="et"><b>${n}</b><span>${d}</span></div><div><div class="bar" style="width:${(100*(L(v)-mn)/(mx-mn)).toFixed(1)}%;animation-delay:${.15+k*.18}s"></div></div><div class="num"><b class="cuenta-n">${fmt(v)}</b><span>${u}</span></div></div>`).join('')+'<p class="peq" style="margin:0">Barras en escala logarítmica: cada paso reduce el tamaño en órdenes de magnitud.</p>';
+  const hu=NOV.huecos||{}; $('#efHuecos').textContent = hu.con_evidencia!=null ? `${fmt(hu.con_evidencia)} imputados, ${fmt(hu.a_cero)} a 0` : 'Antes de cada entrenamiento'; })();
 
 /* ---------------- modelos ---------------- */
 const FICHAS={
- me:['Media estacional de 4 semanas','Referencia',`ŷ(d, i) = <sup>1</sup>⁄<sub>K</sub> Σ<sub>k=1..4</sub> y(d − 7k, i)`,'Promedio del mismo día de la semana e intervalo en las 4 últimas semanas, sin festivos (un festivo usa la media de los domingos). En AHT y TMO es la suma de segundos entre la suma de llamadas.','Sin parámetros que ajustar.'],
- ri:['Regresión lineal: Poisson (llamadas) y Ridge (AHT, TMO)','Elegido',`Llamadas: y ~ Poisson(μ), &nbsp; log μ = x<sup>T</sup>β, &nbsp; min<sub>β</sub> −Σ w(y log μ − μ) + ½α‖β‖²<br><br>AHT, TMO: &nbsp; min<sub>β</sub> Σ w<sub>t</sub>(y<sub>t</sub> − x<sub>t</sub><sup>T</sup>β)² + α‖β‖²`,'El enlace logarítmico de Poisson garantiza predicciones positivas y efectos multiplicativos (el lunes es 1,25 veces el día medio en todas las horas). Ridge penaliza los coeficientes grandes para estabilizar las ~190 variables dummy.','Poisson α = 0,001 (2.000 iteraciones); Ridge α = 1.'],
- gb:['Gradient boosting (HistGradientBoosting)','Candidato',`F<sub>M</sub>(x) = F<sub>0</sub> + Σ<sub>m=1..M</sub> η · f<sub>m</sub>(x), &nbsp; f<sub>m</sub> ajusta el gradiente de la pérdida L(y, F<sub>m−1</sub>)`,'Suma de árboles; cada uno corrige el error de los anteriores. Pérdida de Poisson en llamadas y cuadrática en AHT y TMO. Día de la semana e intervalo como variables categóricas.','M = 400 árboles, η = 0,05, 31 hojas por árbol.'],
- xg:['XGBoost','Candidato',`Obj = Σ<sub>i</sub> L(y<sub>i</sub>, ŷ<sub>i</sub>) + Σ<sub>m</sub> Ω(f<sub>m</sub>), &nbsp; Ω(f) = γT + ½λ‖w‖²`,'Boosting con regularización explícita del tamaño y de los pesos de las hojas y aproximación de segundo orden de la pérdida. Objetivo count:poisson en llamadas.','400 árboles, profundidad 6, η = 0,05, submuestreo 0,8, λ = 1.'],
- ml:['Red neuronal (MLP)','Candidato',`ŷ = W<sub>3</sub> · ReLU(W<sub>2</sub> · ReLU(W<sub>1</sub>x + b<sub>1</sub>) + b<sub>2</sub>) + b<sub>3</sub>`,'Perceptrón multicapa sobre las mismas variables que la regresión; el objetivo se divide por su media para entrenar cerca de 1. Se promedian 3 semillas para reducir la varianza.','Capas de 64 y 32 neuronas, α = 0,001, tasa 0,001, 400 iteraciones.'],
- lo:['Regresión logística (tipologías, rellamada, no solución)','Clasificación',`P(y = k | x) = exp(x<sup>T</sup>β<sub>k</sub>) ⁄ Σ<sub>j</sub> exp(x<sup>T</sup>β<sub>j</sub>)`,'Multinomial para el Motivo 2 por franja (12 tipologías + «Otras», 16 semanas); binaria para la probabilidad de rellamada o no solución de cada llamada.','C = 0,5 (tipologías). Tipologías: log-loss 2,2002 frente a 2,2004 de la proporción histórica (empate).']};
+ me:['Media estacional de 4 semanas','Referencia',`Llamadas<sub>d,i</sub> = ¼ · Σ<sub>k=1..4</sub> Llamadas<sub>d−7k, i</sub><br><br>AHT<sub>d,i</sub> = Σ<sub>k</sub> Suma_AHT<sub>d−7k, i</sub> ⁄ Σ<sub>k</sub> Llamadas<sub>d−7k, i</sub> &nbsp;(TMO igual, con Suma_TMO)`,'El mismo día de la semana y el mismo intervalo de las 4 semanas anteriores. Las semanas que fueron festivo no entran; un festivo usa la media de los domingos. En AHT y TMO se suman los segundos y se dividen entre las llamadas, para que cada llamada pese lo mismo.','Sin parámetros que ajustar.'],
+ ri:['Regresión lineal: Poisson (llamadas) y Ridge (AHT, TMO)','Elegido',`log E[Llamadas<sub>d,i</sub>] = β<sub>0</sub> + β<sub>dow(d)</sub> + β<sub>i</sub> + β<sub>dow(d)×hora(i)</sub> + β<sub>f</sub>·festivo<sub>d</sub> + β<sub>t</sub>·t<sub>d</sub><br><br>AHT<sub>d,i</sub> = α<sub>0</sub> + α<sub>dow(d)</sub> + α<sub>i</sub> + α<sub>dow(d)×hora(i)</sub> + α<sub>t</sub>·t<sub>d</sub> &nbsp;(TMO igual)`,'Unas 190 columnas: 7 días de la semana, 65 intervalos, 7 × 17 cruces día × hora, festivo y tendencia. El logaritmo hace que los efectos multipliquen: el lunes es 1,25 veces el día medio en todas las horas. Ridge frena los coeficientes grandes para que tantas columnas no se descontrolen.','Poisson α = 0,001 (2.000 iteraciones); Ridge α = 1.'],
+ gb:['Gradient boosting (HistGradientBoosting)','Candidato',`Llamadas<sub>d,i</sub> = F<sub>0</sub> + Σ<sub>m=1..400</sub> 0,05 · árbol<sub>m</sub>( dow(d), i, festivo<sub>d</sub>, días desde el inicio, día del mes )`,'400 árboles en cadena: cada uno corrige lo que los anteriores fallan. Ve el día de la semana y el intervalo como categorías y aprende sus cruces sin que se le den. Pérdida de Poisson en llamadas y cuadrática en AHT y TMO.','400 árboles, tasa 0,05, 31 hojas por árbol.'],
+ xg:['XGBoost','Candidato',`Llamadas<sub>d,i</sub> = Σ<sub>m=1..400</sub> 0,05 · árbol<sub>m</sub>( dow(d), i, festivo<sub>d</sub>, días desde el inicio, día del mes ) &nbsp;con λ = 1 sobre las hojas`,'Las mismas cinco variables que el gradient boosting, con árboles más profundos y una penalización que frena las hojas extremas. Objetivo de Poisson en llamadas.','400 árboles, profundidad 6, tasa 0,05, submuestreo 0,8, λ = 1.'],
+ ml:['Red neuronal (MLP)','Candidato',`Llamadas<sub>d,i</sub> ⁄ media = ⅓ Σ<sub>s=1..3</sub> red<sub>s</sub>( dow(d), i, dow(d)×hora(i), festivo<sub>d</sub>, t<sub>d</sub> ) &nbsp;con red = 64 → 32 neuronas`,'Las mismas columnas que la regresión, pasadas por dos capas de neuronas. El objetivo se divide entre su media para entrenar cerca de 1, y se promedian 3 redes con semillas distintas para que el resultado no dependa del azar.','Capas de 64 y 32 neuronas, α = 0,001, tasa 0,001, 400 iteraciones.'],
+ lo:['Regresión logística (tipologías)','Clasificación',`P(Motivo_2<sub>d,i</sub> = k) = e<sup>z<sub>k</sub></sup> ⁄ Σ<sub>j</sub> e<sup>z<sub>j</sub></sup>, &nbsp; z<sub>k</sub> = γ<sub>k</sub> + γ<sub>k,dow(d)</sub> + γ<sub>k,i</sub> + γ<sub>k,dow(d)×hora(i)</sub> + γ<sub>k,f</sub>·festivo<sub>d</sub> + γ<sub>k,t</sub>·t<sub>d</sub>`,'Reparte las llamadas de cada intervalo entre las 12 tipologías más frecuentes y «Otras». Motivo_2 es Zoom_Motivo_2 de Insights-YGMM, cruzado por conversation_id y agent_step_order; se entrena con las 16 últimas semanas.','C = 0,5. Log-loss 2,2002 frente a 2,2004 de la proporción histórica (empate).']};
 tabs('#tabsModelo',[['me','Media 4 semanas'],['ri','Regresión lineal'],['gb','Gradient boosting'],['xg','XGBoost'],['ml','Red neuronal'],['lo','Logística']],'ri',k=>ficha(k));
 function ficha(k){ const f=FICHAS[k]; $('#fichaModelo').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>${f[0]}</h3><span class="pill">${f[1]}</span></div><div class="formula">${f[2]}</div><p>${f[3]}</p><p class="muted"><b>Hiperparámetros:</b> ${f[4]}</p>`; }
 ficha('ri');
@@ -655,13 +612,68 @@ function dibComp(){ const t=COMP[kComp]; const best=Math.min(...t.map(r=>r[1]));
 tabs('#tabsComp',Object.keys(COMP).map(k=>[k,k]),'Llamadas',k=>{kComp=k;dibComp();});
 dibujos[S('Comparación de modelos (28 semanas)')]=dibComp;
 
-/* ---------------- AUC ---------------- */
-dibujos[S('Hipótesis y rellamada')]=()=>{ const host=$('#gAuc'); const W=Math.max(300,host.clientWidth||450); const mods=['Media 4 semanas','Regresión logística','Gradient boosting','XGBoost','Red neuronal (MLP)']; const a24=[.544,.664,.679,.675,.671], a72=[.539,.649,.668,.667,.660];
-  const H=mods.length*48+50, m={l:140,r:46,t:30,b:20}, iw=W-m.l-m.r; const X=v=>m.l+(v-.5)/(.7-.5)*iw;
-  let g=`<svg viewBox="0 0 ${W} ${H}" height="${H}"><g class="eje">`+[.5,.55,.6,.65,.7].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t-6}" y2="${H-m.b}" stroke="${css('--rejilla')}"/><text x="${X(v)}" y="${m.t-10}" text-anchor="middle">${fmt(v,2)}</text>`).join('')+'</g>';
-  mods.forEach((n,i)=>{ const y=m.t+10+i*48; g+=`<text x="${m.l-10}" y="${y+12}" text-anchor="end" font-size="12.5" fill="${css('--tinta')}">${n}</text>`;
-    [[a24[i],'--s1','24 h',0],[a72[i],'--s2','72 h',16]].forEach(([v,c,l,o])=>{ g+=`<path d="M${X(.5)},${y+o}H${X(v)-3}Q${X(v)},${y+o} ${X(v)},${y+o+3}V${y+o+9}Q${X(v)},${y+o+12} ${X(v)-3},${y+o+12}H${X(.5)}Z" fill="${css(c)}"/><text x="${X(v)+5}" y="${y+o+10}" font-size="11" fill="${css('--tinta2')}">${fmt(v,3)}</text>`; }); });
-  host.innerHTML=g+`</svg><div class="chips"><span class="chip"><span class="sw" style="background:${css('--s1')}"></span>Rellamada 24 h</span><span class="chip"><span class="sw" style="background:${css('--s2')}"></span>Rellamada 72 h</span></div>`; };
+/* ---------------- validación y significancia ---------------- */
+const V=D.validacion, VK={me:'media estacional',gb:'gradient boosting',xg:'xgboost',ml:'red neuronal',ri:'lineal'};
+const PASOS=[['err','Error por intervalo'],['bt','Backtest temporal'],['bs','Bootstrap por bloques'],['pa','Comparación pareada'],['wh','Wilcoxon y Holm'],['ba','Banda p10–p90']];
+let kVal='err', indVal='Llamadas', modVal='me';
+const fila=(ind,n)=>COMP[ind].find(r=>r[0].startsWith(n));
+function dibVal(){ const I=IND[indVal], v=V[indVal], lin=v.err.lineal, n=lin.length, num=PASOS.findIndex(p=>p[0]===kVal)+1;
+  $('#valN').textContent=`Paso ${num} de 6`; $('#valTit').textContent=PASOS[num-1][1]; $('#tabsValMod').innerHTML=''; $('#valNota').textContent='';
+  const meR=fila(indVal,'Media'), riR=fila(indVal,'Regresión');
+  if(kVal==='err'){
+    $('#valQue').textContent='Mide cuánto se aleja la proyección de lo real en cada intervalo de 15 minutos: se suman los errores absolutos y se dividen entre el total real. En AHT y TMO cada intervalo pesa por sus llamadas. Es la métrica principal porque planificación trabaja con la curva de 15 minutos; el error diario desempata y el sesgo dice si se proyecta de más o de menos.';
+    $('#valRes').innerHTML=`En las 28 semanas, la regresión se equivoca un <b>${fmt(riR[1],1)} %</b> por intervalo en ${I.n}; la media de 4 semanas, un ${fmt(meR[1],1)} %. Es el menor error de los cinco.`;
+    $('#valGTit').textContent=`Error por intervalo, ${I.n} (%)`; const t=COMP[indVal];
+    barras('#gVal',{x:['Media','Regresión','Gr. boosting','XGBoost','Red'],tt:t.map(r=>r[0]),v:t.map(r=>r[1]),d:1,u:' %',etq:true,min:Math.floor(Math.min(...t.map(r=>r[1]))*0.85),alto:290}); }
+  if(kVal==='bt'){
+    $('#valQue').textContent='Se simula el uso real: se entrena solo con lo anterior a un domingo y se proyectan las 4 semanas siguientes, sin ver nada del futuro. Se repite en 28 domingos seguidos, de abril a octubre, y se mide el error de cada uno.';
+    $('#valRes').innerHTML=`La regresión tiene el menor error en <b>${riR[5]} de las 28 semanas</b> en ${I.n}, y su línea va por debajo de las demás casi todo el periodo.`;
+    $('#valGTit').textContent=`Error por intervalo de cada semana de prueba, ${I.n} (%)`;
+    lineas('#gVal',{x:v.origenes,series:[['ri','lineal',null,2.6],['me','media estacional','5 4',2],['gb','gradient boosting','2 4',1.6],['xg','xgboost','2 4',1.6],['ml','red neuronal','2 4',1.6]].map(([k,c,dash,w])=>({n:MOD[k].n,c:MOD[k].c,v:v.err[c],w,dash})),d:1,u:' %',alto:290,etiqX:fc,pasoX:4,titTip:s=>'Semana que empieza el '+fecha(s).toLocaleDateString('es-ES')});
+    $('#valNota').innerHTML=Object.keys(MOD).map(k=>`<span class="chip"><span class="sw" style="background:${css(MOD[k].c)}"></span>${MOD[k].n}</span>`).join(' '); }
+  if(kVal==='bs'){
+    $('#valQue').textContent='Las semanas no son independientes, así que no se remuestrean llamadas sueltas sino semanas enteras, con reposición, miles de veces. En cada réplica se recalcula la diferencia de error entre dos modelos; el 95 % central de todas esas diferencias es el intervalo de confianza.';
+    $('#valRes').innerHTML=`Media de 4 semanas frente a la regresión en ${I.n}: <b>+${fmt(meR[2],2)} puntos</b>, IC 95 % [${fmt(meR[3],2)}; ${fmt(meR[4],2)}]. El intervalo no toca el 0: la diferencia es real.`;
+    $('#valGTit').textContent='Diferencias de 1.000 remuestreos (media − regresión, pp)';
+    const d=v.err['media estacional'].map((x,k)=>x-lin[k]); const host=$('#gVal');
+    host.innerHTML='<div id="hist"></div><button class="btn-sec" id="remuestrear">Volver a remuestrear</button>';
+    const correr=()=>{ const R=[]; for(let r=0;r<1000;r++){ let s=0; for(let k=0;k<n;k++) s+=d[Math.floor(Math.random()*n)]; R.push(s/n); } R.sort((a,b)=>a-b);
+      const lo=R[25], hi=R[974], a=Math.min(0,R[0]), b=R[R.length-1], nb=30, cuentas=Array(nb).fill(0); R.forEach(x=>cuentas[Math.min(nb-1,Math.floor((x-a)/(b-a)*nb))]++);
+      const W=Math.max(300,host.clientWidth||450), H=250, m={l:16,r:16,t:16,b:30}, iw=W-m.l-m.r, ih=H-m.t-m.b, X=x=>m.l+(x-a)/(b-a)*iw, mxc=Math.max(...cuentas);
+      let g=`<svg viewBox="0 0 ${W} ${H}" height="${H}">`; cuentas.forEach((c,k)=>{ const x0=X(a+k*(b-a)/nb), w=iw/nb-2, h=c/mxc*ih, mid=a+(k+.5)*(b-a)/nb; g+=`<rect x="${x0+1}" y="${m.t+ih-h}" width="${w}" height="${h}" rx="3" fill="${mid>=lo&&mid<=hi?css('--s1'):css('--borde')}" class="${animar()?'barra-anim':''}" style="animation-delay:${k*15}ms"/>`; });
+      g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${m.t+ih}" stroke="${css('--malo')}" stroke-width="2"/><text x="${X(0)+5}" y="${m.t+12}" font-size="11.5" fill="${css('--malo')}">0 = sin diferencia</text>`;
+      [lo,hi].forEach(x=>g+=`<text x="${X(x)}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="${css('--tinta2')}">${fmt(x,2)}</text>`);
+      $('#hist').innerHTML=g+'</svg>'; $('#valNota').textContent=`En morado, el 95 % central: de ${fmt(lo,2)} a ${fmt(hi,2)} puntos. Ilustración con los 28 errores semanales; el IC oficial usa 4.000 réplicas sobre los totales.`; };
+    animarHasta=Date.now()+400; correr(); $('#remuestrear').onclick=()=>{animarHasta=Date.now()+400; correr();}; }
+  if(kVal==='pa'||kVal==='wh'){ tabs('#tabsValMod',[['me','Media'],['gb','Gr. boosting'],['xg','XGBoost'],['ml','Red']],modVal,k=>{modVal=k; dibVal();}); }
+  if(kVal==='pa'){
+    $('#valQue').textContent='Todos los modelos se evalúan sobre las mismas semanas, días e intervalos, y se mira la diferencia semana a semana con la regresión. Así el ruido común (una semana rara para todos) se cancela y queda solo lo que distingue a cada modelo.';
+    const m=VK[modVal], dif=v.err[m].map((x,k)=>x-lin[k]), peor=dif.filter(x=>x>0).length;
+    $('#valRes').innerHTML=`${MOD[modVal].n} es peor que la regresión en <b>${peor} de las 28 semanas</b> en ${I.n}.`;
+    $('#valGTit').textContent='Diferencia con la regresión por semana (pp)';
+    const host=$('#gVal'), W=Math.max(300,host.clientWidth||450), H=270, mg={l:44,r:10,t:14,b:28}, iw=W-mg.l-mg.r, ih=H-mg.t-mg.b, M=Math.max(...dif.map(Math.abs))*1.1, Y=y=>mg.t+ih/2-y/M*ih/2, bw=iw/n;
+    let g=`<svg viewBox="0 0 ${W} ${H}" height="${H}"><g class="eje">`+[-M/2,0,M/2].map(y=>`<line x1="${mg.l}" x2="${W-mg.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="${css('--rejilla')}"/><text x="${mg.l-6}" y="${Y(y)+4}" text-anchor="end">${fmt(y,1)}</text>`).join('');
+    v.origenes.forEach((o,k)=>{ if(k%4===0) g+=`<text x="${mg.l+bw*k+bw/2}" y="${H-8}" text-anchor="middle">${fc(o)}</text>`; }); g+='</g>';
+    dif.forEach((x,k)=>{ const y0=Y(0), y1=Y(x); g+=`<rect x="${mg.l+bw*k+2}" y="${Math.min(y0,y1)}" width="${bw-4}" height="${Math.abs(y1-y0)}" rx="3" fill="${css(x>0?'--malo':'--bueno')}" opacity=".85" class="${animar()?'barra-anim':''}" style="animation-delay:${k*25}ms"/>`; });
+    host.innerHTML=g+'</svg>'; $('#valNota').textContent='Barra hacia arriba: esa semana el modelo se equivocó más que la regresión. Hacia abajo: menos.'; }
+  if(kVal==='wh'){
+    $('#valQue').textContent='Wilcoxon comprueba si las 28 diferencias semanales se inclinan hacia un lado más de lo que daría el azar, sin suponer que sigan una distribución normal. Como se comparan cuatro modelos a la vez, Holm ajusta los p para no dar por buena una diferencia que solo salió por casualidad.';
+    const mx=Math.max(...Object.values(v.holm)); $('#valRes').innerHTML=`En ${I.n}, los cuatro p ajustados por Holm son <b>menores que ${mx<0.001?'0,001':fmt(mx,3)}</b>: ninguna de las diferencias con la regresión es casualidad.`;
+    $('#valGTit').textContent=`Pruebas frente a la regresión, ${I.n}`;
+    const p=x=>x<0.0001?'< 0,0001':x.toFixed(4).replace('.',',');
+    $('#gVal').innerHTML='<table><thead><tr><th>Modelo</th><th class="n">Semanas peor</th><th class="n">p Wilcoxon</th><th class="n">p Holm</th><th>Veredicto</th></tr></thead><tbody>'+['me','gb','xg','ml'].map(k=>{const c=VK[k]; return `<tr class="${k===modVal?'mejor':''}"><td>${MOD[k].n}</td><td class="n">${v.peor_semanas[c]} de 28</td><td class="n">${p(v.p[c])}</td><td class="n">${p(v.holm[c])}</td><td><span class="res ${v.holm[c]<0.05?'ko':'med'}">${v.holm[c]<0.05?'Peor':'Sin diferencia'}</span></td></tr>`;}).join('')+'</tbody></table>';
+    $('#valNota').textContent='p Holm menor que 0,05 y un IC que no contiene el 0: diferencia real.'; }
+  if(kVal==='ba'){
+    $('#valQue').textContent='Una cifra sola no basta para planificar. Con los errores del backtest se calcula el rango donde suele caer lo real: se toma el cociente real ÷ proyectado de cada día y se quedan sus percentiles 10 y 90. Así, el 80 % de los días debería caer dentro.';
+    const b=DIC.banda_dia[indVal], dentro=NOV.dias.filter(d=>d.real[indVal]>=d.lo[indVal]&&d.real[indVal]<=d.hi[indVal]).length;
+    $('#valRes').innerHTML=`En diciembre, un día se mueve normalmente entre el <b>${fmt(100*(b[0]-1),1)} %</b> y el <b>+${fmt(100*(b[1]-1),1)} %</b> de lo proyectado en ${I.n}. En noviembre cayeron dentro de la banda <b>${dentro} de 30 días</b>.`;
+    $('#valGTit').textContent=`Noviembre: lo real frente a la banda, ${I.n}`;
+    lineas('#gVal',{x:NOV.dias.map(d=>d.f),series:[{n:'Real',c:'--real',v:NOV.dias.map(d=>d.real[indVal]),w:2.4,dot:true},{n:'Regresión lineal',c:'--s1',v:NOV.dias.map(d=>d.pred.ri[indVal]),w:2}],banda:{lo:NOV.dias.map(d=>d.lo[indVal]),hi:NOV.dias.map(d=>d.hi[indVal])},d:I.d,u:I.u,alto:290,etiqX:fc,pasoX:5});
+    $('#valNota').textContent='Zona sombreada: banda p10–p90 de la regresión.'; }
+}
+tabs('#tabsVal',PASOS,'err',k=>{kVal=k; dibVal();});
+tabs('#tabsValInd',[['Llamadas','Llamadas'],['AHT','AHT'],['TMO','TMO']],'Llamadas',k=>{indVal=k; dibVal();});
+dibujos[S('Validación y significancia')]=dibVal;
 
 /* ---------------- noviembre ---------------- */
 const pct=(p,r)=>r?100*(p-r)/r:null;
@@ -740,16 +752,14 @@ function abrirDic(f){ abDic=true; diasDic.add(f); nuevoDic='d:'+f; tablaDicDia()
 tablaDicDia();
 
 /* ---------------- conclusiones ---------------- */
-$('#conclusiones').innerHTML=[
- `La <b>regresión lineal</b> (Poisson en llamadas, Ridge en AHT y TMO) es el modelo elegido: la mejor o empatada en 28 semanas de prueba, y significativamente mejor que XGBoost y la red en AHT y TMO.`,
- `En noviembre, proyectando el mes entero desde el 31/10, el error diario de llamadas fue del <b>${fmt(met('Llamadas','ri').ed,1)} %</b> y del <b>${fmt(met('AHT','ri').ed,1)} %</b> en AHT; por intervalo de 15 min, ${fmt(met('Llamadas','ri').ei,1)} % y ${fmt(met('AHT','ri').ei,1)} %.`,
- `En volumen el sesgo del mes fue casi nulo (${met('Llamadas','ri').sesgo>0?'+':''}${fmt(met('Llamadas','ri').sesgo,1)} %), pero el AHT se <b>sobreestimó un ${fmt(met('AHT','ri').sesgo,1)} %</b>: el modelo arrastró la subida de septiembre y octubre que en noviembre no continuó. Todos los modelos cometieron ese mismo sesgo.`,
- `El error por intervalo de llamadas (~15 %) está cerca del ruido propio del conteo (sobredispersión 2,2): no es esperable bajarlo mucho más con estas variables.`,
- `Para diciembre se prevén <b>${fmt(totDic('ri'))}</b> llamadas, con caídas fuertes en Inmaculada, Nochebuena, Navidad y Nochevieja y picos en los días de alrededor del puente.`,
- `La referencia sencilla es difícil de batir: los modelos complejos no compensan su coste. La información limita más que el algoritmo.`].map(x=>`<li>${x}</li>`).join('');
+(function(){ const rT=totNov('real'), pT=totNov('ri'), e=pct(pT,rT); $('#conclNov').textContent=`${e>0?'+':''}${fmt(e,1)} %`;
+  $('#conclNovTxt').textContent=`${fmt(pT)} llamadas proyectadas frente a ${fmt(rT)} reales. El AHT se sobrestimó un ${fmt(met('AHT','ri').sesgo,1)} %: arrastró la subida de septiembre y octubre.`;
+  $('#conclDic').textContent=fmt(totDic('ri')); })();
 
 window.addEventListener('resize',()=>{ if(dibujos[cur]) dibujos[cur](); });
-ir(Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1)));
+function modoImpresion(){ document.body.classList.add('imprimir'); slides.forEach(s=>s.classList.add('on')); cur=-1;
+  Object.values(dibujos).forEach(f=>f()); abNov=true; tablaNovDia(); abDic=true; tablaDicDia(); }
+if(new URLSearchParams(location.search).has('imprimir')) modoImpresion(); else ir(Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1)));
 </script>
 </body>
 </html>

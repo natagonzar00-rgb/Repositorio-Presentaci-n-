@@ -1,33 +1,29 @@
 # Guion: Predicción de Atención en 20 minutos
 
-2 de diciembre de 2026
+3 de diciembre de 2026
 
 ## Reparto del tiempo
 
-Veinte minutos en 16 diapositivas: 4:30 de contexto, 3:45 de calidad de datos, 7:15 de modelos y 4:30 de resultados. El texto en cursiva es lo que se dice en voz alta; lo que va entre corchetes es lo que haces en pantalla.
+Veinte minutos en 12 diapositivas: 5:00 de contexto y datos, 9:30 de modelos y validación y 5:30 de resultados. El texto en cursiva es lo que se dice en voz alta; lo que va entre corchetes es lo que haces en pantalla.
 
 | # | Diapositiva | Tiempo | Acumulado |
 | --- | --- | --- | --- |
 | 1 | Portada | 0:40 | 0:40 |
-| 2 | Objetivo y alcance | 0:50 | 1:30 |
-| 3 | Descripción de la base | 1:00 | 2:30 |
-| 4 | Volumen diario | 1:00 | 3:30 |
-| 5 | Semana y hora | 1:00 | 4:30 |
-| 6 | Datos nulos | 1:00 | 5:30 |
-| 7 | Tratamiento de nulos, duplicados y atípicos | 1:15 | 6:45 |
-| 8 | Supuestos probados | 1:30 | 8:15 |
-| 9 | Modelos y fórmulas | 1:30 | 9:45 |
-| 10 | Por qué estos modelos | 1:45 | 11:30 |
-| 11 | Métricas y método de selección | 1:15 | 12:45 |
-| 12 | Comparación de modelos (28 semanas) | 1:30 | 14:15 |
-| 13 | Hipótesis y rellamada | 1:15 | 15:30 |
-| 14 | Noviembre: real frente a proyectado | 2:00 | 17:30 |
-| 15 | Diciembre: predicción | 1:30 | 19:00 |
-| 16 | Conclusiones | 1:00 | 20:00 |
+| 2 | Objetivos | 1:00 | 1:40 |
+| 3 | Análisis exploratorio | 1:50 | 3:30 |
+| 4 | Tratamiento de datos | 1:30 | 5:00 |
+| 5 | Supuestos probados | 1:30 | 6:30 |
+| 6 | Modelos y fórmulas | 2:00 | 8:30 |
+| 7 | Validación y significancia | 3:00 | 11:30 |
+| 8 | Comparación de modelos (28 semanas) | 1:30 | 13:00 |
+| 9 | Hipótesis | 1:30 | 14:30 |
+| 10 | Noviembre: real frente a proyectado | 2:15 | 16:45 |
+| 11 | Diciembre: predicción | 1:45 | 18:30 |
+| 12 | Conclusiones | 1:30 | 20:00 |
 
-Si vas justo de tiempo, recorta las diapositivas 6 y 7 a 45 segundos cada una: el público suele preguntar más por los resultados que por la limpieza.
+Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, bootstrap y Wilcoxon) y deja los otros para las preguntas.
 
-## Bloque 1. Contexto y datos (0:00 a 4:30)
+## Bloque 1. Contexto y datos (0:00 a 5:00)
 
 ### 1. Portada (0:40)
 
@@ -35,93 +31,89 @@ Si vas justo de tiempo, recorta las diapositivas 6 y 7 a 45 segundos cada una: e
 
 [Señala la curva y luego las cuatro cifras de abajo: 1.348.326 llamadas analizadas, 5 modelos, 5,4 % de error diario y 109.462 llamadas previstas para diciembre.]
 
-### 2. Objetivo y alcance (0:50)
+### 2. Objetivos (1:00)
 
-*«Proyectamos tres indicadores: llamadas, AHT y TMO. El AHT es espera más conversación más postllamada; el TMO añade el timbre, así que sale un segundo por encima. Partimos de una tabla de 17 millones de filas y nos quedamos con las entrantes atendidas de las 8 colas de Atención: 1,25 millones de filas, el 7 % de la tabla.»*
+*«El objetivo general es proyectar, por intervalo de 15 minutos y por día, las llamadas, el AHT y el TMO de Atención, y elegir el modelo con evidencia estadística, no por intuición. El AHT es espera más conversación más postllamada; el TMO le suma el timbre.»*
 
-[Recorre el flujo de filtros de izquierda a derecha.]
+[Señala las tres tarjetas en orden:] *«Para llegar ahí hay tres objetivos específicos: conocer y depurar la base, comparar cinco modelos con validación temporal y pruebas de significancia, y validar con el noviembre real antes de proyectar diciembre. La presentación sigue ese orden.»*
 
-### 3. Descripción de la base (1:00)
+### 3. Análisis exploratorio (1:50)
 
-*«Cada fila es un tramo de agente. Son 140 columnas y 308 días sin ningún día vacío. El 99 % es voz. Lo importante para el modelo está a la derecha: el AHT medio es de 701 segundos y casi todo es conversación. La mediana, 567, es más baja que la media porque hay llamadas muy largas.»*
+*«Primero, qué es la base. La tabla genesys_cloud_agent_kpi guarda un tramo de agente por fila: 17 millones de filas, 140 columnas y 308 días sin ninguno vacío. El 79 % son entrantes y el 99 % es voz.»*
 
-### 4. Volumen diario (1:00)
+[Señala la tabla de duraciones:] *«El AHT medio es de 701 segundos y casi todo es conversación. La mediana, 567, queda por debajo de la media porque hay llamadas muy largas.»*
 
-*«Así se ve el año. Las llamadas bajan de unas 4.400 al día en enero a 3.350 en julio y se recuperan en otoño. Hay un salto de nivel el 12 de marzo, una caída del 15 %, que el modelo tiene que tener en cuenta. Los círculos son festivos: siempre hunden el volumen.»*
+[Señala la columna de la derecha:] *«Y así se comporta la demanda, que es lo que el modelo tiene que capturar. De lunes a viernes entra entre 1,2 y 1,3 veces el día medio; el sábado la mitad y el domingo un tercio. El pico va de 10 a 13 h. Y un festivo entre semana baja las llamadas entre un 61 y un 81 %, por eso lo tratamos como un domingo.»*
 
-[Pulsa la pestaña AHT:] *«El AHT estuvo estable en unos 685 segundos y sube desde septiembre.»*
+### 4. Tratamiento de datos (1:30)
 
-### 5. Semana y hora (1:00)
+[Deja que se anime el embudo.] *«De la tabla completa a la serie del modelo: de 17 millones de filas pasamos a 1,25 millones del universo de Atención, quitamos 379 duplicados exactos y agregamos por día, intervalo y motivo. Quedan 74.760 filas con 1,35 millones de llamadas.»*
 
-*«Esta es la estacionalidad que el modelo tiene que capturar. De lunes a viernes se recibe entre 1,2 y 1,3 veces el día medio; el sábado la mitad y el domingo un tercio. El pico es de 10 a 13 h. Y los festivos entre semana bajan las llamadas entre un 61 y un 81 %, por eso los tratamos como domingos.»*
+[Recorre las cuatro tarjetas de imputación:] *«Cada variable se imputa a su manera. AHT y TMO no necesitaron nada: no hay tramos sin tiempos. La rellamada a 24 horas, si falta, se pone a 0. La de 72 horas, si falta, significa “no evaluada” y se deja fuera. Y un intervalo sin llamadas se rellena con la media de 4 semanas si hay evidencia; si no, con 0.»*
 
-**Transición:** *«Antes de modelar, había que saber si los datos eran fiables.»*
+*«Los atípicos no se recortan: quitar las llamadas de más de dos horas cambia el AHT un 0,01 %. Son llamadas reales.»*
 
-## Bloque 2. Calidad de datos y supuestos (4:30 a 8:15)
+**Transición:** *«Con los datos limpios, había que saber qué podía suponer cada modelo.»*
 
-### 6. Datos nulos (1:00)
+## Bloque 2. Modelos y validación (5:00 a 14:30)
 
-*«El 47 % de las celdas está vacío, que suena alarmante pero no lo es. Casi todos son nulos estructurales: el campo solo existe si pasa algo, como una rellamada, una encuesta o un desborde. Lo que importa: en el universo de la proyección no hay ningún tramo sin tiempos, así que AHT y TMO no tienen nada que imputar.»*
+### 5. Supuestos probados (1:30)
 
-[Señala la barra corta de abajo:] *«El único nulo relevante es la rellamada a 72 horas: un 12 % de las llamadas.»*
+*«Tres resultados mandan sobre todo lo demás:»*
 
-### 7. Tratamiento de nulos, duplicados y atípicos (1:15)
-
-*«Las reglas se aplican en este orden: duplicados, tiempos y rellamada. Los duplicados venían casi todos de dos días cargados dos veces, el 28 de junio y el 4 de julio, que aparecían con más del doble de volumen. Los atípicos no se recortan: quitar las llamadas de más de dos horas cambia el AHT un 0,01 %. Son llamadas reales.»*
-
-### 8. Supuestos probados (1:30)
-
-*«Antes de elegir modelos comprobamos qué supone cada uno. Tres resultados mandan sobre todo lo demás:»*
-
-- *«Las llamadas tienen más varianza que la que supone Poisson, 2,2 veces la media. Por eso las bandas de confianza salen del error real del backtest, no de la teoría.»*
+- *«Las llamadas tienen más varianza que la que supone Poisson, 2,2 veces la media. Por eso las bandas salen del error real del backtest, no de la teoría.»*
 - *«El nivel no es estable: hay un salto en marzo. Por eso pesa más lo reciente, con una media vida de 56 días.»*
-- *«Las observaciones no son independientes. Por eso validamos siempre en orden temporal y con bootstrap por bloques de días.»*
+- *«Las observaciones no son independientes. Por eso validamos siempre en orden temporal y con bootstrap por bloques.»*
 
-*«Además comprobamos que la hora está bien convertida a hora de España y que tratar los festivos como domingos baja su error del 45 % al 13 %.»*
+### 6. Modelos y fórmulas (2:00)
 
-**Transición:** *«Con los datos limpios y los supuestos claros, pasamos a los modelos.»*
+*«Comparamos cinco modelos con los mismos datos, pesos y validación. Las fórmulas están escritas con los campos reales de la tabla.»*
 
-## Bloque 3. Modelos y elección (8:15 a 15:30)
+[Pulsa «Media 4 semanas»:] *«La referencia es lo que haría un planificador a mano: las llamadas del mismo día de la semana y el mismo intervalo en las 4 semanas anteriores, promediadas. Para el AHT se suman los segundos, Suma_AHT, y se dividen entre las llamadas, para que cada llamada pese lo mismo.»*
 
-### 9. Modelos y fórmulas (1:30)
+[Pulsa «Regresión lineal»:] *«La regresión usa el día de la semana, el intervalo, el cruce día por hora, el festivo y una tendencia. Poisson para las llamadas, porque son conteos, y Ridge para AHT y TMO.»*
 
-*«Comparamos cinco modelos con las mismas variables, los mismos datos y la misma validación, para que sea justo. La referencia es la media de las 4 últimas semanas: lo que haría un planificador a mano. Después, la regresión lineal: Poisson para llamadas, porque son conteos, y Ridge para AHT y TMO. Y tres modelos más flexibles: gradient boosting, XGBoost y una red neuronal.»*
+[Señala la tabla de la derecha:] *«Y aquí, de dónde sale cada variable: las llamadas son tramos entrantes atendidos; Suma_AHT es hold_time más talk_time más after_call_time; el TMO suma también ringing_time. Un dato de hace 56 días pesa la mitad que uno de hoy.»*
 
-[Pulsa la pestaña «Regresión lineal» y señala la fórmula común de abajo:] *«Todos pesan más lo reciente: un dato de hace 56 días cuenta la mitad que uno de hoy.»*
+[Si hay tiempo, pulsa «Gradient boosting» y «Red neuronal» para enseñar que usan las mismas variables.]
 
-### 10. Por qué estos modelos (1:45)
+### 7. Validación y significancia (3:00)
 
-*«Los elegimos por lo que exigían los datos.»* [Señala las cuatro tarjetas:] *«Conteos que no pueden ser negativos, un patrón día por intervalo muy marcado, solo 11 meses de historia con un salto en marzo y un uso diario en planificación, que obliga a entrenar en minutos y a poder explicarlo.»*
+*«Esta es la diapositiva clave: cómo sabemos que el modelo elegido es mejor de verdad. Son seis pasos.»*
 
-[Baja a la tabla:] *«Cada modelo responde a una pregunta. La media nos dice si la complejidad compensa. La regresión es interpretable: cada coeficiente es el efecto de un día, una hora o un festivo. Los árboles y la red comprueban si hay patrones que la regresión no capta. Spoiler: no los hay.»*
+[Paso 1, Error por intervalo:] *«Medimos el error en cada intervalo de 15 minutos, que es lo que usa planificación. La regresión se equivoca un 15,1 % en llamadas; la media de 4 semanas, un 16,4 %.»*
 
-[Si sobra tiempo, menciona la tarjeta de otras familias:] *«SARIMA o una red recurrente piden años de historia que no tenemos.»*
+[Paso 2, Backtest temporal:] *«Simulamos el uso real: entrenamos solo con el pasado y proyectamos las 4 semanas siguientes, en 28 domingos seguidos. La línea morada, la regresión, va por debajo casi siempre: gana 17 de 28 semanas.»*
 
-### 11. Métricas y método de selección (1:15)
+[Paso 3, Bootstrap por bloques. Pulsa «Volver a remuestrear» una vez:] *«Remuestreamos semanas enteras miles de veces y miramos la diferencia de error. El 95 % central es el intervalo de confianza, y no toca el cero: la diferencia es real.»*
 
-*«La métrica principal es el error por intervalo de 15 minutos, porque eso es lo que planificación usa. El error diario desempata y el sesgo nos dice si proyectamos de más o de menos.»*
+[Paso 4, Comparación pareada:] *«Semana a semana, con las mismas semanas para todos. Las barras rojas son semanas en que el otro modelo falló más. La media de 4 semanas es peor en 25 de 28.»*
 
-*«Y lo más importante: no basta con que un modelo tenga menos error en una prueba. Probamos en 28 semanas, calculamos intervalos de confianza con bootstrap y corregimos por comparaciones múltiples. Solo decimos que un modelo es mejor si la diferencia es estadísticamente real.»*
+[Paso 5, Wilcoxon y Holm:] *«Wilcoxon comprueba que esas diferencias no son azar, y Holm corrige porque comparamos cuatro modelos a la vez. Todos los p ajustados son menores que 0,001.»*
 
-### 12. Comparación de modelos, 28 semanas (1:30)
+[Paso 6, Banda p10–p90:] *«Y para planificar damos un rango, no solo una cifra: la banda donde cae normalmente lo real. En noviembre casi todos los días cayeron dentro.»*
 
-*«Este es el resultado. La regresión lineal tiene el menor error en los tres indicadores: 15,1 % en llamadas y 9,4 % en AHT y TMO. Gana 17 de 28 semanas.»*
+[Señala la regla de abajo:] *«La regla es esta: solo decimos que un modelo es mejor si el intervalo no contiene el cero y el p de Holm es menor que 0,05.»*
 
-[Señala el gráfico de la derecha:] *«Cada punto es la diferencia de otro modelo con la regresión. Todos quedan a la derecha del cero y su intervalo no lo toca: son peores, y no por azar.»*
+### 8. Comparación de modelos, 28 semanas (1:30)
+
+*«El resultado: la regresión lineal tiene el menor error en los tres indicadores, 15,1 % en llamadas y 9,4 % en AHT y TMO.»*
+
+[Señala el gráfico de la derecha:] *«Cada punto es la diferencia de otro modelo con la regresión. Todos quedan a la derecha del cero: son peores, y no por azar.»*
 
 [Pulsa la pestaña AHT para mostrarlo también en tiempos.]
 
-### 13. Hipótesis y rellamada (1:15)
+### 9. Hipótesis (1:30)
 
-*«Resumimos el trabajo en seis hipótesis. La clave es la H2: los modelos complejos no mejoran a la lineal. Se rechaza.»*
+*«El trabajo se resume en cinco hipótesis: tres se aceptan y dos se rechazan.»*
 
-[Señala el gráfico de AUC:] *«Donde sí ayudan los árboles es en la rellamada por llamada: el gradient boosting llega a un AUC de 0,68 frente a 0,54 de la referencia, y a 0,73 si añadimos información de Insights. Sirve para puntuar el riesgo al terminar la llamada, no para proyectar volumen.»*
+*«La clave es la H2: los modelos no lineales no mejoran a la regresión; se rechaza. Donde sí ayudan es en la rellamada por llamada, H1 y H3: el historial del cliente y del agente predice mejor que la media, y la información de Insights sube el AUC hasta 0,73. Eso sirve para puntuar el riesgo al cerrar la llamada, no para proyectar volumen.»*
 
 **Transición:** *«Ahora, la prueba de fuego: ¿cómo le fue al modelo en noviembre?»*
 
-## Bloque 4. Resultados (15:30 a 20:00)
+## Bloque 3. Resultados (14:30 a 20:00)
 
-### 14. Noviembre: real frente a proyectado (2:00)
+### 10. Noviembre: real frente a proyectado (2:15)
 
 *«Entrenamos el modelo solo con datos hasta el 31 de octubre y le pedimos el mes entero, como si estuviéramos a 1 de noviembre. En volumen casi clavó el mes: 114.695 llamadas proyectadas frente a 114.516 reales, un 0,2 % de diferencia. El error medio por día fue del 5,4 %.»*
 
@@ -131,7 +123,7 @@ Si vas justo de tiempo, recorta las diapositivas 6 y 7 a 45 segundos cada una: e
 
 [Despliega un intervalo y vuelve arriba; no te quedes más de 20 segundos en la tabla.]
 
-### 15. Diciembre: predicción (1:30)
+### 11. Diciembre: predicción (1:45)
 
 *«Para diciembre reentrenamos con todo hasta el 30 de noviembre. Se esperan 109.462 llamadas, un 4,4 % menos que en noviembre, con un AHT de 690 segundos.»*
 
@@ -139,11 +131,13 @@ Si vas justo de tiempo, recorta las diapositivas 6 y 7 a 45 segundos cada una: e
 
 [Pulsa Nochebuena en la tabla de días especiales para mostrar su detalle por intervalo.]
 
-### 16. Conclusiones (1:00)
+### 12. Conclusiones (1:30)
 
-*«Tres ideas para quedarse. Una: la regresión lineal es el modelo elegido, con evidencia estadística y no por intuición. Dos: en noviembre acertó el volumen y sobrestimó el AHT un 3 %, algo a vigilar. Tres: la información limita más que el algoritmo. Para mejorar no hace falta un modelo más complejo, sino datos nuevos, como incidencias, averías o facturas.»*
+[Recorre las tres cifras de arriba:] *«Tres ideas para quedarse. Una: la regresión lineal es el modelo elegido; gana 17 de 28 semanas y no por azar. Dos: en noviembre acertó el volumen, con un 0,2 % de diferencia, pero sobrestimó el AHT un 3 %, algo a vigilar. Tres: diciembre trae 109.462 llamadas con caídas fuertes en los festivos.»*
 
-*«Los próximos pasos son subir la proyección a BigQuery, programarla cada día y reevaluar el modelo cada mes. Gracias, ¿preguntas?»*
+[Señala la frase del centro:] *«Y una lección: la información limita más que el algoritmo. Un 15 % de error por intervalo está cerca del ruido del propio conteo; para bajarlo hacen falta datos nuevos, no un modelo más complejo.»*
+
+[Recorre los cuatro pasos:] *«Los próximos pasos: subir la proyección a BigQuery, programarla cada día, reevaluar el modelo cada mes e incorporar incidencias, averías y facturas. Gracias, ¿preguntas?»*
 
 ## Preguntas probables
 
@@ -151,7 +145,10 @@ Si vas justo de tiempo, recorta las diapositivas 6 y 7 a 45 segundos cada una: e
 En un intervalo de 15 minutos entran unas 60 llamadas y el propio conteo tiene mucho ruido (sobredispersión de 2,2). Al sumar el día ese ruido se compensa. Un 15 % está cerca del límite que permiten estos datos.
 
 **¿Por qué no usar un modelo más moderno, como XGBoost o una red?**
-Los probamos con las mismas condiciones y son peores, con significación estadística: en AHT, XGBoost tiene 1,3 puntos más de error que la regresión. El patrón es tan regular que la regresión lo recoge entero.
+Los probamos con las mismas condiciones y son peores, con significación estadística: en AHT, XGBoost es peor que la regresión las 28 semanas. El patrón es tan regular que la regresión lo recoge entero. SARIMA o una red recurrente pedirían años de historia que no tenemos.
+
+**¿Qué diferencia hay entre el bootstrap y Wilcoxon?**
+El bootstrap da el tamaño de la diferencia y su intervalo de confianza; Wilcoxon da la probabilidad de que la diferencia sea azar. Usamos los dos y además corregimos con Holm porque comparamos cuatro modelos a la vez.
 
 **¿Por qué se sobrestimó el AHT en noviembre?**
 El AHT subió en septiembre y octubre y el modelo proyectó que seguiría subiendo. En noviembre se frenó. Por eso conviene reevaluar cada mes y vigilar el sesgo.
