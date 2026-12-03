@@ -214,6 +214,8 @@ table.campos td{font-size:12.5px;padding:6px 6px}table.campos td:first-child{whi
 .pa span{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--tarjeta2);color:var(--acento);font-weight:700}
 @media screen and (max-width:900px){.emb{grid-template-columns:1fr}}
 body.imprimir .concl .big{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:var(--acento)!important}
+/* ---------- escala a pantallas grandes: el diseño base es 1180 px de ancho y JS fija --z ---------- */
+body:not(.imprimir) .slide{zoom:var(--z,1);padding-left:var(--padx,max(24px,calc((100vw - 1180px)/2)));padding-right:var(--padx,max(24px,calc((100vw - 1180px)/2)))}
 /* ---------- modo impresión (PDF): ?imprimir ---------- */
 @page{size:356mm 200mm;margin:6mm}
 body.imprimir{-webkit-print-color-adjust:exact;print-color-adjust:exact;zoom:.82}
@@ -739,7 +741,13 @@ tablaDicDia();
   $('#conclNovTxt').textContent=`${fmt(pT)} llamadas proyectadas frente a ${fmt(rT)} reales. El AHT se sobrestimó un ${fmt(met('AHT','ri').sesgo,1)} %: arrastró la subida de septiembre y octubre.`;
   $('#conclDic').textContent=fmt(totDic('ri')); })();
 
-window.addEventListener('resize',()=>{ if(dibujos[cur]) dibujos[cur](); });
+function escalar(){ const W=innerWidth, H=$('main').clientHeight||innerHeight-113;
+  // ancho útil 92 % de la pantalla; el alto limita menos porque las diapositivas largas ya hacen scroll
+  const z = W<=900 ? 1 : Math.max(1, Math.min(1.75, W*0.92/1180, H/600));
+  document.documentElement.style.setProperty('--z', z.toFixed(3));
+  document.documentElement.style.setProperty('--padx', Math.max(24,(W/z-1180)/2).toFixed(1)+'px'); }
+escalar();
+window.addEventListener('resize',()=>{ escalar(); if(dibujos[cur]) dibujos[cur](); });
 function modoImpresion(){ document.body.classList.add('imprimir'); slides.forEach(s=>s.classList.add('on')); cur=-1;
   Object.values(dibujos).forEach(f=>f()); abNov=true; tablaNovDia(); abDic=true; tablaDicDia(); }
 if(new URLSearchParams(location.search).has('imprimir')) modoImpresion(); else ir(Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1)));
