@@ -103,7 +103,7 @@ Si vas justo de tiempo, en la diapositiva 9 enseña solo tres pasos (backtest, b
 
 [Paso 1, Error por intervalo:] *«Medimos el error en cada intervalo de 15 minutos, que es lo que usa planificación. La regresión se equivoca un 15,1 % en llamadas; la media de 4 semanas, un 16,4 %.»*
 
-[Paso 2, Backtest temporal:] *«Simulamos el uso real: entrenamos solo con el pasado y proyectamos las 4 semanas siguientes, en 28 domingos seguidos. La línea morada, la regresión, va por debajo casi siempre: gana 17 de 28 semanas.»*
+[Paso 2, Backtest temporal:] *«Simulamos el uso real: entrenamos solo con el pasado y proyectamos las 4 semanas siguientes, en 28 domingos seguidos. La línea azul, la regresión, va por debajo casi siempre: gana 17 de 28 semanas.»*
 
 [Paso 3, Bootstrap por bloques. Pulsa «Volver a remuestrear» una vez:] *«Remuestreamos semanas enteras miles de veces y miramos la diferencia de error. El 95 % central es el intervalo de confianza, y no toca el cero: la diferencia es real.»*
 
