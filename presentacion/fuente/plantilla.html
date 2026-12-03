@@ -240,7 +240,7 @@ body.imprimir .slide.titulo{min-height:170mm}
 body.imprimir h1.tp-tit{background:none!important;color:var(--acento)!important}
 /* ---------- escala a pantallas grandes: el diseño base es 1180 px de ancho y JS fija --z ---------- */
 body:not(.imprimir) .slide{zoom:var(--z,1);padding-left:var(--padx,max(24px,calc((100vw - 1180px)/2)));padding-right:var(--padx,max(24px,calc((100vw - 1180px)/2)))}
-.solo-imp{display:none}table.sup-m td{font-size:12px;vertical-align:top}table.sup-m small{color:var(--tinta2)}body.imprimir .solo-imp{display:block}body.imprimir .solo-pant{display:none}
+.solo-imp{display:none}body.imprimir .sup-imp{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px}body.imprimir .sup-imp .graf svg{height:auto;max-height:250px}.sup-imp .card{break-inside:avoid}.sup-imp h3{margin:0 0 2px;font-size:16px}.sup-imp .peq{margin:4px 0 0}table.sup-m td{font-size:12px;vertical-align:top}table.sup-m small{color:var(--tinta2)}body.imprimir .solo-imp{display:block}body.imprimir .solo-pant{display:none}
 .sup-tabs button .res{margin-left:8px;padding:2px 8px;font-size:11px}
 .sup-est{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 12px}
 .sup-est div{background:var(--tarjeta2);border-radius:12px;padding:9px 12px}
@@ -388,7 +388,8 @@ body.imprimir .grid > .card,body.imprimir .hip,body.imprimir table tr{break-insi
 <div class="card val-txt"><span class="paso-n" id="supPrueba"></span><h3 id="supH0"></h3><div class="sup-est" id="supEst"></div><p id="supLee"></p><div class="resultado"><span>Qué se hizo</span><p id="supHizo"></p></div></div>
 <div class="card"><div class="cab-tabla"><h3 id="supGTit" style="margin:0"></h3><div class="tabs mini" id="tabsSupVer" style="margin:0"></div></div><div class="graf" id="gSup"></div><p class="peq" id="supNota"></p></div>
 </div></div>
-<div class="card scrollx solo-imp" id="supMatriz"></div>
+<div class="grid g2 solo-imp sup-imp" id="supGraf"></div>
+<div class="card scrollx solo-imp" id="supMatriz" style="margin-top:14px"></div>
 <div class="card scrollx solo-imp" style="display:none!important"><table class="sup"><thead><tr><th>Supuesto</th><th>Prueba</th><th>Resultado</th><th>Qué se hizo</th></tr></thead><tbody>
 <tr><td><b>Normalidad</b></td><td>Kolmogorov-Smirnov con corrección de Lilliefors (n = 327 días)</td><td><span class="ko">No normal</span><br>Llamadas: D = 0,105, p = 0,001. AHT: D = 0,057, p = 0,021. Colas pesadas (curtosis 8,1 en llamadas).</td><td>Bandas p10–p90 con el error real, no con la normal; comparaciones con Wilcoxon y bootstrap, que no suponen normalidad.</td></tr>
 <tr><td><b>Homocedasticidad</b></td><td>Breusch-Pagan, por intervalo (21.432 intervalos)</td><td><span class="ko">Heterocedástico</span><br>Llamadas: p &lt; 0,001, y la varianza es 2,27 veces la media. AHT: p &lt; 0,001; varía más donde hay pocas llamadas.</td><td>Poisson para llamadas (varianza que crece con el nivel); AHT y TMO ponderados por el número de llamadas.</td></tr>
@@ -819,6 +820,12 @@ function dibSup(){ const I=IND[indSup], pr=k=>PR[k][indSup], esT=TAS.includes(in
 pintarTabsSup();
 tabs('#tabsSupInd',KPI6,'Llamadas',k=>{indSup=k; pintarTabsSup(); dibSup();});
 dibujos[S('Supuestos probados')]=dibSup;
+/* PDF: las cinco gráficas de llamadas, una por supuesto, con su prueba y su resultado */
+function supImprimir(){ const k0=kSup, i0=indSup; indSup='Llamadas'; verSup='dia'; let out='';
+  SUPS.forEach(([k,n])=>{ kSup=k; dibSup(); const v=veredicto(k,'Llamadas');
+    out+=`<div class="card"><h3>${n}: <span class="${v[0]}">${v[1]}</span></h3><p class="peq" style="margin:0 0 6px">${$('#supPrueba').textContent}. ${$('#supH0').textContent}</p><div class="graf">${$('#gSup').innerHTML}</div><p class="peq">${$('#supGTit').textContent}. ${$('#supLee').textContent}</p></div>`; });
+  out+=`<div class="card"><h3>Qué se hizo con cada resultado</h3><ul class="peq" style="font-size:13px;line-height:1.5;padding-left:18px">${SUPS.map(([k,n])=>{kSup=k; dibSup(); return `<li><b>${n}:</b> ${$('#supHizo').textContent}</li>`;}).join('')}</ul><p class="peq">Gráficas de llamadas. En la tabla de abajo, el resultado de los seis indicadores.</p></div>`;
+  $('#supGraf').innerHTML=out; kSup=k0; indSup=i0; dibSup(); }
 $('#supMatriz').innerHTML='<table class="sup-m"><thead><tr><th>Supuesto</th><th>Prueba</th>'+Object.keys(IND).map(k=>`<th>${k}</th>`).join('')+'</tr></thead><tbody>'+[['norm','Normalidad','KS-Lilliefors','normalidad','p_ks'],['het','Homocedasticidad','Breusch-Pagan','heterocedasticidad','p_bp'],['ind','Independencia','Ljung-Box (7)','independencia','p_lb_7'],['est','Estacionariedad','ADF y KPSS','estacionariedad','p_adf'],['sea','Estacionalidad','Kruskal-Wallis (día)','estacionalidad','p_dia']].map(([k,n,t,c,pk])=>`<tr><td><b>${n}</b></td><td>${t}</td>`+Object.keys(IND).map(i=>{const v=veredicto(k,i), x=PR[c][i]; return `<td><span class="${v[0]}">${v[1]}</span><br><small>${k==='est'?'ADF p '+pv(x.p_adf)+' · KPSS p '+(x.p_kpss<=0.01?'≤ 0,01':x.p_kpss>=0.1?'≥ 0,10':fmt(x.p_kpss,3)):'p '+pv(x[pk])}</small></td>`;}).join('')+'</tr>').join('')+'</tbody></table>';
 
 /* ---------------- noviembre ---------------- */
@@ -909,7 +916,7 @@ function escalar(){ const W=innerWidth, H=$('main').clientHeight||innerHeight-11
   document.documentElement.style.setProperty('--padx', Math.max(24,(W/z-1180)/2).toFixed(1)+'px'); }
 escalar();
 window.addEventListener('resize',()=>{ escalar(); if(dibujos[cur]) dibujos[cur](); });
-function modoImpresion(){ document.body.classList.add('imprimir'); slides.forEach(s=>s.classList.add('on')); cur=-1;
+function modoImpresion(){ document.body.classList.add('imprimir'); slides.forEach(s=>s.classList.add('on')); cur=-1; supImprimir();
   Object.values(dibujos).forEach(f=>f()); abNov=true; tablaNovDia(); abDic=true; tablaDicDia(); }
 if(new URLSearchParams(location.search).has('imprimir')) modoImpresion(); else ir(Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1)));
 </script>
