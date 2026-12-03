@@ -62,7 +62,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 [Recorre la tabla fila a fila:]
 
-- *«Normalidad: Kolmogorov-Smirnov, Shapiro-Wilk y Jarque-Bera la rechazan; hay colas pesadas. Por eso las bandas salen del error real y comparamos con pruebas que no suponen normalidad.»*
+- *«Normalidad: la prueba de Kolmogorov-Smirnov con corrección de Lilliefors la rechaza, con p de 0,001 en llamadas y 0,021 en AHT; hay colas pesadas. Por eso las bandas salen del error real y comparamos con pruebas que no suponen normalidad.»*
 - *«Homocedasticidad: Breusch-Pagan la rechaza. En llamadas la varianza crece con el volumen, 2,2 veces la media, por eso usamos Poisson; en AHT ponderamos por llamadas.»*
 - *«Independencia: Ljung-Box y Durbin-Watson muestran autocorrelación. Por eso validamos en orden temporal y con bootstrap por bloques.»*
 - *«Estacionariedad: Dickey-Fuller no encuentra raíz unitaria, pero KPSS detecta el cambio de nivel de marzo en llamadas. Por eso hay tendencia y pesa más lo reciente.»*
