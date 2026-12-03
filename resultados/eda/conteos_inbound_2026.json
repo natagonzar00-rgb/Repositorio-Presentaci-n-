@@ -1,0 +1,49 @@
+{
+ "desde": "2026-01-01",
+ "hasta": "2026-11-30",
+ "inbound": {
+  "filas": 14408097,
+  "dias": 334,
+  "conversaciones": 12006434,
+  "voz": 0,
+  "correo": 0,
+  "callback": 0,
+  "atendidas": 11807133,
+  "abandonadas": 2600964,
+  "nivel_servicio_20": 6422244,
+  "nivel_servicio_180": 9132170,
+  "encuesta_pedida": 7179416,
+  "encuesta_respondida": 201641,
+  "rellamada_dpto_24h": 1827845,
+  "transferidas": 1269605,
+  "desbordadas": 969440
+ },
+ "canales": {
+  "VOICE": 14287629,
+  "EMAIL": 120468
+ },
+ "universo": 1348705,
+ "sin_duplicados": 1348326,
+ "tiempos": {
+  "ringing_time_media": 1.094384444118114,
+  "ringing_time_mediana": 1.0,
+  "ringing_time_p99": 4.0,
+  "hold_time_media": 0.6950099604991666,
+  "hold_time_mediana": 0.0,
+  "hold_time_p99": 0.0,
+  "talk_time_media": 688.2866465528375,
+  "talk_time_mediana": 554.0,
+  "talk_time_p99": 2696.0,
+  "after_call_time_media": 9.487610563024086,
+  "after_call_time_mediana": 10.0,
+  "after_call_time_p99": 10.0,
+  "aht_media": 698.4692670763603,
+  "aht_mediana": 564.0,
+  "aht_p99": 2706.0
+ },
+ "nulos_universo": {
+  "r72_nulo": 163650,
+  "r24_nulo": 0,
+  "sin_tiempos": 0
+ }
+}

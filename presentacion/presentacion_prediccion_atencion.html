@@ -267,22 +267,22 @@ body.imprimir .grid > .card,body.imprimir .hip,body.imprimir table tr{break-insi
 <!-- 3 -->
 <section class="slide" data-t="Análisis exploratorio">
 <h2>Qué es la base y cómo se comporta</h2>
-<p class="lead">La tabla <b>genesys_cloud_agent_kpi</b> guarda un tramo de agente por fila. Conteos exactos en BigQuery del 01/01 al 04/11/2026.</p>
+<p class="lead">La tabla <b>genesys_cloud_agent_kpi</b> (140 columnas) guarda un tramo de agente por fila. Se analizan solo las llamadas <b>INBOUND</b> del 01/01 al 30/11/2026. Conteos exactos en BigQuery.</p>
 <div class="grid g4">
-<div class="card kpi"><div class="v">16,97 M</div><div class="l">filas</div><div class="n">308 días, ninguno vacío</div></div>
-<div class="card kpi"><div class="v">140</div><div class="l">columnas</div><div class="n">67 de texto, 43 enteras, 23 de fecha y hora</div></div>
-<div class="card kpi"><div class="v">78,7 %</div><div class="l">entrantes</div><div class="n">21,3 % salientes</div></div>
-<div class="card kpi"><div class="v">99,1 %</div><div class="l">voz</div><div class="n">0,8 % correo y 0,08 % callback</div></div>
+<div class="card kpi"><div class="v">14,41 M</div><div class="l">tramos INBOUND</div><div class="n">334 días, ninguno vacío</div></div>
+<div class="card kpi"><div class="v">12,01 M</div><div class="l">conversaciones</div><div class="n">1,20 tramos por conversación</div></div>
+<div class="card kpi"><div class="v">82,0 %</div><div class="l">atendidos</div><div class="n">18,1 % abandonados</div></div>
+<div class="card kpi"><div class="v">99,2 %</div><div class="l">voz</div><div class="n">0,8 % correo</div></div>
 </div>
 <div class="grid g3 eda3" style="margin-top:16px">
-<div class="card"><h3>Qué pasa con los tramos</h3><div id="tablaIndicadores"></div></div>
+<div class="card"><h3>Qué pasa con los tramos INBOUND</h3><div id="tablaIndicadores"></div></div>
 <div class="card"><h3>Cuánto duran (segundos, universo de Atención)</h3>
 <table><thead><tr><th>Componente</th><th class="n">Media</th><th class="n">Mediana</th><th class="n">p99</th></tr></thead><tbody>
 <tr><td>Timbre</td><td class="n">1,1</td><td class="n">1</td><td class="n">4</td></tr>
 <tr><td>Espera</td><td class="n">0,7</td><td class="n">0</td><td class="n">0</td></tr>
-<tr><td>Conversación</td><td class="n">689,7</td><td class="n">556</td><td class="n">2.679</td></tr>
-<tr><td>Postllamada</td><td class="n">9,4</td><td class="n">10</td><td class="n">10</td></tr>
-<tr class="mejor"><td>AHT</td><td class="n">701,0</td><td class="n">567</td><td class="n">2.690</td></tr>
+<tr><td>Conversación</td><td class="n">688,3</td><td class="n">554</td><td class="n">2.696</td></tr>
+<tr><td>Postllamada</td><td class="n">9,5</td><td class="n">10</td><td class="n">10</td></tr>
+<tr class="mejor"><td>AHT</td><td class="n">698,5</td><td class="n">564</td><td class="n">2.706</td></tr>
 </tbody></table>
 <p class="peq">La conversación es casi todo el AHT. Cola larga a la derecha: la media supera a la mediana.</p></div>
 <div class="card"><h3>Cómo se reparte la demanda</h3>
@@ -311,7 +311,7 @@ body.imprimir .grid > .card,body.imprimir .hip,body.imprimir table tr{break-insi
 <div class="grid g2 imput">
 <div class="im"><span class="var">AHT y TMO</span><p>Si falta, se suman sus componentes. Sin componentes: promedio de 28 días de la misma cola.</p><span class="ef">0 tramos sin tiempos</span></div>
 <div class="im"><span class="var">Rellamada 24 h</span><p>Nulo con la llamada atendida: se pone a 0.</p><span class="ef">Sin nulos en el universo</span></div>
-<div class="im"><span class="var">Rellamada 72 h</span><p>Nulo significa «no evaluada»: se deja fuera de la tasa.</p><span class="ef">152.444 llamadas excluidas</span></div>
+<div class="im"><span class="var">Rellamada 72 h</span><p>Nulo significa «no evaluada»: se deja fuera de la tasa.</p><span class="ef">163.650 llamadas excluidas</span></div>
 <div class="im"><span class="var">Intervalo sin llamadas</span><p>Promedio de 4 semanas del mismo día e intervalo si hay evidencia; si no, 0.</p><span class="ef" id="efHuecos">—</span></div>
 </div></div>
 </div>
@@ -563,13 +563,13 @@ function marea(){ const host=$('#marea'); if(!host) return; const d=[...NOV.dias
   host.innerHTML=g+`</svg><div class="leyenda"><span><i></i>Lo que pasó el ${DIAS[dow(d.f)]} ${fecha(d.f).toLocaleDateString('es-ES')}, cada 15 minutos (${fmt(d.real.Llamadas)} llamadas)</span><span><i class="p"></i>Lo que proyectó la regresión un mes antes (${fmt(d.pred.ri.Llamadas)})</span></div>`; }
 marea(); dibujos[0]=marea;
 /* ---------------- tabla indicadores ---------------- */
-$('#tablaIndicadores').innerHTML='<table><tbody>'+[['Atendidos',84.34],['Abandonados',15.66],['Nivel de servicio 20 s',42.16],['Nivel de servicio 180 s',57.15],['Encuesta pedida',39.36],['Rellamada 24 h (departamento)',11.0],['Transferidos',8.93],['Desbordados',5.5],['Encuesta respondida',1.10]]
+$('#tablaIndicadores').innerHTML='<table><tbody>'+[['Atendidos', 81.95], ['Abandonados', 18.05], ['Nivel de servicio 20 s', 44.57], ['Nivel de servicio 180 s', 63.38], ['Encuesta pedida', 49.83], ['Rellamada 24 h (departamento)', 12.69], ['Transferidos', 8.81], ['Desbordados', 6.73], ['Encuesta respondida', 1.4]]
  .map(([n,v])=>`<tr><td style="width:46%">${n}</td><td style="width:40%"><div class="barh" style="width:${v}%"></div></td><td class="n">${fmt(v,1)} %</td></tr>`).join('')+'</tbody></table>';
 
 /* ---------------- tratamiento: embudo e imputación ---------------- */
-(function(){ const pasos=[['Tabla completa','genesys_cloud_agent_kpi, 01/01 a 04/11/2026',16967608,'filas'],['Universo de Atención','Entrantes atendidas, Yoigo y MásMóvil, 8 colas',1247142,'filas (7,4 %)'],
-   ['Sin duplicados','Fuera las filas idénticas en las 140 columnas',1246763,'filas (−379)'],['Serie de los modelos','Día × 15 min × Motivo 2, 01/01 a 30/11/2026',74760,`filas con ${fmt(EDA.llamadas_total)} llamadas`]];
-  const L=v=>Math.log10(v), mx=L(16967608), mn=4;
+(function(){ const pasos=[['Tramos INBOUND','genesys_cloud_agent_kpi, 01/01 a 30/11/2026',14408097,'filas'],['Atendidos','attended_call_kpi = 1',11807133,'filas (82,0 %)'],['Universo de Atención','Yoigo y MásMóvil, 8 colas de Atención',1348705,'filas (9,4 %)'],
+   ['Sin duplicados','Fuera las filas idénticas en las 140 columnas',1348326,'filas (−379)'],['Serie de los modelos','Día × 15 min × Motivo 2, 01/01 a 30/11/2026',74760,`filas con ${fmt(EDA.llamadas_total)} llamadas`]];
+  const L=v=>Math.log10(v), mx=L(14408097), mn=4;
   $('#embudo').innerHTML=pasos.map(([n,d,v,u],k)=>`<div class="emb"><div class="et"><b>${n}</b><span>${d}</span></div><div><div class="bar" style="width:${(100*(L(v)-mn)/(mx-mn)).toFixed(1)}%;animation-delay:${.15+k*.18}s"></div></div><div class="num"><b class="cuenta-n">${fmt(v)}</b><span>${u}</span></div></div>`).join('')+'<p class="peq" style="margin:0">Barras en escala logarítmica: cada paso reduce el tamaño en órdenes de magnitud.</p>';
   const hu=NOV.huecos||{}; $('#efHuecos').textContent = hu.con_evidencia!=null ? `${fmt(hu.con_evidencia)} imputados, ${fmt(hu.a_cero)} a 0` : 'Antes de cada entrenamiento'; })();
 

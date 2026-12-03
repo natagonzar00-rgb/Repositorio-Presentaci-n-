@@ -38,15 +38,15 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 ### 3. Análisis exploratorio (1:50)
 
-*«Primero, qué es la base. La tabla genesys_cloud_agent_kpi guarda un tramo de agente por fila: 17 millones de filas, 140 columnas y 308 días sin ninguno vacío. El 79 % son entrantes y el 99 % es voz.»*
+*«Primero, qué es la base. La tabla genesys_cloud_agent_kpi guarda un tramo de agente por fila. Analizamos solo las llamadas entrantes, INBOUND, de este año, del 1 de enero al 30 de noviembre: 14,4 millones de tramos en 334 días, sin ninguno vacío. El 82 % se atiende y el 99 % es voz.»*
 
-[Señala la tabla de duraciones:] *«El AHT medio es de 701 segundos y casi todo es conversación. La mediana, 567, queda por debajo de la media porque hay llamadas muy largas.»*
+[Señala la tabla de duraciones:] *«El AHT medio es de 698 segundos y casi todo es conversación. La mediana, 564, queda por debajo de la media porque hay llamadas muy largas.»*
 
 [Señala la columna de la derecha:] *«Y así se comporta la demanda, que es lo que el modelo tiene que capturar. De lunes a viernes entra entre 1,2 y 1,3 veces el día medio; el sábado la mitad y el domingo un tercio. El pico va de 10 a 13 h. Y un festivo entre semana baja las llamadas entre un 61 y un 81 %, por eso lo tratamos como un domingo.»*
 
 ### 4. Tratamiento de datos (1:30)
 
-[Deja que se anime el embudo.] *«De la tabla completa a la serie del modelo: de 17 millones de filas pasamos a 1,25 millones del universo de Atención, quitamos 379 duplicados exactos y agregamos por día, intervalo y motivo. Quedan 74.760 filas con 1,35 millones de llamadas.»*
+[Deja que se anime el embudo.] *«De los tramos INBOUND a la serie del modelo: de 14,4 millones nos quedamos con 11,8 millones atendidos, y de ellos con 1,35 millones de las 8 colas de Atención. Quitamos 379 duplicados exactos y agregamos por día, intervalo y motivo. Quedan 74.760 filas con 1.348.326 llamadas, la misma cifra de la portada.»*
 
 [Recorre las cuatro tarjetas de imputación:] *«Cada variable se imputa a su manera. AHT y TMO no necesitaron nada: no hay tramos sin tiempos. La rellamada a 24 horas, si falta, se pone a 0. La de 72 horas, si falta, significa “no evaluada” y se deja fuera. Y un intervalo sin llamadas se rellena con la media de 4 semanas si hay evidencia; si no, con 0.»*
 
