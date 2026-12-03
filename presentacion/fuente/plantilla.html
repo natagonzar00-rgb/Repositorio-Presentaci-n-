@@ -49,6 +49,10 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 .ok{color:var(--bueno);font-weight:600}.ko{color:var(--malo);font-weight:600}.med{color:var(--medio);font-weight:600}
 .formula{font-family:"Cambria Math","Cambria","DejaVu Sans",serif;font-size:18px;background:var(--tarjeta2);border:1px solid var(--borde);border-radius:8px;padding:12px 16px;margin:10px 0;overflow-x:auto;white-space:nowrap}
 .formula sub,.formula sup{font-size:.7em}
+table.sup td{vertical-align:top;font-size:13.5px}table.sup td:nth-child(3){min-width:300px}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.vars span{background:var(--tarjeta2);border-radius:999px;padding:4px 12px;font-size:13px}
+.proceso{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}.proceso div{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}.proceso b.n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#fff;font-size:12px}
+.mini-et{font-size:12.5px;font-weight:700;color:var(--acento)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
 .tabs button{font:inherit;font-size:13px;border:1px solid var(--borde);background:var(--tarjeta);color:var(--tinta2);border-radius:99px;padding:5px 14px;cursor:pointer}
 .tabs button.on{background:var(--acento);border-color:var(--acento);color:#ffffff}
@@ -318,37 +322,34 @@ body.imprimir .grid > .card,body.imprimir .hip,body.imprimir table tr{break-insi
 
 <!-- 8 -->
 <section class="slide" data-t="Supuestos probados">
-<h2>Qué supuestos se comprobaron</h2>
-<p class="lead">Antes de elegir modelos se verificó qué supone cada uno y si los datos lo cumplen.</p>
-<div class="card scrollx"><table><thead><tr><th>Supuesto</th><th>Cómo se probó</th><th>Resultado</th><th>Consecuencia</th></tr></thead><tbody>
-<tr><td>Varianza = media en el conteo (Poisson)</td><td>Varianza / media de las llamadas por día de la semana e intervalo, 12 semanas, 409 grupos</td><td><span class="med">2,21</span> (mediana 1,84): hay <b>sobredispersión</b></td><td>La predicción puntual sigue valiendo; las bandas teóricas serían estrechas, por eso se usan <b>bandas empíricas</b> (p10–p90 del error del backtest).</td></tr>
-<tr><td>Normalidad y homocedasticidad</td><td>Revisión por modelo</td><td>No se requieren para predecir</td><td>Ridge pondera por llamadas (los intervalos con más llamadas son más estables); los árboles no suponen nada.</td></tr>
-<tr><td>Estacionariedad / nivel estable</td><td>Descomposición STL robusta y búsqueda de un cambio de nivel</td><td><span class="med">Cambio de nivel</span> el 12/03 (−14,8 %); AHT sube desde septiembre</td><td>Pesos por recencia: media vida de 56 días (un dato de antes del cambio pesa un 5 %). Se probó 14 a 180 días: 56 es razonable.</td></tr>
-<tr><td>Estacionalidad semanal y diaria</td><td>STL (efecto día de la semana) y perfil horario</td><td><span class="ok">Muy marcada y estable</span></td><td>Variables día de la semana, intervalo y día × hora.</td></tr>
-<tr><td>Independencia de las observaciones</td><td>Estructura temporal</td><td><span class="ko">No</span>: llamadas del mismo día están correlacionadas</td><td>Validación en orden temporal (nunca mezclando fechas) y <b>bootstrap por bloques</b> de días u orígenes.</td></tr>
-<tr><td>Sin fuga de información del futuro</td><td>Construcción de variables</td><td><span class="ok">Cumple</span></td><td>Todo se calcula con lo ocurrido antes del corte de entrenamiento.</td></tr>
-<tr><td>Hora correcta (UTC → España)</td><td>Perfil horario antes y después de los cambios de hora (29/03 y 25/10)</td><td><span class="ok">Correcta</span>: en UTC se desplaza 1 h y en hora de España no</td><td>Intervalos y días en hora de Madrid.</td></tr>
-<tr><td>Festivos como día normal</td><td>35 orígenes semanales, marzo a octubre</td><td><span class="ko">No</span>: hunden las llamadas 61–81 %</td><td>Festivo = domingo; días especiales de Navidad con el efecto de temporadas previas. El error del día en festivos baja del 45 % al 13 %.</td></tr>
+<h2>Qué supuestos se comprobaron y con qué prueba</h2>
+<p class="lead">327 días sin festivos ni días duplicados, del 01/01 al 30/11/2026. Se prueba sobre lo que queda tras quitar tendencia y efecto semanal (residuos de la descomposición STL), salvo donde se indica. Nivel de significancia: 0,05.</p>
+<div class="card scrollx"><table class="sup"><thead><tr><th>Supuesto</th><th>Prueba</th><th>Resultado</th><th>Qué se hizo</th></tr></thead><tbody>
+<tr><td><b>Normalidad</b></td><td>Kolmogorov-Smirnov (Lilliefors), Shapiro-Wilk y Jarque-Bera</td><td><span class="ko">No normal</span><br>Llamadas: KS p = 0,001; Shapiro p &lt; 0,001. AHT: KS p = 0,021; Shapiro p &lt; 0,001. Colas pesadas (curtosis 8,1 en llamadas).</td><td>Bandas p10–p90 con el error real, no con la normal; comparaciones con Wilcoxon y bootstrap, que no suponen normalidad.</td></tr>
+<tr><td><b>Homocedasticidad</b></td><td>Breusch-Pagan, por intervalo (21.432 intervalos)</td><td><span class="ko">Heterocedástico</span><br>Llamadas: p &lt; 0,001, y la varianza es 2,21 veces la media. AHT: p &lt; 0,001; varía más donde hay pocas llamadas.</td><td>Poisson para llamadas (varianza que crece con el nivel); AHT y TMO ponderados por el número de llamadas.</td></tr>
+<tr><td><b>Independencia</b></td><td>Ljung-Box (7 y 14 retardos) y Durbin-Watson</td><td><span class="ko">Autocorrelación</span><br>Ljung-Box p &lt; 0,001 en los dos. Durbin-Watson 1,05 en llamadas y 0,83 en AHT (2 = sin autocorrelación).</td><td>Validación siempre en orden temporal y bootstrap por bloques de semanas, no por filas sueltas.</td></tr>
+<tr><td><b>Estacionariedad</b></td><td>Dickey-Fuller aumentada (ADF) y KPSS, sobre la serie sin efecto semanal</td><td><span class="med">Parcial</span><br>Llamadas: ADF p &lt; 0,001 pero KPSS p ≤ 0,01: no hay raíz unitaria, pero el nivel cambia (−14,8 % el 12/03). AHT: ADF p &lt; 0,001 y KPSS p ≥ 0,10: estacionario.</td><td>Término de tendencia y pesos por recencia: un dato de hace 56 días pesa la mitad.</td></tr>
+<tr><td><b>Estacionalidad</b></td><td>Kruskal-Wallis por día de la semana y por hora</td><td><span class="ok">Muy marcada</span><br>Día de la semana: H = 219,6 en llamadas y 84,1 en AHT, p &lt; 0,001. Hora: H = 11.107, p &lt; 0,001.</td><td>Variables día de la semana, intervalo y día × hora; festivo tratado como domingo.</td></tr>
 </tbody></table></div>
 </section>
 
 <!-- 9 -->
-<section class="slide" data-t="Modelos y fórmulas">
-<h2>Los modelos, con las variables que se usaron</h2>
-<p class="lead">d = día, i = intervalo de 15 minutos. Todos con los mismos datos, pesos y validación.</p>
+<section class="slide" data-t="Modelos y variables">
+<h2>Los modelos: qué variables usan y qué hacen</h2>
+<p class="lead">Todos se entrenan con los mismos datos, pesos y validación. Elige un modelo para ver sus variables y su proceso.</p>
 <div class="tabs" id="tabsModelo"></div>
 <div class="grid g21" style="margin-top:0">
 <div class="card" id="fichaModelo"></div>
 <div class="card"><h3>De la tabla a las variables</h3>
 <table class="campos"><tbody>
-<tr><td><b>Llamadas<sub>d,i</sub></b></td><td>Tramos con <code>direction = 'INBOUND'</code>, <code>attended_call_kpi = 1</code>, marca Yoigo o MásMóvil y las 8 colas de Atención</td></tr>
+<tr><td><b>Llamadas</b></td><td>Tramos con <code>direction = 'INBOUND'</code>, <code>attended_call_kpi = 1</code>, marca Yoigo o MásMóvil y las 8 colas de Atención</td></tr>
 <tr><td><b>Suma_AHT</b></td><td><code>hold_time + talk_time + after_call_time</code></td></tr>
 <tr><td><b>Suma_TMO</b></td><td><code>ringing_time</code> + los tres anteriores</td></tr>
-<tr><td><b>d, dow(d)</b></td><td>Fecha de <code>start_time</code> en hora de Madrid; un festivo cuenta como domingo</td></tr>
-<tr><td><b>i, hora(i)</b></td><td><code>start_time</code> redondeado a 15 min (65 intervalos, 17 horas)</td></tr>
-<tr><td><b>festivo<sub>d</sub></b></td><td>Festivo nacional de España (1 o 0)</td></tr>
-<tr><td><b>t<sub>d</sub></b></td><td>Días desde el inicio de los datos ÷ 30</td></tr>
-<tr><td><b>Peso</b></td><td>La mitad cada 56 días hacia atrás; en AHT y TMO, × las llamadas del intervalo</td></tr>
+<tr><td><b>Día de la semana</b></td><td>De la fecha de <code>start_time</code> en hora de Madrid; un festivo cuenta como domingo</td></tr>
+<tr><td><b>Intervalo, día × hora</b></td><td><code>start_time</code> redondeado a 15 min (65 intervalos), cruzado con el día de la semana por hora</td></tr>
+<tr><td><b>Festivo</b></td><td>Festivo nacional de España (1 o 0)</td></tr>
+<tr><td><b>Días desde el inicio</b></td><td>Tendencia: días desde el 01/01/2026 ÷ 30 (los árboles usan también el día del mes)</td></tr>
+<tr><td><b>Peso por recencia</b></td><td>La mitad cada 56 días hacia atrás; en AHT y TMO, × las llamadas del intervalo</td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -582,14 +583,20 @@ $('#tablaIndicadores').innerHTML='<table><tbody>'+[['Atendidos',84.34],['Abandon
 
 /* ---------------- modelos ---------------- */
 const FICHAS={
- me:['Media estacional de 4 semanas','Referencia',`Llamadas<sub>d,i</sub> = ¼ · Σ<sub>k=1..4</sub> Llamadas<sub>d−7k, i</sub><br><br>AHT<sub>d,i</sub> = Σ<sub>k</sub> Suma_AHT<sub>d−7k, i</sub> ⁄ Σ<sub>k</sub> Llamadas<sub>d−7k, i</sub> &nbsp;(TMO igual, con Suma_TMO)`,'El mismo día de la semana y el mismo intervalo de las 4 semanas anteriores. Las semanas que fueron festivo no entran; un festivo usa la media de los domingos. En AHT y TMO se suman los segundos y se dividen entre las llamadas, para que cada llamada pese lo mismo.','Sin parámetros que ajustar.'],
- ri:['Regresión lineal: Poisson (llamadas) y Ridge (AHT, TMO)','Elegido',`log E[Llamadas<sub>d,i</sub>] = β<sub>0</sub> + β<sub>dow(d)</sub> + β<sub>i</sub> + β<sub>dow(d)×hora(i)</sub> + β<sub>f</sub>·festivo<sub>d</sub> + β<sub>t</sub>·t<sub>d</sub><br><br>AHT<sub>d,i</sub> = α<sub>0</sub> + α<sub>dow(d)</sub> + α<sub>i</sub> + α<sub>dow(d)×hora(i)</sub> + α<sub>t</sub>·t<sub>d</sub> &nbsp;(TMO igual)`,'Unas 190 columnas: 7 días de la semana, 65 intervalos, 7 × 17 cruces día × hora, festivo y tendencia. El logaritmo hace que los efectos multipliquen: el lunes es 1,25 veces el día medio en todas las horas. Ridge frena los coeficientes grandes para que tantas columnas no se descontrolen.','Poisson α = 0,001 (2.000 iteraciones); Ridge α = 1.'],
- gb:['Gradient boosting (HistGradientBoosting)','Candidato',`Llamadas<sub>d,i</sub> = F<sub>0</sub> + Σ<sub>m=1..400</sub> 0,05 · árbol<sub>m</sub>( dow(d), i, festivo<sub>d</sub>, días desde el inicio, día del mes )`,'400 árboles en cadena: cada uno corrige lo que los anteriores fallan. Ve el día de la semana y el intervalo como categorías y aprende sus cruces sin que se le den. Pérdida de Poisson en llamadas y cuadrática en AHT y TMO.','400 árboles, tasa 0,05, 31 hojas por árbol.'],
- xg:['XGBoost','Candidato',`Llamadas<sub>d,i</sub> = Σ<sub>m=1..400</sub> 0,05 · árbol<sub>m</sub>( dow(d), i, festivo<sub>d</sub>, días desde el inicio, día del mes ) &nbsp;con λ = 1 sobre las hojas`,'Las mismas cinco variables que el gradient boosting, con árboles más profundos y una penalización que frena las hojas extremas. Objetivo de Poisson en llamadas.','400 árboles, profundidad 6, tasa 0,05, submuestreo 0,8, λ = 1.'],
- ml:['Red neuronal (MLP)','Candidato',`Llamadas<sub>d,i</sub> ⁄ media = ⅓ Σ<sub>s=1..3</sub> red<sub>s</sub>( dow(d), i, dow(d)×hora(i), festivo<sub>d</sub>, t<sub>d</sub> ) &nbsp;con red = 64 → 32 neuronas`,'Las mismas columnas que la regresión, pasadas por dos capas de neuronas. El objetivo se divide entre su media para entrenar cerca de 1, y se promedian 3 redes con semillas distintas para que el resultado no dependa del azar.','Capas de 64 y 32 neuronas, α = 0,001, tasa 0,001, 400 iteraciones.'],
- lo:['Regresión logística (tipologías)','Clasificación',`P(Motivo_2<sub>d,i</sub> = k) = e<sup>z<sub>k</sub></sup> ⁄ Σ<sub>j</sub> e<sup>z<sub>j</sub></sup>, &nbsp; z<sub>k</sub> = γ<sub>k</sub> + γ<sub>k,dow(d)</sub> + γ<sub>k,i</sub> + γ<sub>k,dow(d)×hora(i)</sub> + γ<sub>k,f</sub>·festivo<sub>d</sub> + γ<sub>k,t</sub>·t<sub>d</sub>`,'Reparte las llamadas de cada intervalo entre las 12 tipologías más frecuentes y «Otras». Motivo_2 es Zoom_Motivo_2 de Insights-YGMM, cruzado por conversation_id y agent_step_order; se entrena con las 16 últimas semanas.','C = 0,5. Log-loss 2,2002 frente a 2,2004 de la proporción histórica (empate).']};
+ me:['Media estacional de 4 semanas','Referencia',['Llamadas','Suma_AHT','Suma_TMO','Día de la semana','Intervalo','Festivo'],
+  ['Para cada día e intervalo que hay que proyectar, busca el mismo día de la semana y el mismo intervalo en las 4 semanas anteriores.','Descarta las semanas en que ese día fue festivo; si el día proyectado es festivo, usa los domingos.','Llamadas: promedia las llamadas de esas semanas.','AHT y TMO: suma los segundos (Suma_AHT, Suma_TMO) y los divide entre la suma de llamadas, para que cada llamada pese lo mismo.'],'Sin parámetros que ajustar.'],
+ ri:['Regresión lineal: Poisson (llamadas) y Ridge (AHT, TMO)','Elegido',['Llamadas','AHT','TMO','Día de la semana','Intervalo','Día × hora','Festivo','Días desde el inicio','Peso por recencia'],
+  ['Convierte cada día e intervalo en unas 190 columnas de 0 y 1: el día de la semana, el intervalo, el cruce día × hora y el festivo, más la tendencia.','Llamadas: ajusta un efecto por columna que multiplica el volumen (Poisson), p. ej. el lunes 1,25 veces el día medio.','AHT y TMO: ajusta un efecto por columna que suma segundos (Ridge), ponderando cada intervalo por sus llamadas.','Los datos recientes pesan más; Ridge frena los efectos grandes para que tantas columnas no sobreajusten.','Para proyectar, suma los efectos del día e intervalo pedidos.'],'Poisson α = 0,001 (2.000 iteraciones); Ridge α = 1.'],
+ gb:['Gradient boosting (HistGradientBoosting)','Candidato',['Llamadas','AHT','TMO','Día de la semana','Intervalo','Festivo','Días desde el inicio','Día del mes','Peso por recencia'],
+  ['Empieza con una predicción plana (la media).','Ajusta un árbol pequeño que divide los datos por día, intervalo, festivo o fecha para corregir el error que queda.','Repite 400 veces: cada árbol corrige lo que fallan los anteriores, con pasos pequeños (0,05).','Aprende solo los cruces entre variables, sin dárselos hechos.','La proyección es la suma de los 400 árboles.'],'400 árboles, tasa 0,05, 31 hojas por árbol; pérdida de Poisson en llamadas.'],
+ xg:['XGBoost','Candidato',['Llamadas','AHT','TMO','Día de la semana','Intervalo','Festivo','Días desde el inicio','Día del mes','Peso por recencia'],
+  ['Mismo proceso que el gradient boosting: 400 árboles en cadena que corrigen el error anterior.','Árboles más profundos (hasta 6 niveles) y cada uno ve solo el 80 % de los datos, al azar.','Penaliza las hojas con valores extremos para no sobreajustar.','La proyección es la suma de los árboles.'],'400 árboles, profundidad 6, tasa 0,05, submuestreo 0,8, λ = 1; objetivo de Poisson en llamadas.'],
+ ml:['Red neuronal (MLP)','Candidato',['Llamadas','AHT','TMO','Día de la semana','Intervalo','Día × hora','Festivo','Días desde el inicio','Peso por recencia'],
+  ['Usa las mismas columnas que la regresión.','Divide el objetivo entre su media para entrenar cerca de 1.','Pasa las columnas por dos capas de 64 y 32 neuronas que combinan las variables de forma no lineal.','Entrena 3 redes con semillas distintas y promedia sus resultados, para que no dependa del azar.'],'Capas de 64 y 32 neuronas, α = 0,001, tasa 0,001, 400 iteraciones.'],
+ lo:['Regresión logística (tipologías)','Clasificación',['Motivo_2 (Zoom_Motivo_2 de Insights)','Llamadas','Día de la semana','Intervalo','Día × hora','Festivo','Días desde el inicio'],
+  ['Toma las 12 tipologías más frecuentes; el resto va a «Otras».','Con las 16 últimas semanas, aprende qué parte de las llamadas de cada día e intervalo es de cada tipología.','Cada llamada pesa según su recencia.','Reparte las llamadas proyectadas de cada intervalo según esas proporciones.'],'C = 0,5. Log-loss 2,2002 frente a 2,2004 de la proporción histórica (empate).']};
 tabs('#tabsModelo',[['me','Media 4 semanas'],['ri','Regresión lineal'],['gb','Gradient boosting'],['xg','XGBoost'],['ml','Red neuronal'],['lo','Logística']],'ri',k=>ficha(k));
-function ficha(k){ const f=FICHAS[k]; $('#fichaModelo').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>${f[0]}</h3><span class="pill">${f[1]}</span></div><div class="formula">${f[2]}</div><p>${f[3]}</p><p class="muted"><b>Hiperparámetros:</b> ${f[4]}</p>`; }
+function ficha(k){ const f=FICHAS[k]; $('#fichaModelo').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>${f[0]}</h3><span class="pill">${f[1]}</span></div><span class="mini-et">Variables que usa</span><div class="vars">${f[2].map(v=>`<span>${v}</span>`).join('')}</div><span class="mini-et">Qué hace</span><div class="proceso" style="margin-top:6px">${f[3].map((s,i)=>`<div><b class="n">${i+1}</b><span>${s}</span></div>`).join('')}</div><p class="muted" style="margin:0"><b>Parámetros:</b> ${f[4]}</p>`; }
 ficha('ri');
 
 /* ---------------- comparación 28 semanas ---------------- */

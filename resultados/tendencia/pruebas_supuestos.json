@@ -1,0 +1,82 @@
+{
+ "dias": 327,
+ "normalidad": {
+  "Llamadas": {
+   "ks_lilliefors": 0.1054,
+   "p_ks": 0.001,
+   "shapiro": 0.9171,
+   "p_shapiro": 0.0,
+   "jarque_bera": 364.22,
+   "p_jb": 0.0,
+   "asimetria": -0.35,
+   "curtosis": 8.12
+  },
+  "AHT": {
+   "ks_lilliefors": 0.0567,
+   "p_ks": 0.021209,
+   "shapiro": 0.9808,
+   "p_shapiro": 0.000232,
+   "jarque_bera": 29.38,
+   "p_jb": 0.0,
+   "asimetria": 0.47,
+   "curtosis": 4.14
+  }
+ },
+ "independencia": {
+  "Llamadas": {
+   "ljung_box_7": 162.1,
+   "p_lb_7": 0.0,
+   "ljung_box_14": 322.0,
+   "p_lb_14": 0.0,
+   "durbin_watson": 1.052,
+   "acf1": 0.471
+  },
+  "AHT": {
+   "ljung_box_7": 271.4,
+   "p_lb_7": 0.0,
+   "ljung_box_14": 470.9,
+   "p_lb_14": 0.0,
+   "durbin_watson": 0.832,
+   "acf1": 0.581
+  }
+ },
+ "estacionariedad": {
+  "Llamadas": {
+   "adf": -5.092,
+   "p_adf": 1.5e-05,
+   "kpss": 0.898,
+   "p_kpss": 0.01
+  },
+  "AHT": {
+   "adf": -5.009,
+   "p_adf": 2.1e-05,
+   "kpss": 0.125,
+   "p_kpss": 0.1
+  }
+ },
+ "estacionalidad": {
+  "Llamadas": {
+   "kruskal_dia": 219.6,
+   "p_dia": 1.284289258387629e-44,
+   "kruskal_hora": 11106.8,
+   "p_hora": 0.0
+  },
+  "AHT": {
+   "kruskal_dia": 84.1,
+   "p_dia": 5.14349716670716e-16
+  }
+ },
+ "heterocedasticidad": {
+  "Llamadas": {
+   "breusch_pagan": 113.8,
+   "p_bp": 1.4470197344141287e-26,
+   "n": 21432,
+   "pendiente_log": -0.02
+  },
+  "AHT": {
+   "breusch_pagan": 2114.6,
+   "p_bp": 0.0,
+   "n": 21432
+  }
+ }
+}

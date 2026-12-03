@@ -13,7 +13,7 @@ Veinte minutos en 12 diapositivas: 5:00 de contexto y datos, 9:30 de modelos y v
 | 3 | Análisis exploratorio | 1:50 | 3:30 |
 | 4 | Tratamiento de datos | 1:30 | 5:00 |
 | 5 | Supuestos probados | 1:30 | 6:30 |
-| 6 | Modelos y fórmulas | 2:00 | 8:30 |
+| 6 | Modelos y variables | 2:00 | 8:30 |
 | 7 | Validación y significancia | 3:00 | 11:30 |
 | 8 | Comparación de modelos (28 semanas) | 1:30 | 13:00 |
 | 9 | Hipótesis | 1:30 | 14:30 |
@@ -59,23 +59,27 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 ### 5. Supuestos probados (1:30)
 
-*«Tres resultados mandan sobre todo lo demás:»*
+*«Antes de elegir modelos comprobamos cinco supuestos, cada uno con su prueba formal, sobre 327 días sin festivos.»*
 
-- *«Las llamadas tienen más varianza que la que supone Poisson, 2,2 veces la media. Por eso las bandas salen del error real del backtest, no de la teoría.»*
-- *«El nivel no es estable: hay un salto en marzo. Por eso pesa más lo reciente, con una media vida de 56 días.»*
-- *«Las observaciones no son independientes. Por eso validamos siempre en orden temporal y con bootstrap por bloques.»*
+[Recorre la tabla fila a fila:]
 
-### 6. Modelos y fórmulas (2:00)
+- *«Normalidad: Kolmogorov-Smirnov, Shapiro-Wilk y Jarque-Bera la rechazan; hay colas pesadas. Por eso las bandas salen del error real y comparamos con pruebas que no suponen normalidad.»*
+- *«Homocedasticidad: Breusch-Pagan la rechaza. En llamadas la varianza crece con el volumen, 2,2 veces la media, por eso usamos Poisson; en AHT ponderamos por llamadas.»*
+- *«Independencia: Ljung-Box y Durbin-Watson muestran autocorrelación. Por eso validamos en orden temporal y con bootstrap por bloques.»*
+- *«Estacionariedad: Dickey-Fuller no encuentra raíz unitaria, pero KPSS detecta el cambio de nivel de marzo en llamadas. Por eso hay tendencia y pesa más lo reciente.»*
+- *«Estacionalidad: Kruskal-Wallis la confirma por día de la semana y por hora, con p menor que 0,001. Es lo que más explica las llamadas.»*
 
-*«Comparamos cinco modelos con los mismos datos, pesos y validación. Las fórmulas están escritas con los campos reales de la tabla.»*
+### 6. Modelos y variables (2:00)
 
-[Pulsa «Media 4 semanas»:] *«La referencia es lo que haría un planificador a mano: las llamadas del mismo día de la semana y el mismo intervalo en las 4 semanas anteriores, promediadas. Para el AHT se suman los segundos, Suma_AHT, y se dividen entre las llamadas, para que cada llamada pese lo mismo.»*
+*«Comparamos cinco modelos con los mismos datos, pesos y validación. Para cada uno veis qué variables usa y qué hace, paso a paso.»*
 
-[Pulsa «Regresión lineal»:] *«La regresión usa el día de la semana, el intervalo, el cruce día por hora, el festivo y una tendencia. Poisson para las llamadas, porque son conteos, y Ridge para AHT y TMO.»*
+[Pulsa «Media 4 semanas»:] *«La referencia es lo que haría un planificador a mano: toma el mismo día de la semana e intervalo de las 4 semanas anteriores y los promedia. Para el AHT suma los segundos, Suma_AHT, y los divide entre las llamadas.»*
 
-[Señala la tabla de la derecha:] *«Y aquí, de dónde sale cada variable: las llamadas son tramos entrantes atendidos; Suma_AHT es hold_time más talk_time más after_call_time; el TMO suma también ringing_time. Un dato de hace 56 días pesa la mitad que uno de hoy.»*
+[Pulsa «Regresión lineal»:] *«La regresión convierte cada día e intervalo en unas 190 columnas: día de la semana, intervalo, cruce día por hora, festivo y tendencia. Aprende un efecto por columna, por ejemplo que el lunes es 1,25 veces el día medio, y para proyectar los suma.»*
 
-[Si hay tiempo, pulsa «Gradient boosting» y «Red neuronal» para enseñar que usan las mismas variables.]
+[Pulsa «Gradient boosting»:] *«Los árboles usan casi las mismas variables, pero aprenden los cruces solos: 400 árboles en cadena, cada uno corrigiendo el error del anterior.»*
+
+[Señala la tabla de la derecha:] *«Y aquí, de dónde sale cada variable en la tabla: las llamadas son tramos entrantes atendidos; Suma_AHT es hold_time más talk_time más after_call_time; el TMO suma también ringing_time.»*
 
 ### 7. Validación y significancia (3:00)
 
