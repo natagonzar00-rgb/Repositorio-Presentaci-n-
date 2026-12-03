@@ -365,20 +365,9 @@ body.imprimir .grid > .card,body.imprimir .hip,body.imprimir table tr{break-insi
 <div class="card val-txt"><span class="paso-n" id="valN"></span><h3 id="valTit"></h3><p id="valQue"></p><div class="resultado"><span>Resultado</span><p id="valRes"></p></div></div>
 <div class="card"><div class="cab-tabla"><h3 id="valGTit" style="margin:0"></h3><div class="tabs mini" id="tabsValMod" style="margin:0"></div></div><div class="graf" id="gVal"></div><p class="peq" id="valNota"></p></div>
 </div>
-<div class="aviso"><b>Regla de decisión:</b> un modelo es mejor o peor que la regresión solo si el IC 95 % de la diferencia no contiene el 0 y el p de Holm es menor que 0,05.</div>
+<div class="aviso"><b>Modelo elegido: regresión lineal</b> (Poisson en llamadas, Ridge en AHT y TMO). Menor error en los tres indicadores: 15,1 % en llamadas y 9,4 % en AHT y TMO. <b>Regla de decisión:</b> un modelo es mejor o peor que otro solo si el IC 95 % de la diferencia no contiene el 0 y el p de Holm es menor que 0,05.</div>
 </section>
 
-<!-- 12 -->
-<section class="slide" data-t="Comparación de modelos (28 semanas)">
-<h2>Comparación de los cinco modelos: 28 semanas de prueba</h2>
-<p class="lead">Error por intervalo medio y diferencia con la regresión (puntos porcentuales) con su IC&nbsp;95&nbsp;%. Barra a la derecha del 0 = peor que la regresión.</p>
-<div class="tabs" id="tabsComp"></div>
-<div class="grid g2">
-<div class="card"><h3 id="compTit"></h3><div id="compTabla"></div></div>
-<div class="card"><h3>Diferencia con la regresión e IC 95 %</h3><div class="graf" id="gComp"></div><p class="peq" id="compLectura"></p></div>
-</div>
-<div class="aviso"><b>Modelo elegido: regresión lineal</b> (Poisson en llamadas, Ridge en AHT y TMO). Gana 17 de 28 semanas en los tres indicadores y es significativamente mejor que los demás. Antes se elegía cada vez el de menor error de las 4 últimas semanas, pero esa elección era inestable (cambiaba 6 de cada 17 semanas), así que se fijó.</div>
-</section>
 
 <!-- 13 -->
 <section class="slide" data-t="Hipótesis">
@@ -605,20 +594,6 @@ const COMP={Llamadas:[['Media 4 semanas',16.35,1.24,.84,1.65,0],['Regresión lin
  TMO:[['Media 4 semanas',10.22,.77,.61,.94,0],['Regresión lineal',9.45,0,0,0,17],['Gradient boosting',10.22,.76,.38,1.19,6],['XGBoost',10.80,1.34,1.10,1.60,0],['Red neuronal (MLP)',9.87,.41,.21,.61,5]],
  'Rellamada 24 h':[['Media 4 semanas',7.26,.10,-.52,.77,9],['Regresión logística',7.15,0,0,0,9],['Gradient boosting',7.58,.43,-.14,1.01,6],['XGBoost',11.60,4.45,3.10,6.02,1],['Red neuronal (MLP)',8.18,1.03,.31,1.85,3]],
  'No solución':[['Media 4 semanas',9.16,-.69,-1.67,.22,7],['Regresión logística',9.85,0,0,0,9],['Gradient boosting',9.43,-.42,-1.53,.66,8],['XGBoost',13.59,3.75,1.34,6.61,2],['Red neuronal (MLP)',10.35,.50,.03,.95,2]]};
-let kComp='Llamadas';
-function dibComp(){ const t=COMP[kComp]; const best=Math.min(...t.map(r=>r[1])); $('#compTit').textContent=`${kComp}: error por intervalo (%)`;
-  $('#compTabla').innerHTML='<table><thead><tr><th>Modelo</th><th class="n">Error %</th><th class="n">Δ pp</th><th class="n">IC 95 %</th><th class="n">Semanas ganadas</th></tr></thead><tbody>'+t.map(r=>`<tr class="${r[1]===best?'mejor':''}"><td>${r[0]}</td><td class="n">${fmt(r[1],2)}</td><td class="n">${r[2]?(r[2]>0?'+':'')+fmt(r[2],2):'ref.'}</td><td class="n">${r[2]?`[${fmt(r[3],2)}; ${fmt(r[4],2)}]`:'—'}</td><td class="n">${r[5]}</td></tr>`).join('')+'</tbody></table>';
-  const host=$('#gComp'), W=Math.max(300,host.clientWidth||450), filas=t.filter(r=>r[2]!==0||r[3]!==0), H=filas.length*44+40, m={l:140,r:20,t:10,b:26}; const iw=W-m.l-m.r;
-  const lo=Math.min(-.5,...filas.map(r=>r[3])), hi=Math.max(.5,...filas.map(r=>r[4])); const X=v=>m.l+(v-lo)/(hi-lo)*iw; const tk=ticks(lo,hi,5);
-  let g=`<svg viewBox="0 0 ${W} ${H}" height="${H}"><g class="eje">`+tk.map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="${css('--rejilla')}"/><text x="${X(v)}" y="${H-8}" text-anchor="middle">${fmt(v,1)}</text>`).join('')+'</g>';
-  g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H-m.b}" stroke="${css('--tinta2')}" stroke-width="1.5"/>`;
-  filas.forEach((r,i)=>{ const y=m.t+22+i*44; const sig=r[3]>0||r[4]<0; const c=css(r[3]>0?'--malo':r[4]<0?'--bueno':'--suave');
-    g+=`<text x="${m.l-10}" y="${y+4}" text-anchor="end" font-size="12.5" fill="${css('--tinta')}">${r[0]}</text><line x1="${X(r[3])}" x2="${X(r[4])}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="${X(r[2])}" cy="${y}" r="6" fill="${c}" stroke="${css('--tarjeta')}" stroke-width="2"/>`;
-    g+=`<rect x="0" y="${y-20}" width="${W}" height="40" fill="transparent" data-i="${i}"/>`; });
-  host.innerHTML=g+'</svg>'; host.querySelectorAll('rect[data-i]').forEach(rc=>{ const r=filas[+rc.dataset.i]; rc.onmousemove=ev=>mostrarTip(`<b>${r[0]}</b><div>Δ ${r[2]>0?'+':''}${fmt(r[2],2)} pp, IC [${fmt(r[3],2)}; ${fmt(r[4],2)}]</div><div class="peq">${r[3]>0?'Peor que la regresión (significativo)':r[4]<0?'Mejor que la regresión (significativo)':'Sin diferencia significativa'}</div>`,ev,host); rc.onmouseleave=ocultarTip; });
-  const peores=filas.filter(r=>r[3]>0).length; $('#compLectura').textContent = peores===filas.length ? 'Todos los modelos son significativamente peores que la regresión: el IC de la diferencia no contiene el 0.' : `${peores} de ${filas.length} modelos son significativamente peores; el resto empata con la regresión (IC que cruza el 0).`; }
-tabs('#tabsComp',Object.keys(COMP).map(k=>[k,k]),'Llamadas',k=>{kComp=k;dibComp();});
-dibujos[S('Comparación de modelos (28 semanas)')]=dibComp;
 
 /* ---------------- validación y significancia ---------------- */
 const V=D.validacion, VK={me:'media estacional',gb:'gradient boosting',xg:'xgboost',ml:'red neuronal',ri:'lineal'};

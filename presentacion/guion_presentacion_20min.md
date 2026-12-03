@@ -4,7 +4,7 @@
 
 ## Reparto del tiempo
 
-Veinte minutos en 12 diapositivas: 5:00 de contexto y datos, 9:30 de modelos y validación y 5:30 de resultados. El texto en cursiva es lo que se dice en voz alta; lo que va entre corchetes es lo que haces en pantalla.
+Veinte minutos en 11 diapositivas: 5:00 de contexto y datos, 9:00 de modelos y validación y 6:00 de resultados. El texto en cursiva es lo que se dice en voz alta; lo que va entre corchetes es lo que haces en pantalla.
 
 | # | Diapositiva | Tiempo | Acumulado |
 | --- | --- | --- | --- |
@@ -14,12 +14,11 @@ Veinte minutos en 12 diapositivas: 5:00 de contexto y datos, 9:30 de modelos y v
 | 4 | Tratamiento de datos | 1:30 | 5:00 |
 | 5 | Supuestos probados | 1:30 | 6:30 |
 | 6 | Modelos y variables | 2:00 | 8:30 |
-| 7 | Validación y significancia | 3:00 | 11:30 |
-| 8 | Comparación de modelos (28 semanas) | 1:30 | 13:00 |
-| 9 | Hipótesis | 1:30 | 14:30 |
-| 10 | Noviembre: real frente a proyectado | 2:15 | 16:45 |
-| 11 | Diciembre: predicción | 1:45 | 18:30 |
-| 12 | Conclusiones | 1:30 | 20:00 |
+| 7 | Validación y significancia | 3:45 | 12:15 |
+| 8 | Hipótesis | 1:45 | 14:00 |
+| 9 | Noviembre: real frente a proyectado | 2:30 | 16:30 |
+| 10 | Diciembre: predicción | 2:00 | 18:30 |
+| 11 | Conclusiones | 1:30 | 20:00 |
 
 Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, bootstrap y Wilcoxon) y deja los otros para las preguntas.
 
@@ -55,7 +54,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 **Transición:** *«Con los datos limpios, había que saber qué podía suponer cada modelo.»*
 
-## Bloque 2. Modelos y validación (5:00 a 14:30)
+## Bloque 2. Modelos y validación (5:00 a 14:00)
 
 ### 5. Supuestos probados (1:30)
 
@@ -81,7 +80,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 [Señala la tabla de la derecha:] *«Y aquí, de dónde sale cada variable en la tabla: las llamadas son tramos entrantes atendidos; Suma_AHT es hold_time más talk_time más after_call_time; el TMO suma también ringing_time.»*
 
-### 7. Validación y significancia (3:00)
+### 7. Validación y significancia (3:45)
 
 *«Esta es la diapositiva clave: cómo sabemos que el modelo elegido es mejor de verdad. Son seis pasos.»*
 
@@ -97,17 +96,9 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 [Paso 6, Banda p10–p90:] *«Y para planificar damos un rango, no solo una cifra: la banda donde cae normalmente lo real. En noviembre casi todos los días cayeron dentro.»*
 
-[Señala la regla de abajo:] *«La regla es esta: solo decimos que un modelo es mejor si el intervalo no contiene el cero y el p de Holm es menor que 0,05.»*
+[Señala el recuadro de abajo:] *«Conclusión: la regresión lineal es el modelo elegido, con el menor error en los tres indicadores, 15,1 % en llamadas y 9,4 % en AHT y TMO. Y la regla es esta: solo decimos que un modelo es mejor si el intervalo no contiene el cero y el p de Holm es menor que 0,05.»*
 
-### 8. Comparación de modelos, 28 semanas (1:30)
-
-*«El resultado: la regresión lineal tiene el menor error en los tres indicadores, 15,1 % en llamadas y 9,4 % en AHT y TMO.»*
-
-[Señala el gráfico de la derecha:] *«Cada punto es la diferencia de otro modelo con la regresión. Todos quedan a la derecha del cero: son peores, y no por azar.»*
-
-[Pulsa la pestaña AHT para mostrarlo también en tiempos.]
-
-### 9. Hipótesis (1:30)
+### 8. Hipótesis (1:45)
 
 *«El trabajo se resume en cinco hipótesis: tres se aceptan y dos se rechazan.»*
 
@@ -115,9 +106,9 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 **Transición:** *«Ahora, la prueba de fuego: ¿cómo le fue al modelo en noviembre?»*
 
-## Bloque 3. Resultados (14:30 a 20:00)
+## Bloque 3. Resultados (14:00 a 20:00)
 
-### 10. Noviembre: real frente a proyectado (2:15)
+### 9. Noviembre: real frente a proyectado (2:30)
 
 *«Entrenamos el modelo solo con datos hasta el 31 de octubre y le pedimos el mes entero, como si estuviéramos a 1 de noviembre. En volumen casi clavó el mes: 114.695 llamadas proyectadas frente a 114.516 reales, un 0,2 % de diferencia. El error medio por día fue del 5,4 %.»*
 
@@ -127,7 +118,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 [Despliega un intervalo y vuelve arriba; no te quedes más de 20 segundos en la tabla.]
 
-### 11. Diciembre: predicción (1:45)
+### 10. Diciembre: predicción (2:00)
 
 *«Para diciembre reentrenamos con todo hasta el 30 de noviembre. Se esperan 109.462 llamadas, un 4,4 % menos que en noviembre, con un AHT de 690 segundos.»*
 
@@ -135,7 +126,7 @@ Si vas justo de tiempo, en la diapositiva 7 enseña solo tres pasos (backtest, b
 
 [Pulsa Nochebuena en la tabla de días especiales para mostrar su detalle por intervalo.]
 
-### 12. Conclusiones (1:30)
+### 11. Conclusiones (1:30)
 
 [Recorre las tres cifras de arriba:] *«Tres ideas para quedarse. Una: la regresión lineal es el modelo elegido; gana 17 de 28 semanas y no por azar. Dos: en noviembre acertó el volumen, con un 0,2 % de diferencia, pero sobrestimó el AHT un 3 %, algo a vigilar. Tres: diciembre trae 109.462 llamadas con caídas fuertes en los festivos.»*
 
