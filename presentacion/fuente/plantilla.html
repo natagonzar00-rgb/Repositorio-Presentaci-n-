@@ -742,8 +742,8 @@ tablaDicDia();
   $('#conclDic').textContent=fmt(totDic('ri')); })();
 
 function escalar(){ const W=innerWidth, H=$('main').clientHeight||innerHeight-113;
-  // ancho útil 92 % de la pantalla; el alto limita menos porque las diapositivas largas ya hacen scroll
-  const z = W<=900 ? 1 : Math.max(1, Math.min(1.75, W*0.92/1180, H/600));
+  // ancho útil 80 % de la pantalla, como mucho 1,25×; el alto limita menos porque las diapositivas largas ya hacen scroll
+  const z = W<=900 ? 1 : Math.max(1, Math.min(1.25, W*0.8/1180, H/700));
   document.documentElement.style.setProperty('--z', z.toFixed(3));
   document.documentElement.style.setProperty('--padx', Math.max(24,(W/z-1180)/2).toFixed(1)+'px'); }
 escalar();
