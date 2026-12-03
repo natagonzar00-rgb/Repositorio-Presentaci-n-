@@ -240,7 +240,7 @@ body.imprimir .slide.titulo{min-height:170mm}
 body.imprimir h1.tp-tit{background:none!important;color:var(--acento)!important}
 /* ---------- escala a pantallas grandes: el diseño base es 1180 px de ancho y JS fija --z ---------- */
 body:not(.imprimir) .slide{zoom:var(--z,1);padding-left:var(--padx,max(24px,calc((100vw - 1180px)/2)));padding-right:var(--padx,max(24px,calc((100vw - 1180px)/2)))}
-.solo-imp{display:none}body.imprimir .solo-imp{display:block}body.imprimir .solo-pant{display:none}
+.solo-imp{display:none}table.sup-m td{font-size:12px;vertical-align:top}table.sup-m small{color:var(--tinta2)}body.imprimir .solo-imp{display:block}body.imprimir .solo-pant{display:none}
 .sup-tabs button .res{margin-left:8px;padding:2px 8px;font-size:11px}
 .sup-est{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 12px}
 .sup-est div{background:var(--tarjeta2);border-radius:12px;padding:9px 12px}
@@ -388,7 +388,8 @@ body.imprimir .grid > .card,body.imprimir .hip,body.imprimir table tr{break-insi
 <div class="card val-txt"><span class="paso-n" id="supPrueba"></span><h3 id="supH0"></h3><div class="sup-est" id="supEst"></div><p id="supLee"></p><div class="resultado"><span>Qué se hizo</span><p id="supHizo"></p></div></div>
 <div class="card"><div class="cab-tabla"><h3 id="supGTit" style="margin:0"></h3><div class="tabs mini" id="tabsSupVer" style="margin:0"></div></div><div class="graf" id="gSup"></div><p class="peq" id="supNota"></p></div>
 </div></div>
-<div class="card scrollx solo-imp"><table class="sup"><thead><tr><th>Supuesto</th><th>Prueba</th><th>Resultado</th><th>Qué se hizo</th></tr></thead><tbody>
+<div class="card scrollx solo-imp" id="supMatriz"></div>
+<div class="card scrollx solo-imp" style="display:none!important"><table class="sup"><thead><tr><th>Supuesto</th><th>Prueba</th><th>Resultado</th><th>Qué se hizo</th></tr></thead><tbody>
 <tr><td><b>Normalidad</b></td><td>Kolmogorov-Smirnov con corrección de Lilliefors (n = 327 días)</td><td><span class="ko">No normal</span><br>Llamadas: D = 0,105, p = 0,001. AHT: D = 0,057, p = 0,021. Colas pesadas (curtosis 8,1 en llamadas).</td><td>Bandas p10–p90 con el error real, no con la normal; comparaciones con Wilcoxon y bootstrap, que no suponen normalidad.</td></tr>
 <tr><td><b>Homocedasticidad</b></td><td>Breusch-Pagan, por intervalo (21.432 intervalos)</td><td><span class="ko">Heterocedástico</span><br>Llamadas: p &lt; 0,001, y la varianza es 2,27 veces la media. AHT: p &lt; 0,001; varía más donde hay pocas llamadas.</td><td>Poisson para llamadas (varianza que crece con el nivel); AHT y TMO ponderados por el número de llamadas.</td></tr>
 <tr><td><b>Independencia</b></td><td>Ljung-Box (7 y 14 retardos) y Durbin-Watson</td><td><span class="ko">Autocorrelación</span><br>Ljung-Box p &lt; 0,001 en los dos. Durbin-Watson 1,05 en llamadas y 0,83 en AHT (2 = sin autocorrelación).</td><td>Validación siempre en orden temporal y bootstrap por bloques de semanas, no por filas sueltas.</td></tr>
@@ -429,7 +430,7 @@ body.imprimir .grid > .card,body.imprimir .hip,body.imprimir table tr{break-insi
 <div class="card val-txt"><span class="paso-n" id="valN"></span><h3 id="valTit"></h3><p id="valQue"></p><div class="resultado"><span>Resultado</span><p id="valRes"></p></div></div>
 <div class="card"><div class="cab-tabla"><h3 id="valGTit" style="margin:0"></h3><div class="tabs mini" id="tabsValMod" style="margin:0"></div></div><div class="graf" id="gVal"></div><p class="peq" id="valNota"></p></div>
 </div>
-<div class="aviso"><b>Modelo elegido: regresión lineal</b> (Poisson en llamadas, Ridge en AHT y TMO). Menor error en los tres indicadores: 15,1 % en llamadas y 9,4 % en AHT y TMO. <b>Regla de decisión:</b> un modelo es mejor o peor que otro solo si el IC 95 % de la diferencia no contiene el 0 y el p de Holm es menor que 0,05.</div>
+<div class="aviso"><b>Modelo elegido: regresión.</b> Lineal en llamadas, AHT y TMO (Poisson y Ridge), con el menor error: 15,1 % en llamadas y 9,4 % en AHT y TMO. Logística en rellamada y no solución: empata con la media y los árboles, y solo XGBoost es peor. <b>Regla de decisión:</b> un modelo es mejor o peor que otro solo si el IC 95 % de la diferencia no contiene el 0 y el p de Holm es menor que 0,05.</div>
 </section>
 
 
@@ -448,7 +449,7 @@ body.imprimir .grid > .card,body.imprimir .hip,body.imprimir table tr{break-insi
 </div>
 <div class="card" style="margin-top:16px">
 <div class="cab-tabla"><h3 style="margin:0">Real frente a proyectado: mes, día e intervalo</h3><div class="tabs mini" id="tabsNovMod" style="margin:0"></div></div>
-<p class="peq">Pulsa el total para ver los días y cada día para ver sus intervalos de 15 minutos. Filas en color: el día se desvía más de ±10 % en llamadas.</p>
+<p class="peq">Pulsa el total para ver los días y cada día para ver sus intervalos de 15 minutos. Filas en color: el día se desvía más de ±10 % en llamadas. Rellamada y no solución, por día, en la gráfica de arriba.</p>
 <div class="scrollx" id="tablaNovDia"></div></div>
 </section>
 
@@ -512,7 +513,9 @@ const dow = s => (fecha(s).getDay()+6)%7;
 const fc = s => { const d=fecha(s); return `${DC[dow(s)]} ${d.getDate()}/${d.getMonth()+1}`; };
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const MOD = {ri:{n:'Regresión lineal',c:'--s1'}, gb:{n:'Gradient boosting',c:'--s2'}, me:{n:'Media 4 semanas',c:'--s3'}, xg:{n:'XGBoost',c:'--s5'}, ml:{n:'Red neuronal (MLP)',c:'--s4'}};
-const IND = {Llamadas:{n:'Llamadas',d:0,u:''}, AHT:{n:'AHT',d:1,u:' s'}, TMO:{n:'TMO',d:1,u:' s'}};
+const IND = {Llamadas:{n:'Llamadas',d:0,u:''}, AHT:{n:'AHT',d:1,u:' s'}, TMO:{n:'TMO',d:1,u:' s'}, 'Rellamada 24 h':{n:'Rellamada 24 h',d:1,u:' %'}, 'Rellamada 72 h':{n:'Rellamada 72 h',d:1,u:' %'}, 'No solución':{n:'No solución',d:1,u:' %'}};
+const nomM=(k,ind)=>k==='ri'&&TAS.includes(ind)?'Regresión logística':MOD[k].n;
+const TAS=['Rellamada 24 h','Rellamada 72 h','No solución'], KPI6=Object.keys(IND).map(k=>[k,k]), BASE={'Rellamada 24 h':'llamadas','Rellamada 72 h':'llamadas evaluadas','No solución':'respuestas a la encuesta'};
 
 /* ---------------- navegación ---------------- */
 const slides = $$('.slide'); const S = t => slides.findIndex(s=>s.dataset.t===t); let cur = 0; const dibujos = {}; let animarHasta = 0; const animar = ()=>Date.now()<animarHasta && !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -583,7 +586,11 @@ function barras(sel,o){ // o:{x,v,d,u,c,alto,etq,min,tt}
 }
 
 /* ---------------- portada ---------------- */
-const NOV=D.noviembre, DIC=D.diciembre, EDA=D.eda;
+const NOV=D.noviembre, DIC=D.diciembre, EDA=D.eda, CAL=D.calidad||{};
+if(CAL.noviembre) TAS.forEach(K=>{ const n=CAL.noviembre[K], c=CAL.diciembre[K];
+  NOV.dias.forEach((d,i)=>{ const x=n.dias[i]; d.real[K]=x.real; Object.keys(x.pred).forEach(m=>d.pred[m][K]=x.pred[m]); d.lo[K]=x.lo; d.hi[K]=x.hi; });
+  Object.entries(n.met).forEach(([m,v])=>NOV.metricas.push({ind:K,mod:m,ei:v.ei,ed:v.ed,sesgo:v.sesgo}));
+  DIC.dias.forEach((d,i)=>Object.keys(c.pred).forEach(m=>d.pred[m][K]=c.pred[m][i])); DIC.banda_dia[K]=c.banda; });
 const met=(ind,mod)=>NOV.metricas.find(x=>x.ind===ind&&x.mod===mod);
 const totNov = k => NOV.dias.reduce((a,d)=>a+(k==='real'?d.real.Llamadas:d.pred[k].Llamadas),0);
 const totDic = k => DIC.dias.reduce((a,d)=>a+d.pred[k].Llamadas,0);
@@ -641,11 +648,7 @@ function ficha(k){ const f=FICHAS[k]; $('#fichaModelo').innerHTML=`<div style="d
 ficha('ri');
 
 /* ---------------- comparación 28 semanas ---------------- */
-const COMP={Llamadas:[['Media 4 semanas',16.35,1.24,.84,1.65,0],['Regresión lineal',15.12,0,0,0,17],['Gradient boosting',16.53,1.42,.52,2.67,3],['XGBoost',16.44,1.32,.51,2.46,3],['Red neuronal (MLP)',16.26,1.14,.52,1.92,5]],
- AHT:[['Media 4 semanas',10.21,.77,.61,.94,0],['Regresión lineal',9.44,0,0,0,17],['Gradient boosting',10.17,.73,.35,1.20,6],['XGBoost',10.75,1.31,1.08,1.57,0],['Red neuronal (MLP)',9.85,.41,.21,.61,5]],
- TMO:[['Media 4 semanas',10.22,.77,.61,.94,0],['Regresión lineal',9.45,0,0,0,17],['Gradient boosting',10.22,.76,.38,1.19,6],['XGBoost',10.80,1.34,1.10,1.60,0],['Red neuronal (MLP)',9.87,.41,.21,.61,5]],
- 'Rellamada 24 h':[['Media 4 semanas',7.26,.10,-.52,.77,9],['Regresión logística',7.15,0,0,0,9],['Gradient boosting',7.58,.43,-.14,1.01,6],['XGBoost',11.60,4.45,3.10,6.02,1],['Red neuronal (MLP)',8.18,1.03,.31,1.85,3]],
- 'No solución':[['Media 4 semanas',9.16,-.69,-1.67,.22,7],['Regresión logística',9.85,0,0,0,9],['Gradient boosting',9.43,-.42,-1.53,.66,8],['XGBoost',13.59,3.75,1.34,6.61,2],['Red neuronal (MLP)',10.35,.50,.03,.95,2]]};
+const COMP=CAL.comp;
 
 /* ---------------- validación y significancia ---------------- */
 const V=D.validacion, VK={me:'media estacional',gb:'gradient boosting',xg:'xgboost',ml:'red neuronal',ri:'lineal'};
@@ -654,22 +657,23 @@ let kVal='err', indVal='Llamadas', modVal='me';
 const fila=(ind,n)=>COMP[ind].find(r=>r[0].startsWith(n));
 function dibVal(){ const I=IND[indVal], v=V[indVal], lin=v.err.lineal, n=lin.length, num=PASOS.findIndex(p=>p[0]===kVal)+1;
   $('#valN').textContent=`Paso ${num} de 6`; $('#valTit').textContent=PASOS[num-1][1]; $('#tabsValMod').innerHTML=''; $('#valNota').textContent='';
-  const meR=fila(indVal,'Media'), riR=fila(indVal,'Regresión');
+  const meR=fila(indVal,'Media'), riR=fila(indVal,'Regresión'), nomR=riR[0].toLowerCase(), esT=TAS.includes(indVal), por=esT?'por día':'por intervalo';
+  const t0=COMP[indVal], mejor=t0.reduce((a,b)=>b[1]<a[1]?b:a), masGana=t0.reduce((a,b)=>b[5]>a[5]?b:a), cero=r=>r[3]<=0&&r[4]>=0;
   if(kVal==='err'){
-    $('#valQue').textContent='Mide cuánto se aleja la proyección de lo real en cada intervalo de 15 minutos: se suman los errores absolutos y se dividen entre el total real. En AHT y TMO cada intervalo pesa por sus llamadas. Es la métrica principal porque planificación trabaja con la curva de 15 minutos; el error diario desempata y el sesgo dice si se proyecta de más o de menos.';
-    $('#valRes').innerHTML=`En las 28 semanas, la regresión se equivoca un <b>${fmt(riR[1],1)} %</b> por intervalo en ${I.n}; la media de 4 semanas, un ${fmt(meR[1],1)} %. Es el menor error de los cinco.`;
-    $('#valGTit').textContent=`Error por intervalo, ${I.n} (%)`; const t=COMP[indVal];
+    $('#valQue').textContent=esT?'En rellamada y no solución se proyecta la tasa de cada día. El error suma, día a día, la diferencia entre la tasa proyectada y la real multiplicada por la base del día (llamadas, evaluadas o respuestas) y la divide entre los eventos reales; un día con más base pesa más.':'Mide cuánto se aleja la proyección de lo real en cada intervalo de 15 minutos: se suman los errores absolutos y se dividen entre el total real. En AHT y TMO cada intervalo pesa por sus llamadas. Es la métrica principal porque planificación trabaja con la curva de 15 minutos; el error diario desempata y el sesgo dice si se proyecta de más o de menos.';
+    $('#valRes').innerHTML=`En las 28 semanas, la ${nomR} se equivoca un <b>${fmt(riR[1],1)} %</b> ${por} en ${I.n}; la media de 4 semanas, un ${fmt(meR[1],1)} %. `+(mejor===riR?(cero(meR)?'Es el menor error de los cinco, aunque la diferencia con la media no es significativa.':'Es el menor error de los cinco.'):`El menor error es el de ${mejor[0].toLowerCase()} (${fmt(mejor[1],1)} %), pero ${cero(mejor)?'la diferencia con la '+nomR+' no es significativa: su IC 95 % contiene el 0.':'la diferencia es significativa.'}`);
+    $('#valGTit').textContent=`Error ${por}, ${I.n} (%)`; const t=COMP[indVal];
     barras('#gVal',{x:['Media','Regresión','Gr. boosting','XGBoost','Red'],tt:t.map(r=>r[0]),v:t.map(r=>r[1]),d:1,u:' %',etq:true,min:Math.floor(Math.min(...t.map(r=>r[1]))*0.85),alto:290}); }
   if(kVal==='bt'){
     $('#valQue').textContent='Se simula el uso real: se entrena solo con lo anterior a un domingo y se proyectan las 4 semanas siguientes, sin ver nada del futuro. Se repite en 28 domingos seguidos, de abril a octubre, y se mide el error de cada uno.';
-    $('#valRes').innerHTML=`La regresión tiene el menor error en <b>${riR[5]} de las 28 semanas</b> en ${I.n}, y su línea va por debajo de las demás casi todo el periodo.`;
+    $('#valRes').innerHTML=masGana===riR&&t0.filter(r=>r[5]===riR[5]).length===1&&riR[5]>=14?`La ${nomR} tiene el menor error en <b>${riR[5]} de las 28 semanas</b> en ${I.n}, y su línea va por debajo de las demás casi todo el periodo.`:`En ${I.n} las líneas se cruzan: la ${nomR} es la mejor en <b>${riR[5]} de las 28 semanas</b> y ${t0.filter(r=>r!==riR&&r[5]>=riR[5]).map(r=>r[0].toLowerCase()+' en '+r[5]).join(', ')||'ningún otro modelo la supera'}.`;
     $('#valGTit').textContent=`Error por intervalo de cada semana de prueba, ${I.n} (%)`;
     lineas('#gVal',{x:v.origenes,series:[['ri','lineal',null,2.6],['me','media estacional','5 4',2],['gb','gradient boosting','2 4',1.6],['xg','xgboost','2 4',1.6],['ml','red neuronal','2 4',1.6]].map(([k,c,dash,w])=>({n:MOD[k].n,c:MOD[k].c,v:v.err[c],w,dash})),d:1,u:' %',alto:290,etiqX:fc,pasoX:4,titTip:s=>'Semana que empieza el '+fecha(s).toLocaleDateString('es-ES')});
     $('#valNota').innerHTML=Object.keys(MOD).map(k=>`<span class="chip"><span class="sw" style="background:${css(MOD[k].c)}"></span>${MOD[k].n}</span>`).join(' '); }
   if(kVal==='bs'){
     $('#valQue').textContent='Las semanas no son independientes, así que no se remuestrean llamadas sueltas sino semanas enteras, con reposición, miles de veces. En cada réplica se recalcula la diferencia de error entre dos modelos; el 95 % central de todas esas diferencias es el intervalo de confianza.';
-    $('#valRes').innerHTML=`Media de 4 semanas frente a la regresión en ${I.n}: <b>+${fmt(meR[2],2)} puntos</b>, IC 95 % [${fmt(meR[3],2)}; ${fmt(meR[4],2)}]. El intervalo no toca el 0: la diferencia es real.`;
-    $('#valGTit').textContent='Diferencias de 1.000 remuestreos (media − regresión, pp)';
+    $('#valRes').innerHTML=`Media de 4 semanas frente a la ${nomR} en ${I.n}: <b>${meR[2]>0?'+':''}${fmt(meR[2],2)} puntos</b>, IC 95 % [${fmt(meR[3],2)}; ${fmt(meR[4],2)}]. `+(cero(meR)?'El intervalo contiene el 0: no se puede decir que una sea mejor que la otra.':'El intervalo no toca el 0: la diferencia es real.');
+    $('#valGTit').textContent=`Diferencias de 1.000 remuestreos (media − ${esT?'logística':'regresión'}, pp)`;
     const d=v.err['media estacional'].map((x,k)=>x-lin[k]); const host=$('#gVal');
     host.innerHTML='<div id="hist"></div><button class="btn-sec" id="remuestrear">Volver a remuestrear</button>';
     const correr=()=>{ const R=[]; for(let r=0;r<1000;r++){ let s=0; for(let k=0;k<n;k++) s+=d[Math.floor(Math.random()*n)]; R.push(s/n); } R.sort((a,b)=>a-b);
@@ -693,27 +697,35 @@ function dibVal(){ const I=IND[indVal], v=V[indVal], lin=v.err.lineal, n=lin.len
     host.innerHTML=g+'</svg>'; $('#valNota').textContent='Barra hacia arriba: esa semana el modelo se equivocó más que la regresión. Hacia abajo: menos.'; }
   if(kVal==='wh'){
     $('#valQue').textContent='Wilcoxon comprueba si las 28 diferencias semanales se inclinan hacia un lado más de lo que daría el azar, sin suponer que sigan una distribución normal. Como se comparan cuatro modelos a la vez, Holm ajusta los p para no dar por buena una diferencia que solo salió por casualidad.';
-    const mx=Math.max(...Object.values(v.holm)); $('#valRes').innerHTML=`En ${I.n}, los cuatro p ajustados por Holm son <b>menores que ${mx<0.001?'0,001':fmt(mx,3)}</b>: ninguna de las diferencias con la regresión es casualidad.`;
-    $('#valGTit').textContent=`Pruebas frente a la regresión, ${I.n}`;
+    const mx=Math.max(...Object.values(v.holm)), sig=['me','gb','xg','ml'].filter(k=>v.holm[VK[k]]<0.05);
+    $('#valRes').innerHTML=sig.length===4?`En ${I.n}, los cuatro p ajustados por Holm son <b>menores que ${mx<0.001?'0,001':fmt(mx,3)}</b>: ninguna de las diferencias con la ${nomR} es casualidad.`:sig.length?`En ${I.n}, solo <b>${sig.map(k=>MOD[k].n).join(' y ')}</b> ${sig.length>1?'son':'es'} peor con p de Holm menor que 0,05. Con los demás la diferencia puede ser casualidad: la ${nomR} empata con ellos.`:`En ${I.n} ninguna diferencia es significativa: los modelos empatan.`;
+    $('#valGTit').textContent=`Pruebas frente a la ${esT?'logística':'regresión'}, ${I.n}`;
     const p=x=>x<0.0001?'< 0,0001':x.toFixed(4).replace('.',',');
     $('#gVal').innerHTML='<table><thead><tr><th>Modelo</th><th class="n">Semanas peor</th><th class="n">p Wilcoxon</th><th class="n">p Holm</th><th>Veredicto</th></tr></thead><tbody>'+['me','gb','xg','ml'].map(k=>{const c=VK[k]; return `<tr class="${k===modVal?'mejor':''}"><td>${MOD[k].n}</td><td class="n">${v.peor_semanas[c]} de 28</td><td class="n">${p(v.p[c])}</td><td class="n">${p(v.holm[c])}</td><td><span class="res ${v.holm[c]<0.05?'ko':'med'}">${v.holm[c]<0.05?'Peor':'Sin diferencia'}</span></td></tr>`;}).join('')+'</tbody></table>';
     $('#valNota').textContent='p Holm menor que 0,05 y un IC que no contiene el 0: diferencia real.'; }
   if(kVal==='ba'){
     $('#valQue').textContent='Una cifra sola no basta para planificar. Con los errores del backtest se calcula el rango donde suele caer lo real: se toma el cociente real ÷ proyectado de cada día y se quedan sus percentiles 10 y 90. Así, el 80 % de los días debería caer dentro.';
     const b=DIC.banda_dia[indVal], dentro=NOV.dias.filter(d=>d.real[indVal]>=d.lo[indVal]&&d.real[indVal]<=d.hi[indVal]).length;
-    $('#valRes').innerHTML=`En diciembre, un día se mueve normalmente entre el <b>${fmt(100*(b[0]-1),1)} %</b> y el <b>+${fmt(100*(b[1]-1),1)} %</b> de lo proyectado en ${I.n}. En noviembre cayeron dentro de la banda <b>${dentro} de 30 días</b>.`;
+    const conReal=NOV.dias.filter(d=>d.real[indVal]!=null).length;
+    $('#valRes').innerHTML=`En diciembre, un día se mueve normalmente entre el <b>${fmt(100*(b[0]-1),1)} %</b> y el <b>+${fmt(100*(b[1]-1),1)} %</b> de lo proyectado en ${I.n}. En noviembre cayeron dentro de la banda <b>${dentro} de ${conReal} días</b>${conReal<30?' (el resto aún no ha madurado)':''}.`;
     $('#valGTit').textContent=`Noviembre: lo real frente a la banda, ${I.n}`;
-    lineas('#gVal',{x:NOV.dias.map(d=>d.f),series:[{n:'Real',c:'--real',v:NOV.dias.map(d=>d.real[indVal]),w:2.4,dot:true},{n:'Regresión lineal',c:'--s1',v:NOV.dias.map(d=>d.pred.ri[indVal]),w:2}],banda:{lo:NOV.dias.map(d=>d.lo[indVal]),hi:NOV.dias.map(d=>d.hi[indVal])},d:I.d,u:I.u,alto:290,etiqX:fc,pasoX:5});
+    lineas('#gVal',{x:NOV.dias.map(d=>d.f),series:[{n:'Real',c:'--real',v:NOV.dias.map(d=>d.real[indVal]),w:2.4,dot:true},{n:riR[0],c:'--s1',v:NOV.dias.map(d=>d.pred.ri[indVal]),w:2}],banda:{lo:NOV.dias.map(d=>d.lo[indVal]),hi:NOV.dias.map(d=>d.hi[indVal])},d:I.d,u:I.u,alto:290,etiqX:fc,pasoX:5});
     $('#valNota').textContent='Zona sombreada: banda p10–p90 de la regresión.'; }
 }
 tabs('#tabsVal',PASOS,'err',k=>{kVal=k; dibVal();});
-tabs('#tabsValInd',[['Llamadas','Llamadas'],['AHT','AHT'],['TMO','TMO']],'Llamadas',k=>{indVal=k; dibVal();});
+tabs('#tabsValInd',KPI6,'Llamadas',k=>{indVal=k; dibVal();});
 dibujos[S('Validación y significancia')]=dibVal;
 
 /* ---------------- supuestos ---------------- */
 const SUP=D.supuestos, PR=SUP.pruebas; let kSup='norm', indSup='Llamadas', verSup='dia';
-const pv=x=>x<0.001?'< 0,001':fmt(x,3);
-const VERED={norm:['ko','No normal'],het:['ko','Heterocedástico'],ind:['ko','Autocorrelación'],est:['med','Parcial'],sea:['ok','Muy marcada']};
+const pv=x=>x<0.001?'< 0,001':x.toFixed(3).replace('.',',');
+function veredicto(k,ind){ const a=x=>PR[x][ind];
+  if(k==='norm') return a('normalidad').p_ks<0.05?['ko','No normal']:['ok','Normal'];
+  if(k==='het') return a('heterocedasticidad').p_bp<0.05?['ko','Heterocedástico']:['ok','Homocedástico'];
+  if(k==='ind') return a('independencia').p_lb_7<0.05?['ko','Autocorrelación']:['ok','Independiente'];
+  if(k==='est'){ const e=a('estacionariedad'), adf=e.p_adf<0.05, kp=e.p_kpss<0.05; return adf&&!kp?['ok','Estacionario']:!adf&&kp?['ko','No estacionario']:['med','Parcial']; }
+  const e=a('estacionalidad'); return e.p_dia<0.001?['ok','Muy marcada']:e.p_dia<0.05?['ok','Marcada']:['med','No significativa']; }
+function pintarTabsSup(){ tabs('#tabsSup',SUPS.map(([k,n])=>{const v=veredicto(k,indSup); return [k,`${n}<span class="res ${v[0]}">${v[1]}</span>`];}),kSup,k=>{kSup=k; dibSup();}); }
 const SUPS=[['norm','Normalidad'],['het','Homocedasticidad'],['ind','Independencia'],['est','Estacionariedad'],['sea','Estacionalidad']];
 const decide=(rech,txtSi,txtNo)=>`<b class="${rech?'ko':'ok'}">${rech?txtSi:txtNo}</b>`;
 const caja=(t,v)=>`<div><span>${t}</span>${v.startsWith('<b')?v:`<b>${v}</b>`}</div>`;
@@ -745,15 +757,17 @@ function barrasAcf(sel,o){ const host=$(sel), W=Math.max(320,host.clientWidth||5
   o.v.forEach((v,i)=>{ const y0=Y(0), y1=Y(v), fuera=Math.abs(v)>o.lim; g+=`<rect x="${X(i+1)-bw*.32}" y="${Math.min(y0,y1)}" width="${bw*.64}" height="${Math.abs(y1-y0)}" rx="3" fill="${css(fuera?'--s1':'--s3')}" opacity="${fuera?1:.55}" class="${animar()?'barra-anim':''}" style="animation-delay:${i*30}ms"/>`; });
   o.v.forEach((v,i)=>g+=`<rect x="${X(i+1)-bw/2}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent" data-i="${i}"/>`);
   host.innerHTML=g+'</svg>'; host.querySelectorAll('rect[data-i]').forEach(r=>{ r.onmousemove=ev=>{const i=+r.dataset.i; mostrarTip(`<b>${i+1} ${i?'días':'día'} de separación</b><div>Correlación ${fmt(o.v[i],2)}${Math.abs(o.v[i])>o.lim?' (fuera de la banda)':''}</div>`,ev,host);}; r.onmouseleave=ocultarTip; }); }
-function dibSup(){ const I=IND[indSup], pr=k=>PR[k][indSup]; $('#tabsSupVer').innerHTML=''; let est='', lee='', hizo='';
+function dibSup(){ const I=IND[indSup], pr=k=>PR[k][indSup], esT=TAS.includes(indSup), vd=veredicto(kSup,indSup); $('#tabsSupVer').innerHTML=''; let est='', lee='', hizo='';
+  const pv2=(x,lim)=>x<=0.01&&lim?'≤ 0,01':x>=0.1&&lim?'≥ 0,10':pv(x), dec=caja('Decisión',`<b class="${vd[0]}">${vd[1]}</b>`), nMin=a=>{const m=Math.min(...a.filter(x=>x!=null))*0.9; return I.u===' s'?Math.floor(m/50)*50:Math.floor(m);};
   if(kSup==='norm'){ const p=pr('normalidad'), o=SUP.normalidad[indSup];
     $('#supPrueba').textContent='Kolmogorov-Smirnov con corrección de Lilliefors'; $('#supH0').textContent='H0: los residuos siguen una distribución normal.';
     est=caja('Estadístico D',fmt(p.ks_lilliefors,3))+caja('p',pv(p.p_ks))+caja('Decisión',decide(p.p_ks<0.05,'Se rechaza H0','No se rechaza'));
-    lee=`Con n = ${o.n} días la prueba es fiable. La curtosis es ${fmt(p.curtosis,1)} (la normal tiene 3): hay más días extremos de lo esperado, <b>${o.fuera2} fuera de ±2 desviaciones</b> cuando una normal daría ${fmt(o.fuera2_normal,0)}.`;
+    lee=p.p_ks<0.05?`Con n = ${o.n} días la prueba es fiable. La curtosis es ${fmt(p.curtosis,1)} (la normal tiene 3): la distribución es más apuntada y con colas más pesadas que la normal.`+(o.fuera2>o.fuera2_normal?` Hay <b>${o.fuera2} días fuera de ±2 desviaciones</b> cuando una normal daría ${fmt(o.fuera2_normal,0)}.`:'')
+      :`Con n = ${o.n} días, Lilliefors <b>no rechaza la normalidad</b> (p = ${fmt(p.p_ks,2)}). Aun así la curtosis es ${fmt(p.curtosis,1)} y hay ${o.fuera2} días fuera de ±2 desviaciones frente a ${fmt(o.fuera2_normal,0)} esperados, así que se mantienen los métodos que no la suponen.`;
     hizo='Bandas p10–p90 con el error real, no con la normal; comparaciones con Wilcoxon y bootstrap, que no suponen normalidad.';
     $('#supGTit').textContent=`Residuos de ${I.n} frente a la curva normal`; histNormal('#gSup',o);
     $('#supNota').innerHTML=`<span class="chip"><span class="sw" style="background:${css('--s1')}"></span>Días observados</span> <span class="chip"><span class="sw" style="background:${css('--s4')}"></span>Lo que daría una normal</span>`; }
-  if(kSup==='het'){ const p=PR.heterocedasticidad[indSup], o=SUP.heterocedasticidad[indSup];
+  if(kSup==='het'){ const p=pr('heterocedasticidad'), o=SUP.heterocedasticidad[indSup];
     $('#supPrueba').textContent=`Breusch-Pagan, por intervalo (${fmt(p.n)} intervalos)`; $('#supH0').textContent='H0: la varianza del error es la misma en todos los intervalos.';
     est=caja('Estadístico BP',fmt(p.breusch_pagan,1))+caja('p',pv(p.p_bp))+caja('Decisión',decide(p.p_bp<0.05,'Se rechaza H0','No se rechaza'));
     if(indSup==='Llamadas'){ const k=o.indice; lee=`Cada punto es un día de la semana con su intervalo de 15 minutos. Cuantas más llamadas tiene, más varía: la dispersión crece con el nivel, y la varianza es <b>${fmt(k,2)} veces la media</b> (en Poisson sería 1).`;
@@ -761,45 +775,51 @@ function dibSup(){ const I=IND[indSup], pr=k=>PR[k][indSup]; $('#tabsSupVer').in
       $('#supGTit').textContent='Desviación típica frente a la media, por intervalo';
       dispersion('#gSup',{x:o.x,y:o.y,xl:'Llamadas medias del intervalo',yl:'Desviación típica',curvas:[{f:Math.sqrt,c:'--s3',dash:'5 4'},{f:x=>Math.sqrt(k*x),c:'--s4'}],tt:i=>`Media ${fmt(o.x[i],1)} llamadas · desviación ${fmt(o.y[i],1)}`});
       $('#supNota').innerHTML=`<span class="chip"><span class="sw" style="background:${css('--s3')}"></span>Si la varianza fuera igual a la media (Poisson)</span> <span class="chip"><span class="sw" style="background:${css('--s4')}"></span>Varianza = ${fmt(k,2)} × media</span>`; }
-    else { lee='El AHT de un intervalo es el promedio de sus llamadas: <b>con pocas llamadas varía mucho más</b> que con muchas, así que su error no es constante.';
-      hizo='AHT y TMO ponderados por el número de llamadas: un intervalo con muchas llamadas pesa más.';
-      $('#supGTit').textContent='Desviación típica del AHT frente a las llamadas del intervalo';
-      dispersion('#gSup',{x:o.x,y:o.y,xl:'Llamadas medias del intervalo',yl:'Desviación típica del AHT (s)',tt:i=>`Media ${fmt(o.x[i],1)} llamadas · desviación del AHT ${fmt(o.y[i],0)} s`});
+    else { const base=esT?BASE[indSup]:'llamadas';
+      lee=esT?`La ${I.n.toLowerCase()} de un intervalo se calcula sobre pocas ${base}: <b>con poca base varía mucho más</b> que con mucha, así que su error no es constante.`
+        :`El ${I.n} de un intervalo es el promedio de sus llamadas: <b>con pocas llamadas varía mucho más</b> que con muchas, así que su error no es constante.`;
+      hizo=esT?`Regresión logística sobre la tasa de cada día, ponderada por sus ${base}: un día con más base pesa más. Por intervalo solo se reparte la tasa del día.`:'AHT y TMO ponderados por el número de llamadas: un intervalo con muchas llamadas pesa más.';
+      $('#supGTit').textContent=`Desviación típica ${esT?'de la tasa':'del '+I.n} frente a la base del intervalo`;
+      dispersion('#gSup',{x:o.x,y:o.y,xl:o.xl,yl:`Desviación típica (${I.u.trim()})`,tt:i=>`Media ${fmt(o.x[i],1)} ${base} · desviación ${fmt(o.y[i],I.d)}${I.u}`});
       $('#supNota').textContent='Cada punto es un día de la semana con su intervalo de 15 minutos, en las últimas 12 semanas.'; } }
-  if(kSup==='ind'){ const p=pr('independencia'), o=SUP.independencia[indSup];
+  if(kSup==='ind'){ const p=pr('independencia'), o=SUP.independencia[indSup], fuera=o.acf.slice(0,7).filter(x=>Math.abs(x)>o.limite).length;
     $('#supPrueba').textContent='Ljung-Box (7 retardos) y Durbin-Watson'; $('#supH0').textContent='H0: el residuo de un día no está correlacionado con el de los días anteriores.';
     est=caja('Ljung-Box Q',fmt(p.ljung_box_7,1))+caja('p',pv(p.p_lb_7))+caja('Durbin-Watson',`${fmt(p.durbin_watson,2)} <small class="muted">(2 = sin correlación)</small>`);
-    lee=`Un día parecido al anterior se repite: la correlación a 1 día es <b>${fmt(o.acf[0],2)}</b> y se mantiene fuera de la banda varios días. Se rechaza H0.`;
+    lee=`Un día parecido al anterior se repite: la correlación a 1 día es <b>${fmt(o.acf[0],2)}</b>${fuera>1?` y ${fuera} de los primeros 7 retardos salen de la banda`:''}. ${p.p_lb_7<0.05?'Se rechaza H0.':'No se rechaza H0.'}`;
     hizo='Validación siempre en orden temporal y bootstrap por bloques de semanas, no por filas sueltas.';
     $('#supGTit').textContent=`Autocorrelación de los residuos de ${I.n}`; barrasAcf('#gSup',{v:o.acf,lim:o.limite});
     $('#supNota').textContent=`Banda sombreada: ±${fmt(o.limite,2)}, lo que daría el azar. Las barras azules la superan.`; }
-  if(kSup==='est'){ const p=pr('estacionariedad'), o=SUP.estacionariedad, c=o.cambio, s=o[indSup], f=o.fechas, kpssTxt=p.p_kpss<=0.01?'≤ 0,01':p.p_kpss>=0.1?'≥ 0,10':fmt(p.p_kpss,3);
+  if(kSup==='est'){ const p=pr('estacionariedad'), o=SUP.estacionariedad, c=o.cambio, s=o[indSup], f=o.fechas;
+    const tt=s.t.filter(x=>x!=null), t0=tt[0], t1=tt[tt.length-1];
     $('#supPrueba').textContent='Dickey-Fuller aumentada (ADF) y KPSS'; $('#supH0').textContent='ADF, H0: hay raíz unitaria. KPSS, H0: la serie es estacionaria.';
-    est=caja('ADF',`${fmt(p.adf,2)} <small class="muted">p ${pv(p.p_adf)}</small>`)+caja('KPSS',`${fmt(p.kpss,3)} <small class="muted">p ${kpssTxt}</small>`)+caja('Decisión',indSup==='Llamadas'?'<b class="med">Parcial</b>':'<b class="ok">Estacionario</b>');
-    lee=indSup==='Llamadas'?`ADF descarta la raíz unitaria, pero KPSS rechaza la estacionariedad: el nivel cambia. El <b>${fecha(c.fecha).toLocaleDateString('es-ES')}</b> bajó un <b>${fmt(c.pct,1)} %</b>, de ${fmt(c.antes)} a ${fmt(c.despues)} llamadas al día.`
-      :'Las dos pruebas coinciden: el AHT oscila alrededor de un nivel estable.';
-    hizo='Término de tendencia y pesos por recencia: un dato de hace 56 días pesa la mitad.';
+    est=caja('ADF',`${fmt(p.adf,2)} <small class="muted">p ${pv(p.p_adf)}</small>`)+caja('KPSS',`${fmt(p.kpss,3)} <small class="muted">p ${pv2(p.p_kpss,true)}</small>`)+dec;
+    lee=indSup==='Llamadas'?`ADF descarta la raíz unitaria, pero KPSS rechaza la estacionariedad: el nivel cambia. El <b>${fecha(c.fecha).toLocaleDateString('es-ES')}</b> bajó un <b>${fmt(Math.abs(c.pct),1)} %</b>, de ${fmt(c.antes)} a ${fmt(c.despues)} llamadas al día.`
+      :vd[1]==='Estacionario'?`Las dos pruebas coinciden: el ${I.n} oscila alrededor de un nivel estable.`
+      :vd[1]==='No estacionario'?`ADF no descarta la raíz unitaria (p = ${fmt(p.p_adf,2)}) y KPSS rechaza la estacionariedad: la tasa tiene tendencia. Pasó de <b>${fmt(t0,1)} %</b> a principios de año a <b>${fmt(t1,1)} %</b> en noviembre.`
+      :`ADF descarta la raíz unitaria, pero KPSS rechaza la estacionariedad (p = ${pv2(p.p_kpss,true)}): el nivel se mueve, de ${fmt(t0,1)}${I.u} a principios de año a ${fmt(t1,1)}${I.u} en noviembre.`;
+    hizo=esT?'Término de tendencia y pesos por recencia en la regresión logística: un día de hace 56 días pesa la mitad.':'Término de tendencia y pesos por recencia: un dato de hace 56 días pesa la mitad.';
     $('#supGTit').textContent=`${I.n} por día sin efecto semanal`; const ic=f.indexOf(c.fecha);
     lineas('#gSup',{x:f,series:[{n:I.n,c:'--s3',v:s.v,w:1.4},{n:'Tendencia',c:'--s1',v:s.t,w:2.8}],d:I.d,u:I.u,alto:290,etiqX:x=>fecha(x).toLocaleDateString('es-ES',{month:'short'}),idxX:f.map((x,i)=>x.endsWith('-01')?i:-1).filter(i=>i>=0),
       corte:indSup==='Llamadas'&&ic>=0?ic:null,corteTxt:'cambio de nivel',titTip:x=>fecha(x).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})});
     $('#supNota').innerHTML=`<span class="chip"><span class="sw" style="background:${css('--s3')}"></span>${I.n} del día</span> <span class="chip"><span class="sw" style="background:${css('--s1')}"></span>Tendencia STL</span>`; }
-  if(kSup==='sea'){ const p=pr('estacionalidad'), o=SUP.estacionalidad, s=o[indSup], hora=verSup==='hora';
+  if(kSup==='sea'){ const p=pr('estacionalidad'), o=SUP.estacionalidad, s=o[indSup], hora=verSup==='hora', conHora=hora&&p.kruskal_hora!=null;
     tabs('#tabsSupVer',[['dia','Día'],['hora','Hora']],verSup,k=>{verSup=k; dibSup();});
-    $('#supPrueba').textContent='Kruskal-Wallis'; $('#supH0').textContent=hora?'H0: todas las horas tienen la misma distribución.':'H0: todos los días de la semana tienen la misma distribución.';
-    const conH=hora&&indSup==='Llamadas'?['kruskal_hora','p_hora']:['kruskal_dia','p_dia'];
-    est=caja(`H${hora&&indSup!=='Llamadas'?' (por día)':''}`,fmt(p[conH[0]],1))+caja('p',pv(p[conH[1]]))+caja('Decisión',decide(p[conH[1]]<0.05,'Se rechaza H0','No se rechaza'));
+    $('#supPrueba').textContent='Kruskal-Wallis'; $('#supH0').textContent=conHora?'H0: todas las horas tienen la misma distribución.':'H0: todos los días de la semana tienen la misma distribución.';
+    const conH=conHora?['kruskal_hora','p_hora']:['kruskal_dia','p_dia'];
+    est=caja(`H${hora&&!conHora?' (por día)':''}`,fmt(p[conH[0]],1))+caja('p',pv(p[conH[1]]))+caja('Decisión',decide(p[conH[1]]<0.05,'Se rechaza H0','No se rechaza'));
     const dmx=s.dia.indexOf(Math.max(...s.dia)), dmn=s.dia.indexOf(Math.min(...s.dia));
     lee=indSup==='Llamadas'?`El lunes entra una media de <b>${fmt(s.dia[0])} llamadas</b> y el domingo ${fmt(s.dia[6])}; a lo largo del día la curva sube por la mañana y baja por la noche.`
-      :`El AHT también cambia con el día: de <b>${fmt(s.dia[dmx],0)} s</b> el ${['lunes','martes','miércoles','jueves','viernes','sábado','domingo'][dmx]} a ${fmt(s.dia[dmn],0)} s el ${['lunes','martes','miércoles','jueves','viernes','sábado','domingo'][dmn]}.`;
-    hizo='Variables día de la semana, intervalo y día × hora; festivo tratado como domingo.';
-    if(!hora){ $('#supGTit').textContent=`${I.n} medio por día de la semana`; barras('#gSup',{x:o.dias,v:s.dia,d:I.d,u:I.u,etq:true,alto:280,min:indSup==='AHT'?Math.floor(Math.min(...s.dia)*0.9/50)*50:0}); }
+      :`${esT?'La '+I.n.toLowerCase():'El '+I.n} cambia con el día: de <b>${fmt(s.dia[dmx],I.d)}${I.u}</b> el ${DIAS[dmx]} a ${fmt(s.dia[dmn],I.d)}${I.u} el ${DIAS[dmn]}.`;
+    hizo=esT?'Día de la semana y festivo en la tasa diaria; un índice horario por tipo de día reparte la tasa entre los intervalos.':'Variables día de la semana, intervalo y día × hora; festivo tratado como domingo.';
+    if(!hora){ $('#supGTit').textContent=`${I.n} medio por día de la semana`; barras('#gSup',{x:o.dias,v:s.dia,d:I.d,u:I.u,etq:true,alto:280,min:indSup==='Llamadas'?0:nMin(s.dia)}); }
     else { const idx=o.horas.map((x,i)=>i).filter(i=>o.Llamadas.hora[i]>=Math.max(...o.Llamadas.hora)*0.02);
-      $('#supGTit').textContent=`${I.n} medio por hora`; barras('#gSup',{x:idx.map(i=>o.horas[i]+' h'),v:idx.map(i=>s.hora[i]),d:indSup==='AHT'?0:0,u:I.u,alto:280,min:indSup==='AHT'?Math.floor(Math.min(...idx.map(i=>s.hora[i]))*0.9/50)*50:0}); }
-    $('#supNota').textContent=hora?'Horas de España; se muestran las horas con actividad.':'Media de los 327 días válidos.'; }
+      $('#supGTit').textContent=`${I.n} medio por hora`; barras('#gSup',{x:idx.map(i=>o.horas[i]+' h'),v:idx.map(i=>s.hora[i]),d:indSup==='Llamadas'?0:I.d,u:I.u,alto:280,min:indSup==='Llamadas'?0:nMin(idx.map(i=>s.hora[i]))}); }
+    $('#supNota').textContent=hora?'Horas de España; se muestran las horas con actividad.':`Media de los ${SUP.normalidad[indSup].n} días válidos.`; }
   $('#supEst').innerHTML=est; $('#supLee').innerHTML=lee; $('#supHizo').textContent=hizo; }
-tabs('#tabsSup',SUPS.map(([k,n])=>[k,`${n}<span class="res ${VERED[k][0]}">${VERED[k][1]}</span>`]),'norm',k=>{kSup=k; dibSup();});
-tabs('#tabsSupInd',[['Llamadas','Llamadas'],['AHT','AHT']],'Llamadas',k=>{indSup=k; dibSup();});
+pintarTabsSup();
+tabs('#tabsSupInd',KPI6,'Llamadas',k=>{indSup=k; pintarTabsSup(); dibSup();});
 dibujos[S('Supuestos probados')]=dibSup;
+$('#supMatriz').innerHTML='<table class="sup-m"><thead><tr><th>Supuesto</th><th>Prueba</th>'+Object.keys(IND).map(k=>`<th>${k}</th>`).join('')+'</tr></thead><tbody>'+[['norm','Normalidad','KS-Lilliefors','normalidad','p_ks'],['het','Homocedasticidad','Breusch-Pagan','heterocedasticidad','p_bp'],['ind','Independencia','Ljung-Box (7)','independencia','p_lb_7'],['est','Estacionariedad','ADF y KPSS','estacionariedad','p_adf'],['sea','Estacionalidad','Kruskal-Wallis (día)','estacionalidad','p_dia']].map(([k,n,t,c,pk])=>`<tr><td><b>${n}</b></td><td>${t}</td>`+Object.keys(IND).map(i=>{const v=veredicto(k,i), x=PR[c][i]; return `<td><span class="${v[0]}">${v[1]}</span><br><small>${k==='est'?'ADF p '+pv(x.p_adf)+' · KPSS p '+(x.p_kpss<=0.01?'≤ 0,01':x.p_kpss>=0.1?'≥ 0,10':fmt(x.p_kpss,3)):'p '+pv(x[pk])}</small></td>`;}).join('')+'</tr>').join('')+'</tbody></table>';
 
 /* ---------------- noviembre ---------------- */
 const pct=(p,r)=>r?100*(p-r)/r:null;
@@ -808,16 +828,16 @@ $('#leadNov').textContent=`Modelos entrenados solo con datos hasta el ${fecha(NO
   $('#kpiNov').innerHTML=[[fmt(rT),'llamadas reales en noviembre',''],[fmt(pT),'proyectadas (regresión)',`${pct(pT,rT)>0?'+':''}${fmt(pct(pT,rT),1)} % sobre lo real`],[fmt(ahtR,1)+' s','AHT real del mes',`proyectado ${fmt(ahtP,1)} s (${pct(ahtP,ahtR)>0?'+':''}${fmt(pct(ahtP,ahtR),1)} %)`],[fmt(met('Llamadas','ri').ei,1)+' %','error por intervalo en llamadas',`AHT ${fmt(met('AHT','ri').ei,1)} %, TMO ${fmt(met('TMO','ri').ei,1)} %`]]
    .map(([v,l,n])=>`<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="n">${n}</div></div>`).join(''); })();
 let indNov='Llamadas', diaNov=null; const visNov={ri:true,gb:false,me:true,xg:false,ml:false};
-function chips(sel, vis, cb){ $(sel).innerHTML=`<span class="chip" style="cursor:default"><span class="sw" style="background:${css('--real')};height:3px"></span>Real</span>`+Object.keys(MOD).map(k=>`<span class="chip ${vis[k]?'':'off'}" data-k="${k}"><span class="sw" style="background:${css(MOD[k].c)}"></span>${MOD[k].n}</span>`).join('');
+function chips(sel, vis, cb, ind){ $(sel).innerHTML=`<span class="chip" style="cursor:default"><span class="sw" style="background:${css('--real')};height:3px"></span>Real</span>`+Object.keys(MOD).map(k=>`<span class="chip ${vis[k]?'':'off'}" data-k="${k}"><span class="sw" style="background:${css(MOD[k].c)}"></span>${nomM(k,ind)}</span>`).join('');
   $(sel).onclick=e=>{const c=e.target.closest('.chip[data-k]'); if(!c) return; vis[c.dataset.k]=!vis[c.dataset.k]; cb();}; }
-function dibNov(){ chips('#chipsNov',visNov,dibNov); const x=NOV.dias.map(d=>d.f); const I=IND[indNov];
-  const series=[{n:'Real',c:'--real',v:NOV.dias.map(d=>d.real[indNov]),w:2.5,dot:true}]; Object.keys(MOD).forEach(k=>{ if(visNov[k]) series.push({n:MOD[k].n,c:MOD[k].c,v:NOV.dias.map(d=>d.pred[k][indNov]),w:2,dash:k==='ri'?null:'5 4'}); });
+function dibNov(){ chips('#chipsNov',visNov,dibNov,indNov); const x=NOV.dias.map(d=>d.f); const I=IND[indNov];
+  const series=[{n:'Real',c:'--real',v:NOV.dias.map(d=>d.real[indNov]),w:2.5,dot:true}]; Object.keys(MOD).forEach(k=>{ if(visNov[k]) series.push({n:nomM(k,indNov),c:MOD[k].c,v:NOV.dias.map(d=>d.pred[k][indNov]),w:2,dash:k==='ri'?null:'5 4'}); });
   const sel=diaNov==null?null:x.indexOf(diaNov);
   lineas('#gNov',{x,series,banda:visNov.ri?{lo:NOV.dias.map(d=>d.lo[indNov]),hi:NOV.dias.map(d=>d.hi[indNov])}:null,d:I.d,u:I.u,alto:300,etiqX:fc,pasoX:4,titTip:s=>`${DIAS[dow(s)]} ${fecha(s).toLocaleDateString('es-ES')}${NOV.dias.find(d=>d.f===s).fest?', festivo':''}`,
     extraTip:i=>{const d=NOV.dias[i]; const e=pct(d.pred.ri[indNov],d.real[indNov]); return `<div class="fila peq"><span>Error regresión</span><span>${e>0?'+':''}${fmt(e,1)} %</span></div><div class="peq">Clic: abrir en la tabla</div>`;}, clic:i=>{diaNov=x[i]; dibNov(); abrirNov(x[i]);}, sel});
-  const rows=Object.keys(MOD).map(k=>({k,m:met(indNov,k)})); const best=Math.min(...rows.map(r=>r.m.ei));
+  const rows=Object.keys(MOD).map(k=>({k,m:met(indNov,k)})); const eM=m=>m.ei??m.ed, best=Math.min(...rows.map(r=>eM(r.m)));
   $('#titTablaNov').textContent=`Error del mes por modelo: ${I.n}`;
-  $('#tablaNov').innerHTML='<table><thead><tr><th>Modelo</th><th class="n">Intervalo</th><th class="n">Diario</th><th class="n">Sesgo</th></tr></thead><tbody>'+rows.map(r=>`<tr class="${r.m.ei===best?'mejor':''}"><td><span class="sw" style="display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle;background:${css(MOD[r.k].c)}"></span>${MOD[r.k].n}</td><td class="n">${fmt(r.m.ei,1)} %</td><td class="n">${fmt(r.m.ed,1)} %</td><td class="n">${r.m.sesgo>0?'+':''}${fmt(r.m.sesgo,1)} %</td></tr>`).join('')+'</tbody></table><p class="peq">Resaltado: el menor error por intervalo. Sesgo positivo: se proyectó de más. Cómo se mide en «Validación y significancia».</p>'; }
+  $('#tablaNov').innerHTML='<table><thead><tr><th>Modelo</th><th class="n">Intervalo</th><th class="n">Diario</th><th class="n">Sesgo</th></tr></thead><tbody>'+rows.map(r=>`<tr class="${eM(r.m)===best?'mejor':''}"><td><span class="sw" style="display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle;background:${css(MOD[r.k].c)}"></span>${nomM(r.k,indNov)}</td><td class="n">${r.m.ei==null?'—':fmt(r.m.ei,1)+' %'}</td><td class="n">${fmt(r.m.ed,1)} %</td><td class="n">${r.m.sesgo>0?'+':''}${fmt(r.m.sesgo,1)} %</td></tr>`).join('')+'</tbody></table><p class="peq">Resaltado: el menor error por intervalo (en rellamada y no solución, que se proyectan por día, el diario). Sesgo positivo: se proyectó de más. Cómo se mide en «Validación y significancia».</p>'; }
 /* tabla desplegable de noviembre: mes → día → intervalo */
 const pctS=(p,r)=>p==null||r==null||!r?null:100*(p-r)/r;
 const fErr=e=>e==null?'—':(e>0?'+':'')+fmt(e,1)+' %';
@@ -839,7 +859,7 @@ $('#tablaNovDia').onclick=e=>{ const r=e.target.closest('tr[data-k]'); if(!r) re
 function abrirNov(f){ abNov=true; diasNov.add(f); nuevoNov='d:'+f; tablaNovDia(); const r=$(`#tablaNovDia tr[data-k="d:${f}"]`); if(r){ r.classList.add('flash'); r.scrollIntoView({behavior:'smooth',block:'start'}); } }
 tabs('#tabsNovMod',Object.keys(MOD).map(k=>[k,MOD[k].n]),'ri',k=>{modNov=k; tablaNovDia();});
 tablaNovDia();
-tabs('#tabsNov',[['Llamadas','Llamadas'],['AHT','AHT'],['TMO','TMO']],'Llamadas',k=>{indNov=k;dibNov();});
+tabs('#tabsNov',KPI6,'Llamadas',k=>{indNov=k;dibNov();});
 dibujos[S('Noviembre: real frente a proyectado')]=dibNov;
 /* ---------------- diciembre ---------------- */
 const eventos=DIC.dias.filter(d=>d.evento).length;
@@ -848,16 +868,16 @@ $('#leadDic').textContent=`Modelos reentrenados con todos los datos hasta el ${f
   $('#kpiDic').innerHTML=[[fmt(t),'llamadas previstas',`${pct(t,nr)>0?'+':''}${fmt(pct(t,nr),1)} % frente a noviembre real`],[fmt(ah,1)+' s','AHT previsto',''],[fmt(tm,1)+' s','TMO previsto',''],[fmt(max.pred.ri.Llamadas),'día de más llamadas',`${DIAS[dow(max.f)]} ${fecha(max.f).toLocaleDateString('es-ES')}${max.evento?' ('+max.evento+')':''}`]]
    .map(([v,l,n])=>`<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="n">${n}</div></div>`).join(''); })();
 let indDic='Llamadas', diaDic=null; const visDic={ri:true,gb:false,me:false,xg:false,ml:false};
-function dibDic(){ chips('#chipsDic',visDic,dibDic); const I=IND[indDic]; const hist=NOV.dias.slice(-28); const x=[...hist.map(d=>d.f),...DIC.dias.map(d=>d.f)]; const nh=hist.length;
+function dibDic(){ chips('#chipsDic',visDic,dibDic,indDic); const I=IND[indDic]; const hist=NOV.dias.slice(-28); const x=[...hist.map(d=>d.f),...DIC.dias.map(d=>d.f)]; const nh=hist.length;
   const series=[{n:'Real',c:'--real',v:[...hist.map(d=>d.real[indDic]),...DIC.dias.map(()=>null)],w:2.5,dot:true}];
-  Object.keys(MOD).forEach(k=>{ if(visDic[k]) series.push({n:MOD[k].n+' (predicción)',c:MOD[k].c,v:[...hist.map(()=>null),...DIC.dias.map(d=>d.pred[k][indDic])],w:2,dash:k==='ri'?null:'5 4',dot:k==='ri'}); });
+  Object.keys(MOD).forEach(k=>{ if(visDic[k]) series.push({n:nomM(k,indDic)+' (predicción)',c:MOD[k].c,v:[...hist.map(()=>null),...DIC.dias.map(d=>d.pred[k][indDic])],w:2,dash:k==='ri'?null:'5 4',dot:k==='ri'}); });
   const bd=DIC.banda_dia[indDic]; const banda=visDic.ri?{lo:[...hist.map(()=>null),...DIC.dias.map(d=>d.pred.ri[indDic]*bd[0])],hi:[...hist.map(()=>null),...DIC.dias.map(d=>d.pred.ri[indDic]*bd[1])]}:null;
   lineas('#gDic',{x,series,banda,d:I.d,u:I.u,alto:300,etiqX:fc,pasoX:5,corte:nh,marcas:[],titTip:s=>{const d=DIC.dias.find(z=>z.f===s); return `${DIAS[dow(s)]} ${fecha(s).toLocaleDateString('es-ES')}${d&&d.evento?' ('+d.evento+')':''}`;},
     clic:i=>{ if(i>=nh){diaDic=x[i]; dibDic(); abrirDic(x[i]);} }, sel:diaDic?x.indexOf(diaDic):null});
   const ev=DIC.dias.filter(d=>d.evento); const esp=D.especiales||{};
   $('#tablaEsp').innerHTML='<table><thead><tr><th>Día</th><th>Evento</th><th class="n">Efecto</th><th>Confianza</th></tr></thead><tbody>'+ev.map(d=>`<tr style="cursor:pointer" data-f="${d.f}" class="${d.f===diaDic?'mejor':''}"><td style="white-space:nowrap">${fc(d.f)}</td><td>${d.evento}</td><td class="n">${esp[d.f]!=null?(esp[d.f]>1?'+':'')+fmt(100*(esp[d.f]-1),0)+' %':'—'}</td><td><span class="pill">${d.conf}</span></td></tr>`).join('')+'</tbody></table>';
   $('#tablaEsp').onclick=e=>{const r=e.target.closest('tr[data-f]'); if(r){diaDic=r.dataset.f; dibDic(); abrirDic(r.dataset.f);}}; }
-tabs('#tabsDic',[['Llamadas','Llamadas'],['AHT','AHT'],['TMO','TMO']],'Llamadas',k=>{indDic=k;dibDic();});
+tabs('#tabsDic',KPI6,'Llamadas',k=>{indDic=k;dibDic();});
 dibujos[S('Diciembre: predicción')]=dibDic;
 /* tabla desplegable de diciembre: mes → día → intervalo */
 let abDic=false, nuevoDic=null; const diasDic=new Set();

@@ -83,7 +83,9 @@ Si vas justo de tiempo, en la diapositiva 9 enseña solo tres pasos (backtest, b
 - [Estacionariedad, serie diaria:] *«Dickey-Fuller no encuentra raíz unitaria, pero KPSS detecta el cambio de nivel del 12 de marzo, la línea vertical. Por eso hay tendencia y pesa más lo reciente.»*
 - [Estacionalidad, barras por día y por hora:] *«Kruskal-Wallis la confirma por día de la semana y por hora, con p menor que 0,001. El lunes entra cuatro veces lo del domingo.»*
 
-[Si hay tiempo, cambia a AHT para enseñar que el AHT sí es estacionario.]
+[Abajo del todo se elige el indicador: los seis KPIs probados tienen sus pruebas y gráficas. Si hay tiempo, cambia a AHT o TMO para enseñar que son estacionarios, y a rellamada 72 h, que es la única normal.]
+
+*«Lo mismo vale para los seis indicadores: en todos hay heterocedasticidad, autocorrelación y estacionalidad. Las diferencias: la rellamada a 72 horas sí es normal, y las dos rellamadas no son estacionarias porque bajan en el año, de un 14 a un 11 % la de 24 horas.»*
 
 ### 8. Modelos y variables (2:00)
 
@@ -115,6 +117,8 @@ Si vas justo de tiempo, en la diapositiva 9 enseña solo tres pasos (backtest, b
 
 [Señala el recuadro de abajo:] *«Conclusión: la regresión lineal es el modelo elegido, con el menor error en los tres indicadores, 15,1 % en llamadas y 9,4 % en AHT y TMO. Y la regla es esta: solo decimos que un modelo es mejor si el intervalo no contiene el cero y el p de Holm es menor que 0,05.»*
 
+[Cambia el indicador a Rellamada 24 h en el paso 5:] *«En rellamada y no solución, que son tasas diarias, la logística empata con la media y con los árboles; solo XGBoost es peor con significancia. Ahí la información limita aún más.»*
+
 **Transición:** *«Ahora, la prueba de fuego: ¿cómo le fue al modelo en noviembre?»*
 
 ## Bloque 3. Resultados (14:00 a 20:00)
@@ -129,6 +133,8 @@ Si vas justo de tiempo, en la diapositiva 9 enseña solo tres pasos (backtest, b
 
 [Despliega un intervalo y vuelve arriba; no te quedes más de 20 segundos en la tabla.]
 
+[Cambia arriba a Rellamada 24 h:] *«Y las tasas también: la rellamada a 24 horas fue un 10,8 % y se proyectó un 10,6 %; la de 72 horas, 21,8 % frente a 21,8 %; y la no solución, 16,9 % frente a 17,0 %.»*
+
 ### 11. Diciembre: predicción (2:00)
 
 *«Para diciembre reentrenamos con todo hasta el 30 de noviembre. Se esperan 109.462 llamadas, un 4,4 % menos que en noviembre, con un AHT de 690 segundos.»*
@@ -136,6 +142,8 @@ Si vas justo de tiempo, en la diapositiva 9 enseña solo tres pasos (backtest, b
 [Señala la tabla de días especiales:] *«Navidad es lo difícil. Los 16 días especiales se corrigen con lo que pasó en las temporadas de 2021 a 2025. El día más cargado será el lunes 7, víspera del puente de la Inmaculada, con 5.626 llamadas. Las caídas fuertes: Inmaculada, Nochebuena con 1.923 y Navidad con 981.»*
 
 [Pulsa Nochebuena en la tabla de días especiales para mostrar su detalle por intervalo.]
+
+*«Para las tasas se espera una rellamada a 24 horas en torno al 10,7 %, a 72 horas en torno al 22,3 % y una no solución en torno al 16,5 %.»* [Cambia el indicador arriba si lo preguntan.]
 
 ### 12. Conclusiones (1:30)
 

@@ -166,6 +166,8 @@ Versión completa para preparar la exposición, con todo lo que se dice, lo que 
 
 **(opcional)** [Pulsa AHT en Estacionariedad:] *«En AHT las dos pruebas coinciden: es estacionario.»*
 
+[Cambia el indicador en la fila de abajo: Llamadas, AHT, TMO, Rellamada 24 h, Rellamada 72 h y No solución. Los veredictos de los botones cambian con cada indicador.] *«Y esto se probó en los seis KPIs, no solo en llamadas. El TMO se comporta igual que el AHT. En las tasas de calidad hay tres matices: la rellamada a 72 horas es la única que pasa la prueba de normalidad, con p de 0,19; las dos rellamadas no son estacionarias, porque bajan a lo largo del año, de un 14,2 a un 10,9 % la de 24 horas y de un 27,7 a un 22,6 % la de 72; y en la no solución el efecto del día de la semana es más débil, con p de 0,011. Para las tasas, la heterocedasticidad viene de la base: un intervalo con pocas respuestas a la encuesta da una tasa muy variable, y por eso la logística pondera cada día por su base.»*
+
 **Cifras que debes saber:**
 
 | Supuesto | Prueba | Llamadas | AHT | Qué se hizo |
@@ -176,12 +178,24 @@ Versión completa para preparar la exposición, con todo lo que se dice, lo que 
 | Estacionariedad | ADF y KPSS | ADF p < 0,001; KPSS p ≤ 0,01 | ADF p < 0,001; KPSS p ≥ 0,10 | Tendencia y pesos por recencia |
 | Estacionalidad | Kruskal-Wallis | H día = 219,6; H hora = 11.107 | H día = 84,1 | Día, intervalo y día × hora |
 
+Los otros cuatro KPIs (residuos STL de la serie diaria; heterocedasticidad por intervalo frente a la base):
+
+| Supuesto | TMO | Rellamada 24 h | Rellamada 72 h | No solución |
+| --- | --- | --- | --- | --- |
+| Normalidad (KS-Lilliefors) | No normal, p = 0,014 | No normal, p = 0,026 | **Normal, p = 0,190** | No normal, p = 0,001 |
+| Homocedasticidad (Breusch-Pagan) | Rechazada, p < 0,001 | Rechazada, p < 0,001 | Rechazada, p < 0,001 | Rechazada, p < 0,001 |
+| Independencia (Ljung-Box 7; DW) | Q = 271,4; DW = 0,83 | Q = 65,9; DW = 1,38 | Q = 76,4; DW = 1,33 | Q = 101,6; DW = 1,24 |
+| Estacionariedad (ADF; KPSS) | Estacionario (ADF p < 0,001; KPSS p ≥ 0,10) | **No estacionario** (ADF p = 0,106; KPSS p ≤ 0,01) | **No estacionario** (ADF p = 0,080; KPSS p ≤ 0,01) | Parcial (ADF p < 0,001; KPSS p = 0,011) |
+| Estacionalidad (Kruskal-Wallis, día) | H = 84,1; p < 0,001 | H = 86,8; p < 0,001 | H = 190,4; p < 0,001 | H = 16,5; p = 0,011 |
+
 **Si te preguntan aquí:**
 - *¿Por qué Kolmogorov-Smirnov y no Shapiro-Wilk?* Con 327 datos y parámetros estimados, Lilliefors es la versión correcta de KS. Shapiro también rechaza (p < 0,001), así que la conclusión no cambia.
 - *¿Por qué Lilliefors y no KS a secas?* KS clásico supone que conoces la media y la varianza de antemano; si las estimas de la muestra, el p sale demasiado alto. Lilliefors corrige eso.
 - *¿Por qué sobre los residuos y no sobre las llamadas?* Porque las llamadas tienen un patrón semanal obvio; probar normalidad o independencia sin quitarlo sería probar el patrón, no el error.
 - *¿Qué es STL?* Seasonal-Trend decomposition using Loess: separa la serie en tendencia, efecto semanal y resto, de forma robusta a días raros.
 - *¿Si ADF y KPSS se contradicen, cuál vale?* No se contradicen: juntas dicen «sin raíz unitaria, pero con un cambio de nivel». Es el caso típico de una serie estacionaria alrededor de una tendencia o con un quiebre.
+- *Si la rellamada no es estacionaria, ¿la proyección vale?* Sí: la logística lleva un término de tendencia y pesos por recencia, así que sigue la bajada. Lo que no se hace es suponer un nivel fijo.
+- *¿Por qué la rellamada a 72 h sí es normal y la de 24 h no?* La de 72 h acumula tres días de eventos sobre una base grande (las evaluadas), y eso suaviza los picos; aun así su curtosis es 5,6, por eso se mantienen los métodos que no suponen normalidad.
 - *¿Por qué no diferenciaron la serie como en ARIMA?* Porque ADF descarta la raíz unitaria; diferenciar quitaría información. El cambio de nivel se recoge con la tendencia y los pesos.
 - *Si no hay normalidad, ¿es válida la regresión?* La normalidad solo hace falta para los intervalos clásicos de los coeficientes; no la usamos. Las bandas y las comparaciones salen de errores reales y de pruebas no paramétricas.
 
@@ -248,8 +262,19 @@ Versión completa para preparar la exposición, con todo lo que se dice, lo que 
 
 TMO: regresión 9,45 %. p de Holm: todos < 0,001.
 
+**Rellamada y no solución (tasa diaria, regresión logística):**
+
+| Indicador | Logística | Media 4 semanas | Gradient boosting | XGBoost | Red | Qué dicen las pruebas |
+| --- | --- | --- | --- | --- | --- | --- |
+| Rellamada 24 h | 7,15 % | 7,26 % | 7,58 % | 11,60 % | 8,18 % | Solo XGBoost es peor (p de Holm < 0,001); empata con el resto (la red tiene un IC sin el 0, pero p de Holm = 0,07) |
+| Rellamada 72 h | 5,91 % | 5,59 % | 5,94 % | 14,38 % | 5,68 % | Solo XGBoost es peor (p de Holm < 0,001); la media tiene menos error pero su IC [−0,85; 0,27] contiene el 0 |
+| No solución | 9,85 % | 9,16 % | 9,43 % | 13,59 % | 10,35 % | Solo XGBoost es peor (p de Holm = 0,014); la media tiene menos error pero su IC [−1,67; 0,22] contiene el 0 |
+
+[Cambia el indicador a Rellamada 24 h y pasa por los pasos 1, 3 y 5:] *«En las tasas de calidad la historia es distinta. Se proyecta la tasa de cada día y el error se mide en eventos: la tasa proyectada por la base del día frente a los eventos reales. Aquí la logística empata con la media de 4 semanas y con los árboles: los intervalos de confianza contienen el cero. Solo XGBoost es peor con significancia. Es coherente con la lección final: estas tasas tienen poca señal y mucho ruido.»*
+
 **Si te preguntan aquí:**
 - *¿Por qué el error está en % y no en RMSE?* Es un WAPE (error absoluto ponderado): se lee directo como «me equivoco un X % del volumen», no explota con intervalos de pocas llamadas como el MAPE y se puede comparar entre indicadores.
+- *Si en rellamada y no solución la logística empata con la media, ¿por qué usar la logística?* Porque empatar con significancia no es perder: tiene el menor o casi el menor error, lleva la tendencia (la rellamada baja a lo largo del año) y usa el mismo marco que los volúmenes. Si se quiere lo más simple, la media de 4 semanas es una alternativa igual de buena con estos datos.
 - *¿Por qué 28 semanas?* Es el máximo que permite la historia: hacen falta unos 3 meses de entrenamiento mínimo antes del primer origen.
 - *¿Por qué no validación cruzada normal (k-fold)?* Porque mezcla fechas: entrenaría con el futuro para predecir el pasado, y con autocorrelación el error saldría optimista.
 - *La diferencia es de 1,2 puntos: ¿importa en la práctica?* Es un 8 % menos de error relativo, sostenido semana tras semana, con un modelo más simple. Y la pregunta era si los complejos eran mejores: no lo son.
@@ -275,6 +300,8 @@ TMO: regresión 9,45 %. p de Holm: todos < 0,001.
 
 [Despliega un intervalo y vuelve arriba; no más de 20 segundos en la tabla.]
 
+[Cambia arriba a Rellamada 24 h, luego a 72 h y a No solución:] *«Y las tasas de calidad, también por día. La rellamada a 24 horas fue un 10,8 % y se proyectó un 10,6 %; la de 72 horas, 21,8 % frente a 21,8 %; y la no solución, 16,9 % frente a 17,0 %. El nivel del mes se acierta; el día a día se mueve más, por eso las bandas son más anchas que en llamadas.»*
+
 **Cifras que debes saber:**
 
 | Noviembre (regresión) | Valor |
@@ -285,6 +312,9 @@ TMO: regresión 9,45 %. p de Holm: todos < 0,001.
 | Error diario / por intervalo (AHT) | 7,47 % / 10,83 % |
 | Días dentro de la banda p10–p90 | 29 de 30 en llamadas; 30 de 30 en AHT |
 | Peor día | miércoles 11/11: 3.781 reales frente a 4.754 |
+| Rellamada 24 h: real / proyectada (logística) | 10,82 % / 10,62 %; error diario 6,2 %; 23 de 30 días en la banda |
+| Rellamada 72 h: real / proyectada | 21,83 % / 21,77 %; error diario 4,2 %; 25 de 29 días maduros en la banda |
+| No solución: real / proyectada | 16,89 % / 16,99 %; error diario 6,3 %; 23 de 30 días en la banda |
 
 **Si te preguntan aquí:**
 - *¿Qué pasó el 11 de noviembre?* El modelo no tiene información de eventos puntuales (incidencias, campañas, caídas de sistema). Es justo uno de los próximos pasos: incorporar incidencias.
@@ -303,7 +333,9 @@ TMO: regresión 9,45 %. p de Holm: todos < 0,001.
 
 [Pulsa Nochebuena en la tabla para mostrar su detalle por intervalo.] *«Y cada día tiene su curva de 15 minutos: Nochebuena tiene el pico a media mañana, se mantiene baja por la tarde y cae a partir de las 20 h.»*
 
-**Cifras que debes saber:** total 109.462 (−4,4 % frente a noviembre). Días más altos: lunes 7 (5.626), miércoles 9 (5.522), lunes 14 (5.002). Más bajos: Navidad 25 (981), domingo 20 (1.143). Nochebuena: 1.923. Multiplicadores históricos: víspera de la Inmaculada × 1,12; Inmaculada × 0,46; día después × 1,18; Lotería del 22 × 0,88; Nochebuena × 0,42. Banda diaria de llamadas: −4,0 % a +9,7 %.
+*«Y para las tasas de calidad se espera una rellamada a 24 horas en torno al 10,7 %, a 72 horas en torno al 22,3 % y una no solución en torno al 16,5 %.»* [Cambia el indicador arriba si lo preguntan.]
+
+**Cifras que debes saber:** tasas medias previstas: rellamada 24 h ≈ 10,7 %, rellamada 72 h ≈ 22,3 %, no solución ≈ 16,5 %; bandas diarias: −9 % a +13 %, −5 % a +13 % y −17 % a +9 %. Total 109.462 (−4,4 % frente a noviembre). Días más altos: lunes 7 (5.626), miércoles 9 (5.522), lunes 14 (5.002). Más bajos: Navidad 25 (981), domingo 20 (1.143). Nochebuena: 1.923. Multiplicadores históricos: víspera de la Inmaculada × 1,12; Inmaculada × 0,46; día después × 1,18; Lotería del 22 × 0,88; Nochebuena × 0,42. Banda diaria de llamadas: −4,0 % a +9,7 %.
 
 **Si te preguntan aquí:**
 - *¿Cómo se calcula el efecto de un día especial?* Se divide lo que pasó ese día en años anteriores entre lo normal para ese día de la semana en semanas cercanas, y se promedian los años. La columna de confianza dice cuántos años hay y si coinciden.
@@ -380,6 +412,12 @@ Es interpretable (cada efecto se puede leer: «el lunes es 1,25 veces la media»
 
 **¿Se podría combinar varios modelos (ensemble)?**
 Sí, es una extensión razonable. Pero como los otros son peores en la mayoría de semanas, el promedio difícilmente mejoraría a la regresión sola; habría que probarlo con el mismo backtest.
+
+**★ ¿Por qué en rellamada y no solución no gana claramente ningún modelo?**
+Porque son tasas diarias con poca señal: dependen de cosas que el modelo no ve (incidencias, averías, facturas). Con esa información, la logística, la media y los árboles empatan; solo XGBoost, que sobreajusta, es peor con significancia.
+
+**¿Por qué la no solución tiene tan pocas respuestas?**
+Solo responde la encuesta en torno al 3 % de las llamadas, así que la tasa diaria se calcula sobre unas pocas decenas o cientos de respuestas y varía mucho de un día a otro.
 
 **¿Qué es la regresión logística de tipologías?**
 Reparte las llamadas proyectadas de cada intervalo entre las 12 tipologías más frecuentes. Empata con la proporción histórica (log-loss 2,2002 frente a 2,2004), así que aporta poco por ahora.

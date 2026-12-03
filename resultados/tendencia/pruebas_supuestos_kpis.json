@@ -1,0 +1,226 @@
+{
+ "dias": 327,
+ "normalidad": {
+  "Llamadas": {
+   "ks_lilliefors": 0.1054,
+   "p_ks": 0.001,
+   "shapiro": 0.9171,
+   "p_shapiro": 0.0,
+   "jarque_bera": 364.22,
+   "p_jb": 0.0,
+   "asimetria": -0.35,
+   "curtosis": 8.12
+  },
+  "AHT": {
+   "ks_lilliefors": 0.0567,
+   "p_ks": 0.021209,
+   "shapiro": 0.9808,
+   "p_shapiro": 0.000232,
+   "jarque_bera": 29.38,
+   "p_jb": 0.0,
+   "asimetria": 0.47,
+   "curtosis": 4.14
+  },
+  "TMO": {
+   "ks_lilliefors": 0.059,
+   "p_ks": 0.013921,
+   "shapiro": 0.9808,
+   "p_shapiro": 0.000236,
+   "jarque_bera": 29.31,
+   "p_jb": 0.0,
+   "asimetria": 0.47,
+   "curtosis": 4.13,
+   "n": 327
+  },
+  "Rellamada 24 h": {
+   "ks_lilliefors": 0.0553,
+   "p_ks": 0.026467,
+   "shapiro": 0.9549,
+   "p_shapiro": 0.0,
+   "jarque_bera": 135.03,
+   "p_jb": 0.0,
+   "asimetria": -0.18,
+   "curtosis": 6.13,
+   "n": 327
+  },
+  "Rellamada 72 h": {
+   "ks_lilliefors": 0.0437,
+   "p_ks": 0.190193,
+   "shapiro": 0.9641,
+   "p_shapiro": 0.0,
+   "jarque_bera": 92.5,
+   "p_jb": 0.0,
+   "asimetria": -0.26,
+   "curtosis": 5.55,
+   "n": 327
+  },
+  "No solución": {
+   "ks_lilliefors": 0.0971,
+   "p_ks": 0.001,
+   "shapiro": 0.8859,
+   "p_shapiro": 0.0,
+   "jarque_bera": 651.71,
+   "p_jb": 0.0,
+   "asimetria": -0.22,
+   "curtosis": 9.97,
+   "n": 321
+  }
+ },
+ "independencia": {
+  "Llamadas": {
+   "ljung_box_7": 162.1,
+   "p_lb_7": 0.0,
+   "ljung_box_14": 322.0,
+   "p_lb_14": 0.0,
+   "durbin_watson": 1.052,
+   "acf1": 0.471
+  },
+  "AHT": {
+   "ljung_box_7": 271.4,
+   "p_lb_7": 0.0,
+   "ljung_box_14": 470.9,
+   "p_lb_14": 0.0,
+   "durbin_watson": 0.832,
+   "acf1": 0.581
+  },
+  "TMO": {
+   "ljung_box_7": 271.4,
+   "p_lb_7": 0.0,
+   "ljung_box_14": 471.2,
+   "p_lb_14": 0.0,
+   "durbin_watson": 0.833,
+   "acf1": 0.58
+  },
+  "Rellamada 24 h": {
+   "ljung_box_7": 65.9,
+   "p_lb_7": 0.0,
+   "ljung_box_14": 107.7,
+   "p_lb_14": 0.0,
+   "durbin_watson": 1.383,
+   "acf1": 0.307
+  },
+  "Rellamada 72 h": {
+   "ljung_box_7": 76.4,
+   "p_lb_7": 0.0,
+   "ljung_box_14": 128.4,
+   "p_lb_14": 0.0,
+   "durbin_watson": 1.333,
+   "acf1": 0.323
+  },
+  "No solución": {
+   "ljung_box_7": 101.6,
+   "p_lb_7": 0.0,
+   "ljung_box_14": 139.0,
+   "p_lb_14": 0.0,
+   "durbin_watson": 1.244,
+   "acf1": 0.362
+  }
+ },
+ "estacionariedad": {
+  "Llamadas": {
+   "adf": -5.092,
+   "p_adf": 1.5e-05,
+   "kpss": 0.898,
+   "p_kpss": 0.01
+  },
+  "AHT": {
+   "adf": -5.009,
+   "p_adf": 2.1e-05,
+   "kpss": 0.125,
+   "p_kpss": 0.1
+  },
+  "TMO": {
+   "adf": -5.007,
+   "p_adf": 2.1e-05,
+   "kpss": 0.125,
+   "p_kpss": 0.1
+  },
+  "Rellamada 24 h": {
+   "adf": -2.541,
+   "p_adf": 0.105892,
+   "kpss": 2.165,
+   "p_kpss": 0.01
+  },
+  "Rellamada 72 h": {
+   "adf": -2.664,
+   "p_adf": 0.080416,
+   "kpss": 2.103,
+   "p_kpss": 0.01
+  },
+  "No solución": {
+   "adf": -5.148,
+   "p_adf": 1.1e-05,
+   "kpss": 0.724,
+   "p_kpss": 0.0113
+  }
+ },
+ "estacionalidad": {
+  "Llamadas": {
+   "kruskal_dia": 219.6,
+   "p_dia": 1.284289258387629e-44,
+   "kruskal_hora": 11106.8,
+   "p_hora": 0.0
+  },
+  "AHT": {
+   "kruskal_dia": 84.1,
+   "p_dia": 5.14349716670716e-16
+  },
+  "TMO": {
+   "kruskal_dia": 84.1,
+   "p_dia": 5.146874437310865e-16,
+   "kruskal_hora": 3475.7,
+   "p_hora": 0.0
+  },
+  "Rellamada 24 h": {
+   "kruskal_dia": 86.8,
+   "p_dia": 1.3861123319445812e-16,
+   "kruskal_hora": 576.7,
+   "p_hora": 1.2378197489377804e-111
+  },
+  "Rellamada 72 h": {
+   "kruskal_dia": 190.4,
+   "p_dia": 2.071286712971377e-38,
+   "kruskal_hora": 498.1,
+   "p_hora": 4.6508506979592585e-95
+  },
+  "No solución": {
+   "kruskal_dia": 16.5,
+   "p_dia": 0.01133509401967327,
+   "kruskal_hora": 201.9,
+   "p_hora": 5.598592284014218e-36
+  }
+ },
+ "heterocedasticidad": {
+  "Llamadas": {
+   "breusch_pagan": 113.8,
+   "p_bp": 1.4470197344141287e-26,
+   "n": 21432,
+   "pendiente_log": -0.02
+  },
+  "AHT": {
+   "breusch_pagan": 2114.6,
+   "p_bp": 0.0,
+   "n": 21432
+  },
+  "TMO": {
+   "breusch_pagan": 2115.1,
+   "p_bp": 0.0,
+   "n": 21432
+  },
+  "Rellamada 24 h": {
+   "breusch_pagan": 5048.2,
+   "p_bp": 0.0,
+   "n": 21451
+  },
+  "Rellamada 72 h": {
+   "breusch_pagan": 9901.6,
+   "p_bp": 0.0,
+   "n": 21423
+  },
+  "No solución": {
+   "breusch_pagan": 3086.3,
+   "p_bp": 0.0,
+   "n": 17334
+  }
+ }
+}
