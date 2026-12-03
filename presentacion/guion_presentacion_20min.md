@@ -13,15 +13,15 @@ Veinte minutos en 12 diapositivas: 5:00 de contexto y datos, 9:00 de modelos y v
 | 3 | Objetivos | 0:50 | 1:40 |
 | 4 | Análisis exploratorio | 1:50 | 3:30 |
 | 5 | Tratamiento de datos | 1:30 | 5:00 |
-| 6 | Supuestos probados | 1:30 | 6:30 |
-| 7 | Modelos y variables | 2:00 | 8:30 |
-| 8 | Validación y significancia | 3:45 | 12:15 |
-| 9 | Hipótesis | 1:45 | 14:00 |
+| 6 | Hipótesis | 1:45 | 6:45 |
+| 7 | Supuestos probados | 1:30 | 8:15 |
+| 8 | Modelos y variables | 2:00 | 10:15 |
+| 9 | Validación y significancia | 3:45 | 14:00 |
 | 10 | Noviembre: real frente a proyectado | 2:30 | 16:30 |
 | 11 | Diciembre: predicción | 2:00 | 18:30 |
 | 12 | Conclusiones | 1:30 | 20:00 |
 
-Si vas justo de tiempo, en la diapositiva 8 enseña solo tres pasos (backtest, bootstrap y Wilcoxon) y deja los otros para las preguntas.
+Si vas justo de tiempo, en la diapositiva 9 enseña solo tres pasos (backtest, bootstrap y Wilcoxon) y deja los otros para las preguntas.
 
 ## Bloque 1. Contexto y datos (0:00 a 5:00)
 
@@ -57,23 +57,35 @@ Si vas justo de tiempo, en la diapositiva 8 enseña solo tres pasos (backtest, b
 
 *«Los atípicos no se recortan: quitar las llamadas de más de dos horas cambia el AHT un 0,01 %. Son llamadas reales.»*
 
-**Transición:** *«Con los datos limpios, había que saber qué podía suponer cada modelo.»*
+**Transición:** *«Con los datos limpios, esto es lo que queríamos contrastar.»*
 
 ## Bloque 2. Modelos y validación (5:00 a 14:00)
 
-### 6. Supuestos probados (1:30)
+### 6. Hipótesis (1:45)
+
+*«El trabajo contrasta cinco hipótesis. Las adelanto con su veredicto, y en las siguientes diapositivas os enseño cómo se llegó a cada uno: tres se aceptan y dos se rechazan.»*
+
+*«La clave es la H2: que los modelos no lineales mejorarían a la regresión. Se rechaza. Donde sí ayudan es en la rellamada por llamada, H1 y H3: el historial del cliente y del agente predice mejor que la media, y la información de Insights sube el AUC hasta 0,73. Eso sirve para puntuar el riesgo al cerrar la llamada, no para proyectar volumen.»*
+
+[Señala la regla de arriba:] *«Y una regla para todas: una diferencia solo cuenta si su intervalo del 95 % no contiene el cero y el p de Holm es menor que 0,05.»*
+
+**Transición:** *«Para contrastarlas con rigor, primero había que saber qué podía suponer cada modelo.»*
+
+### 7. Supuestos probados (1:30)
 
 *«Antes de elegir modelos comprobamos cinco supuestos, cada uno con su prueba formal, sobre 327 días sin festivos.»*
 
-[Recorre la tabla fila a fila:]
+[Pulsa cada supuesto arriba; a la izquierda sale la prueba, su hipótesis nula y el p, y a la derecha la gráfica que lo explica:]
 
-- *«Normalidad: la prueba de Kolmogorov-Smirnov con corrección de Lilliefors la rechaza, con p de 0,001 en llamadas y 0,021 en AHT; hay colas pesadas. Por eso las bandas salen del error real y comparamos con pruebas que no suponen normalidad.»*
-- *«Homocedasticidad: Breusch-Pagan la rechaza. En llamadas la varianza crece con el volumen, 2,2 veces la media, por eso usamos Poisson; en AHT ponderamos por llamadas.»*
-- *«Independencia: Ljung-Box y Durbin-Watson muestran autocorrelación. Por eso validamos en orden temporal y con bootstrap por bloques.»*
-- *«Estacionariedad: Dickey-Fuller no encuentra raíz unitaria, pero KPSS detecta el cambio de nivel de marzo en llamadas. Por eso hay tendencia y pesa más lo reciente.»*
-- *«Estacionalidad: Kruskal-Wallis la confirma por día de la semana y por hora, con p menor que 0,001. Es lo que más explica las llamadas.»*
+- [Normalidad, histograma:] *«Kolmogorov-Smirnov con corrección de Lilliefors rechaza la normalidad, con p de 0,001 en llamadas. Se ve en la gráfica: hay más días en los extremos que en la curva normal. Por eso las bandas salen del error real y comparamos con pruebas que no suponen normalidad.»*
+- [Homocedasticidad, nube de puntos:] *«Breusch-Pagan la rechaza. Cada punto es un intervalo: cuantas más llamadas, más varía, 2,3 veces la media. Por eso usamos Poisson; en AHT ponderamos por llamadas.»*
+- [Independencia, autocorrelación:] *«Ljung-Box y Durbin-Watson muestran autocorrelación: las barras se salen de la banda del azar los primeros días. Por eso validamos en orden temporal y con bootstrap por bloques.»*
+- [Estacionariedad, serie diaria:] *«Dickey-Fuller no encuentra raíz unitaria, pero KPSS detecta el cambio de nivel del 12 de marzo, la línea vertical. Por eso hay tendencia y pesa más lo reciente.»*
+- [Estacionalidad, barras por día y por hora:] *«Kruskal-Wallis la confirma por día de la semana y por hora, con p menor que 0,001. El lunes entra cuatro veces lo del domingo.»*
 
-### 7. Modelos y variables (2:00)
+[Si hay tiempo, cambia a AHT para enseñar que el AHT sí es estacionario.]
+
+### 8. Modelos y variables (2:00)
 
 *«Comparamos cinco modelos con los mismos datos, pesos y validación. Para cada uno veis qué variables usa y qué hace, paso a paso.»*
 
@@ -85,7 +97,7 @@ Si vas justo de tiempo, en la diapositiva 8 enseña solo tres pasos (backtest, b
 
 [Señala la tabla de la derecha:] *«Y aquí, de dónde sale cada variable en la tabla: las llamadas son tramos entrantes atendidos; Suma_AHT es hold_time más talk_time más after_call_time; el TMO suma también ringing_time.»*
 
-### 8. Validación y significancia (3:45)
+### 9. Validación y significancia (3:45)
 
 *«Esta es la diapositiva clave: cómo sabemos que el modelo elegido es mejor de verdad. Son seis pasos.»*
 
@@ -102,12 +114,6 @@ Si vas justo de tiempo, en la diapositiva 8 enseña solo tres pasos (backtest, b
 [Paso 6, Banda p10–p90:] *«Y para planificar damos un rango, no solo una cifra: la banda donde cae normalmente lo real. En noviembre casi todos los días cayeron dentro.»*
 
 [Señala el recuadro de abajo:] *«Conclusión: la regresión lineal es el modelo elegido, con el menor error en los tres indicadores, 15,1 % en llamadas y 9,4 % en AHT y TMO. Y la regla es esta: solo decimos que un modelo es mejor si el intervalo no contiene el cero y el p de Holm es menor que 0,05.»*
-
-### 9. Hipótesis (1:45)
-
-*«El trabajo se resume en cinco hipótesis: tres se aceptan y dos se rechazan.»*
-
-*«La clave es la H2: los modelos no lineales no mejoran a la regresión; se rechaza. Donde sí ayudan es en la rellamada por llamada, H1 y H3: el historial del cliente y del agente predice mejor que la media, y la información de Insights sube el AUC hasta 0,73. Eso sirve para puntuar el riesgo al cerrar la llamada, no para proyectar volumen.»*
 
 **Transición:** *«Ahora, la prueba de fuego: ¿cómo le fue al modelo en noviembre?»*
 

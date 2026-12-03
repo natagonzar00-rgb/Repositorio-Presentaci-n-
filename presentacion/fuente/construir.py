@@ -45,6 +45,7 @@ e = pd.read_excel(RAIZ / "resultados" / "comparacion" / "mes_siguiente_2026-12.x
 d["especiales"] = {str(r["Fecha"])[:10]: round(r["Llamadas con ajuste (regresión)"] / r["Llamadas sin ajuste"], 4) for _, r in e.iterrows()}
 plantilla = (AQUI / "plantilla.html").read_text(encoding="utf-8")
 d["validacion"] = json.loads((AQUI / "validacion.json").read_text(encoding="utf-8"))
+d["supuestos"] = json.loads((AQUI / "supuestos.json").read_text(encoding="utf-8"))  # de codigo/graficas_supuestos.py
 datos = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
 # todos los caracteres que pueden aparecer: los de la plantilla, los de los datos y los de los formatos de fecha y número
 texto = "".join(sorted(set(plantilla + datos + "0123456789.,%+−-–—()[]/:; ¿?¡!«»ºªáéíóúüñÁÉÍÓÚÜÑ  ")))
